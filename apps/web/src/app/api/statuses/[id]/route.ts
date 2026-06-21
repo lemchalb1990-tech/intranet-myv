@@ -38,7 +38,7 @@ export async function DELETE(
 
   const { id } = await params;
 
-  const projectCount = await prisma.project.count({ where: { statusId: id } });
+  const projectCount = await prisma.unidad.count({ where: { statusId: id } });
   if (projectCount > 0) {
     return NextResponse.json(
       { error: "No se puede eliminar un estado con proyectos asignados" },
