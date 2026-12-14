@@ -299,3 +299,35 @@ export function sanitize(input: unknown): EstadoData {
   }
   return data;
 }
+
+/** Datos del Estado de Situación para precargar el evaluador de crédito (por titular y codeudor). */
+export function perfilEvaluador(data: EstadoData) {
+  const persona = (who: "titular" | "codeudor") => {
+    const p = (who === "titular" ? data.titular : data.codeudor) ?? {};
+    const owner = who === "titular" ? "Titular" : "Codeudor";
+    const mine = (r: Row) => (r.owner || "Titular") === owner;
+    const hipotecarios =
+      (data.bienesRaices ?? []).filter(mine).reduce((s, b) => s + num(b.dividendo), 0) +
+      (data.pasivos ?? []).filter((x) => mine(x) && x.tipo === "Crédito Hipotecario").reduce((s, x) => s + num(x.pagoMensual), 0);
+    // El arriendo que paga hoy no cuenta como deuda: lo deja de pagar al comprar.
+    const consumo = (data.pasivos ?? [])
+      .filter((x) => mine(x) && x.tipo !== "Crédito Hipotecario" && x.tipo !== "Gastos Arriendos")
+      .reduce((s, x) => s + num(x.pagoMensual), 0);
+    const tipoIngreso = p.tipoIngreso ?? "";
+    const tipo = tipoIngreso === "Dependiente" || tipoIngreso === "" ? "Dependiente" : tipoIngreso === "Dueño Empresa" ? "Socio de Empresa" : "Independiente";
+    const antLab = yearsSince(p.fechaIngreso);
+    const antCta = p.antiguedadCuentaCorriente ? num(p.antiguedadCuentaCorriente) : null;
+    return {
+      nombre: p.nombre ?? "",
+      renta: totalIngresos(data.ingresos?.[who]),
+      edad: yearsSince(p.fechaNacimiento) ?? 0,
+      consumo,
+      hipotecarios,
+      tipo: tipo as "Dependiente" | "Independiente" | "Socio de Empresa",
+      profesional: !!(p.profesion ?? "").trim(),
+      antLaboral: antLab === null ? "" : antLab >= 1 ? "Mayor a 12 meses" : "Menor a 12 meses",
+      antBancaria: p.tieneCuentaCorriente === "No" ? "Menor a 12 meses" : antCta === null ? "" : antCta >= 1 ? "Mayor a 12 meses" : "Menor a 12 meses",
+    };
+  };
+  return { titular: persona("titular"), codeudor: data.tieneCodeudor ? persona("codeudor") : null };
+}

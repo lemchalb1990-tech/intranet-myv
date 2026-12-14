@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { canAccessClient, requireStaff } from "@/lib/authz";
 import { sanitizeParams } from "@/lib/calculator";
-import { resumen, type EstadoData } from "@/lib/estado-situacion";
+import { perfilEvaluador, resumen, type EstadoData } from "@/lib/estado-situacion";
 import { logAccess } from "@/lib/access-log";
 import { Prisma } from "@/generated/prisma/client";
 
@@ -38,9 +38,11 @@ export async function GET(req: NextRequest) {
     const estado = await prisma.estadoSituacion.findFirst({ where: { clientId }, select: { data: true, updatedAt: true } });
     if (!estado) return NextResponse.json({ cliente: null });
     await logAccess("VIEW_ESTADO_SITUACION", { userId: guard.ctx.session.userId, detail: `evaluador, cliente ${clientId}` });
-    const r = resumen((estado.data ?? {}) as EstadoData);
+    const data = (estado.data ?? {}) as EstadoData;
+    const r = resumen(data);
     return NextResponse.json({
       cliente: {
+        ...perfilEvaluador(data),
         ingresoTotal: r.ingresoTotal,
         ingresoTitular: r.ingresoTitular,
         ingresoCodeudor: r.ingresoCodeudor,

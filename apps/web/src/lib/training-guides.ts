@@ -31,10 +31,12 @@ const RESERVA: GuideSection = {
 const EVALUADOR: GuideSection = {
   title: "Evaluador de crédito",
   steps: [
-    "Evaluador → Por precio: ingresa el precio en UF y verás crédito, dividendo, renta mínima y pie (con bono pie, upfront y cuotas).",
-    "Por renta: ingresa la renta líquida y las deudas para ver el crédito y el precio máximo.",
-    "Elige al cliente para traer su renta y deudas desde su Estado de Situación.",
-    "Es una referencia con los parámetros de M&V; cada entidad aplica su propia política.",
+    "Elige al cliente para traer su renta, edad, perfil laboral y deudas desde el Estado de Situación (si tiene codeudor, se carga como complemento). DICOM se indica a mano.",
+    "Por valor de la propiedad: ingresa el valor en UF y verás crédito, dividendo y si califica en cada tope de carga (25, 30 y 33 %), con la renta que falta si no califica.",
+    "Las deudas de consumo se revisan contra el endeudamiento global (50 %): si lo superan, mandan sobre el tope hipotecario.",
+    "Revisa las alertas: DICOM, edad al término del crédito (máximo 80 años), antigüedad laboral y bancarización.",
+    "Pie: bono pie, monto al contado, cuotas y cuotón. Si es para invertir, ingresa el arriendo para ver el desembolso mensual y la rentabilidad.",
+    "Cuánto puede comprar con su renta: precio máximo por tope. Imprime o guarda el reporte en PDF para la reunión.",
   ],
 };
 
