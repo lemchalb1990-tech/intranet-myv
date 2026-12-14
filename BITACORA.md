@@ -84,7 +84,7 @@ Formato de cada entrada (la más reciente arriba):
   - Configuración: correos del aviso de pre-reserva y datos bancarios para la reserva. Proyecto: comuna. Ficha del cliente: perfil del comprador, Estado de Situación, nueva pre-reserva, compartir promesa/oferta, estado de la reserva por unidad.
 - **Archivos clave:** `prisma/schema.prisma`, `prisma/migrations/20261213000001_*`, `20261213000002_*`, `src/lib/{estado-situacion,estado-situacion-server,reservas,reservas-fields,requirements,catalogs,email,access-log,microsoft,safe-user}.ts`, `src/app/admin/{reservas,ventas,marketing,biblioteca,requisitos,accesos}/`, `src/app/admin/clientes/[id]/estado-situacion/`, `src/app/estado-situacion/[token]/`, `src/app/portal/estado-situacion/`, `src/components/{estado,reservas}/`, `src/components/ui/kit.tsx`, `src/app/api/{reservas,ventas,marketing,requisitos,contenidos,access-logs,portal,public/estado-situacion,auth/microsoft}/`.
 - **Verificación:** `tsc`, `next build` y `prisma validate` OK. Las 12 migraciones se aplicaron sobre una base vacía (PGlite) y las 3 nuevas se reaplicaron sin error. Prueba de humo con la app compilada: login, cliente, pre-reserva (3 requisitos de 1.ª fase), procedimiento (16 de 2.ª fase), reservar, devolución, ventas/CSV, marketing, Estado de Situación y link público (exige consentimiento), historial de correos, accesos, todas las pantallas nuevas (200), asesor limitado a sus clientes y sin ventas ni permisos, y cliente sin acceso a la API interna. Lint: quedan 6 errores que ya estaban en HEAD (clientes, documentos, inmobiliarias, notificaciones).
-- **Commit(s):** ver Despliegues (mismo commit que la entrada 1/n).
+- **Commit(s):** `1298a7d` (incluye también la entrada 1/n). Push directo a GitHub: el `origin` de esta carpeta es el clon local `F:/Proyectos/intranet-myv`, que rechaza el push porque tiene `master` en uso.
 - **Notas / pendientes:** ver la sección 5.
 
 ### 2026-12-13 — Fase 1 (1/n): perfiles nuevos y permisos configurables
@@ -99,7 +99,7 @@ Formato de cada entrada (la más reciente arriba):
   - Se corrigió el error de lint "componente creado durante el render" del `AdminShell`. `.gitignore` ahora ignora `node_modules/` y `.next/` también dentro de `apps/web`.
 - **Archivos clave:** `prisma/schema.prisma`, `prisma/migrations/20261213000000_perfiles_y_permisos/`, `src/lib/permissions.ts`, `src/lib/authz.ts`, `src/hooks/usePermissions.ts`, `src/app/api/permissions/`, `src/app/api/auth/permissions/`, `src/app/admin/perfiles/`, `src/app/admin/ejecutivos/page.tsx`, `src/components/layout/AdminShell.tsx`, `src/proxy.ts`.
 - **Verificación:** `tsc --noEmit` y `next build` OK. No hay Postgres local, así que la migración y los flujos **no se probaron contra una base de datos**.
-- **Commit(s):** se sube junto con la entrada 2/n.
+- **Commit(s):** `1298a7d`.
 
 ### 2026-12-13 — Facturación exenta, cuenta bancaria y garantía respondidas
 - **Tipo:** decisión
@@ -430,4 +430,5 @@ Formato de cada entrada (la más reciente arriba):
 
 | Fecha | Versión / commit | Entorno | Resultado | Notas |
 |---|---|---|---|---|
+| 2026-12-13 | `1298a7d` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m17s) | Fase 1 completa salvo evaluador y capacitación; 3 migraciones nuevas. Confirmar en EasyPanel que el contenedor se actualizó y que `start.sh` aplicó las migraciones |
 | 2026-06-26 | `c7c03f8` | EasyPanel (prod) | — | Último commit en `master`; confirmar estado |
