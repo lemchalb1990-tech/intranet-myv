@@ -78,7 +78,7 @@ Formato de cada entrada (la más reciente arriba):
   - Migración `20261214000001_plantillas_solicitud_y_reserva` (idempotente).
 - **Archivos clave:** `src/lib/email.ts`, `src/lib/reservas.ts`, `src/lib/template-vars.ts`, `src/app/api/reservas/[id]/route.ts`, `src/app/admin/reservas/[id]/page.tsx`, `src/app/admin/inmobiliarias/page.tsx`, `src/app/admin/notificaciones/page.tsx`, `src/app/api/email-templates/[id]/route.ts`.
 - **Verificación:** `tsc`, `next build`, lint 0 errores; 14 migraciones sobre base vacía y la nueva reaplicada; prueba de humo de ambos correos (contenido en el historial), validación del correo de la inmobiliaria y bloqueo del borrado de plantillas del sistema.
-- **Commit(s):** ver Despliegues.
+- **Commit(s):** `b2e56a0`.
 
 ### 2026-12-13 — Fase 1 (3/n): evaluador de crédito, capacitación por perfil y lint en cero
 - **Tipo:** feature / fix
@@ -427,6 +427,7 @@ Formato de cada entrada (la más reciente arriba):
 ## 5. Pendientes / próximos pasos
 
 - [ ] Decidir si `documentos/` y `.vscode/` se versionan o se ignoran.
+- [ ] Fase 1 — código completo (14-12). Para cerrarla falta: formato de pre-reserva de MYV para ajustar el informe; grabar los videos V02, V03 y V04 (OnData) y la capacitación de 1 hora; configuración de Microsoft en el tenant de MYV; datos reales (bancos, correos, contenido) y aprobación de José.
 - [ ] Fase 1 en producción: revisar el log de `start.sh` del despliegue (3 migraciones nuevas) y entrar con cada perfil.
 - [ ] Fase 1: MYV debe cargar en Configuración los datos bancarios de la reserva y los correos del aviso de pre-reserva, y revisar el texto de las 4 plantillas nuevas en Notificaciones.
 - [ ] Fase 1: MYV carga sus videos y guías en Biblioteca (hoy los 38 están "sin cargar") y revisa los requisitos de 1.ª y 2.ª fase.
@@ -453,6 +454,7 @@ Formato de cada entrada (la más reciente arriba):
 
 | Fecha | Versión / commit | Entorno | Resultado | Notas |
 |---|---|---|---|---|
+| 2026-12-14 | `b2e56a0` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m40s) | Plantillas de solicitud de documentos y reserva a la inmobiliaria; 1 migración nueva |
 | 2026-12-13 | `fee06e0` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m5s) | Evaluador de crédito y capacitación; 1 migración nueva. Confirmar en EasyPanel |
 | 2026-12-13 | `1298a7d` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m17s) | Fase 1 completa salvo evaluador y capacitación; 3 migraciones nuevas. Confirmar en EasyPanel que el contenedor se actualizó y que `start.sh` aplicó las migraciones |
 | 2026-06-26 | `c7c03f8` | EasyPanel (prod) | — | Último commit en `master`; confirmar estado |
