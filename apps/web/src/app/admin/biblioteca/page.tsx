@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Alert, Btn, Field, Modal, PageHeader, Spinner, api, inputCls } from "@/components/ui/kit";
 import { CONTENT_TYPE_LABELS } from "@/lib/catalogs";
 import { usePermissions } from "@/hooks/usePermissions";
+import { ROLE_LABELS, STAFF_ROLES, type AnyRole } from "@/lib/permissions";
 
 interface Item {
   id: string;
@@ -16,6 +17,7 @@ interface Item {
   fileName: string | null;
   version: number;
   isActive: boolean;
+  trainingRoles: string[];
   updatedByName: string | null;
   updatedAt: string;
   versions: { id: string; version: number; url: string | null; fileUrl: string | null; fileName: string | null; changedByName: string | null; changedAt: string }[];
@@ -26,14 +28,14 @@ export default function BibliotecaPage() {
   const { can } = usePermissions();
   const [items, setItems] = useState<Item[] | null>(null);
   const [edit, setEdit] = useState<Item | "new" | null>(null);
-  const [filter, setFilter] = useState<"" | "sin" | keyof typeof CONTENT_TYPE_LABELS>("");
+  const [filter, setFilter] = useState<"" | "sin" | "capacitacion" | keyof typeof CONTENT_TYPE_LABELS>("");
   const [error, setError] = useState("");
 
   const load = () => api<Item[]>("/api/contenidos").then(setItems).catch((e) => setError(e.message));
   useEffect(() => { load(); }, []);
 
   const list = (items ?? []).filter((i) =>
-    filter === "" ? true : filter === "sin" ? !i.url && !i.fileUrl : i.type === filter
+    filter === "" ? true : filter === "sin" ? !i.url && !i.fileUrl : filter === "capacitacion" ? i.trainingRoles.length > 0 : i.type === filter
   );
   const missing = (items ?? []).filter((i) => !i.url && !i.fileUrl).length;
 
@@ -45,7 +47,7 @@ export default function BibliotecaPage() {
         actions={can("content.manage") && <Btn onClick={() => setEdit("new")}>Nuevo contenido</Btn>}
       />
       <div className="flex flex-wrap gap-1 bg-slate-100 rounded-lg p-1 w-fit text-sm">
-        {([["", "Todos"], ["sin", `Sin cargar (${missing})`], ["VIDEO", "Videos"], ["GUIA", "Guías"], ["DOCUMENTO", "Documentos"]] as const).map(([k, l]) => (
+        {([["", "Todos"], ["sin", `Sin cargar (${missing})`], ["VIDEO", "Videos"], ["GUIA", "Guías"], ["DOCUMENTO", "Documentos"], ["capacitacion", "Capacitación del equipo"]] as const).map(([k, l]) => (
           <button key={k} onClick={() => setFilter(k)} className={`px-3 py-1.5 rounded-md ${filter === k ? "bg-white shadow-sm text-slate-800 font-medium" : "text-slate-500"}`}>{l}</button>
         ))}
       </div>
@@ -79,6 +81,9 @@ export default function BibliotecaPage() {
                     </td>
                     <td className="px-3 py-2">{CONTENT_TYPE_LABELS[i.type]}</td>
                     <td className="px-3 py-2 text-xs text-slate-500">
+                      {i.trainingRoles.length > 0 && (
+                        <p className="text-violet-700">Capacitación: {i.trainingRoles.map((r) => ROLE_LABELS[r as AnyRole] ?? r).join(", ")}</p>
+                      )}
                       {i.requirements.length ? i.requirements.map((r) => r.name).slice(0, 3).join(", ") + (i.requirements.length > 3 ? ` y ${i.requirements.length - 3} más` : "") : "—"}
                     </td>
                     <td className="px-3 py-2 text-xs text-slate-500">v{i.version}{i.updatedByName ? ` · ${i.updatedByName}` : ""}</td>
@@ -105,6 +110,7 @@ function EditModal({ item, onClose, onSaved }: { item: Item | null; onClose: () 
     description: item?.description ?? "",
     url: item?.url ?? "",
     isActive: item?.isActive ?? true,
+    trainingRoles: item?.trainingRoles ?? ([] as string[]),
   });
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
@@ -154,6 +160,21 @@ function EditModal({ item, onClose, onSaved }: { item: Item | null; onClose: () 
         <Field label="Link (YouTube, Vimeo u otro)" hint="Recomendado para videos. Si además subes un archivo, se usa el link."><input className={inputCls} value={f.url} onChange={(e) => setF({ ...f, url: e.target.value })} placeholder="https://" /></Field>
         <Field label="O sube un archivo" hint="PDF, imagen, Word, Excel o MP4 de hasta 50 MB">
           <input type="file" className="text-sm" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+        </Field>
+        <Field label="Capacitación para" hint="Si marcas perfiles, el contenido aparece en Capacitación para ese equipo y no queda disponible para los clientes.">
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+            {STAFF_ROLES.map((r) => (
+              <label key={r} className="flex items-center gap-1.5 text-sm text-slate-700">
+                <input
+                  type="checkbox"
+                  className="accent-slate-700"
+                  checked={f.trainingRoles.includes(r)}
+                  onChange={(e) => setF({ ...f, trainingRoles: e.target.checked ? [...f.trainingRoles, r] : f.trainingRoles.filter((x) => x !== r) })}
+                />
+                {ROLE_LABELS[r]}
+              </label>
+            ))}
+          </div>
         </Field>
         <label className="flex items-center gap-2 text-sm text-slate-700">
           <input type="checkbox" className="accent-slate-700" checked={f.isActive} onChange={(e) => setF({ ...f, isActive: e.target.checked })} />

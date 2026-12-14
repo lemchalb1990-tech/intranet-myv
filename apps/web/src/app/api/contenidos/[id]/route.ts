@@ -32,7 +32,9 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     if (f && f.size > 0) {
       if (!ALLOWED.includes(f.type)) return NextResponse.json({ error: "Tipo de archivo no permitido" }, { status: 400 });
       if (f.size > MAX_SIZE) return NextResponse.json({ error: "El archivo supera 50 MB; usa un link de YouTube o Vimeo" }, { status: 400 });
-      const saved = await saveFile(Buffer.from(await f.arrayBuffer()), f.name, "content");
+      // Los archivos de capacitación van a una carpeta que los clientes no pueden abrir.
+      const training = String(fd.get("trainingRoles") ?? current.trainingRoles.join(",")).trim() !== "";
+      const saved = await saveFile(Buffer.from(await f.arrayBuffer()), f.name, training ? "capacitacion" : "content");
       file = { fileUrl: saved.fileUrl, fileName: saved.fileName };
     }
     for (const [k, v] of fd.entries()) if (k !== "file") body[k] = v === "false" ? false : v === "true" ? true : v;

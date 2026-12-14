@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { formatRut, getDefaultPassword } from "@/lib/rut";
+import { formatRut, getDefaultPassword, normalizeRut } from "@/lib/rut";
 import { usePermissions } from "@/hooks/usePermissions";
 import { BUYER_PROFILE_LABELS, RESERVATION_STATUS, SHARED_DOC_CATEGORIES } from "@/lib/catalogs";
 import { Alert, Btn, Field, Modal, Pill, api, inputCls } from "@/components/ui/kit";
@@ -849,7 +849,6 @@ function DeleteClientModal({
 }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const { formatRut, normalizeRut } = require("@/lib/rut");
   const expected = normalizeRut(rut);
   const match = normalizeRut(input.replace(/[^0-9kK]/g, "")) === expected;
 

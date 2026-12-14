@@ -60,7 +60,6 @@ export default function InmobiliariasPage() {
   const isAdmin = can("catalog.manage");
 
   function load() {
-    setLoading(true);
     fetch("/api/inmobiliarias")
       .then((r) => r.json())
       .then(setInmobiliarias)

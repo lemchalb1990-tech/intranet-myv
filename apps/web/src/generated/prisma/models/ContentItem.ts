@@ -78,6 +78,7 @@ export type ContentItemCountAggregateOutputType = {
   version: number
   isActive: number
   updatedByName: number
+  trainingRoles: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -136,6 +137,7 @@ export type ContentItemCountAggregateInputType = {
   version?: true
   isActive?: true
   updatedByName?: true
+  trainingRoles?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -239,6 +241,7 @@ export type ContentItemGroupByOutputType = {
   version: number
   isActive: boolean
   updatedByName: string | null
+  trainingRoles: $Enums.Role[]
   createdAt: Date
   updatedAt: Date
   _count: ContentItemCountAggregateOutputType | null
@@ -278,6 +281,7 @@ export type ContentItemWhereInput = {
   version?: Prisma.IntFilter<"ContentItem"> | number
   isActive?: Prisma.BoolFilter<"ContentItem"> | boolean
   updatedByName?: Prisma.StringNullableFilter<"ContentItem"> | string | null
+  trainingRoles?: Prisma.EnumRoleNullableListFilter<"ContentItem">
   createdAt?: Prisma.DateTimeFilter<"ContentItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ContentItem"> | Date | string
   versions?: Prisma.ContentVersionListRelationFilter
@@ -296,6 +300,7 @@ export type ContentItemOrderByWithRelationInput = {
   version?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   updatedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingRoles?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   versions?: Prisma.ContentVersionOrderByRelationAggregateInput
@@ -317,6 +322,7 @@ export type ContentItemWhereUniqueInput = Prisma.AtLeast<{
   version?: Prisma.IntFilter<"ContentItem"> | number
   isActive?: Prisma.BoolFilter<"ContentItem"> | boolean
   updatedByName?: Prisma.StringNullableFilter<"ContentItem"> | string | null
+  trainingRoles?: Prisma.EnumRoleNullableListFilter<"ContentItem">
   createdAt?: Prisma.DateTimeFilter<"ContentItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ContentItem"> | Date | string
   versions?: Prisma.ContentVersionListRelationFilter
@@ -335,6 +341,7 @@ export type ContentItemOrderByWithAggregationInput = {
   version?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   updatedByName?: Prisma.SortOrderInput | Prisma.SortOrder
+  trainingRoles?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ContentItemCountOrderByAggregateInput
@@ -359,6 +366,7 @@ export type ContentItemScalarWhereWithAggregatesInput = {
   version?: Prisma.IntWithAggregatesFilter<"ContentItem"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"ContentItem"> | boolean
   updatedByName?: Prisma.StringNullableWithAggregatesFilter<"ContentItem"> | string | null
+  trainingRoles?: Prisma.EnumRoleNullableListFilter<"ContentItem">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ContentItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ContentItem"> | Date | string
 }
@@ -375,6 +383,7 @@ export type ContentItemCreateInput = {
   version?: number
   isActive?: boolean
   updatedByName?: string | null
+  trainingRoles?: Prisma.ContentItemCreatetrainingRolesInput | $Enums.Role[]
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.ContentVersionCreateNestedManyWithoutContentInput
@@ -393,6 +402,7 @@ export type ContentItemUncheckedCreateInput = {
   version?: number
   isActive?: boolean
   updatedByName?: string | null
+  trainingRoles?: Prisma.ContentItemCreatetrainingRolesInput | $Enums.Role[]
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.ContentVersionUncheckedCreateNestedManyWithoutContentInput
@@ -411,6 +421,7 @@ export type ContentItemUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.ContentVersionUpdateManyWithoutContentNestedInput
@@ -429,6 +440,7 @@ export type ContentItemUncheckedUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.ContentVersionUncheckedUpdateManyWithoutContentNestedInput
@@ -447,6 +459,7 @@ export type ContentItemCreateManyInput = {
   version?: number
   isActive?: boolean
   updatedByName?: string | null
+  trainingRoles?: Prisma.ContentItemCreatetrainingRolesInput | $Enums.Role[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -463,6 +476,7 @@ export type ContentItemUpdateManyMutationInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -479,6 +493,7 @@ export type ContentItemUncheckedUpdateManyInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -486,6 +501,14 @@ export type ContentItemUncheckedUpdateManyInput = {
 export type ContentItemNullableScalarRelationFilter = {
   is?: Prisma.ContentItemWhereInput | null
   isNot?: Prisma.ContentItemWhereInput | null
+}
+
+export type EnumRoleNullableListFilter<$PrismaModel = never> = {
+  equals?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel> | null
+  has?: $Enums.Role | Prisma.EnumRoleFieldRefInput<$PrismaModel> | null
+  hasEvery?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  hasSome?: $Enums.Role[] | Prisma.ListEnumRoleFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type ContentItemCountOrderByAggregateInput = {
@@ -500,6 +523,7 @@ export type ContentItemCountOrderByAggregateInput = {
   version?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   updatedByName?: Prisma.SortOrder
+  trainingRoles?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -565,8 +589,17 @@ export type ContentItemUpdateOneWithoutRequirementsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ContentItemUpdateToOneWithWhereWithoutRequirementsInput, Prisma.ContentItemUpdateWithoutRequirementsInput>, Prisma.ContentItemUncheckedUpdateWithoutRequirementsInput>
 }
 
+export type ContentItemCreatetrainingRolesInput = {
+  set: $Enums.Role[]
+}
+
 export type EnumContentTypeFieldUpdateOperationsInput = {
   set?: $Enums.ContentType
+}
+
+export type ContentItemUpdatetrainingRolesInput = {
+  set?: $Enums.Role[]
+  push?: $Enums.Role | $Enums.Role[]
 }
 
 export type ContentItemCreateNestedOneWithoutVersionsInput = {
@@ -595,6 +628,7 @@ export type ContentItemCreateWithoutRequirementsInput = {
   version?: number
   isActive?: boolean
   updatedByName?: string | null
+  trainingRoles?: Prisma.ContentItemCreatetrainingRolesInput | $Enums.Role[]
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.ContentVersionCreateNestedManyWithoutContentInput
@@ -612,6 +646,7 @@ export type ContentItemUncheckedCreateWithoutRequirementsInput = {
   version?: number
   isActive?: boolean
   updatedByName?: string | null
+  trainingRoles?: Prisma.ContentItemCreatetrainingRolesInput | $Enums.Role[]
   createdAt?: Date | string
   updatedAt?: Date | string
   versions?: Prisma.ContentVersionUncheckedCreateNestedManyWithoutContentInput
@@ -645,6 +680,7 @@ export type ContentItemUpdateWithoutRequirementsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.ContentVersionUpdateManyWithoutContentNestedInput
@@ -662,6 +698,7 @@ export type ContentItemUncheckedUpdateWithoutRequirementsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   versions?: Prisma.ContentVersionUncheckedUpdateManyWithoutContentNestedInput
@@ -679,6 +716,7 @@ export type ContentItemCreateWithoutVersionsInput = {
   version?: number
   isActive?: boolean
   updatedByName?: string | null
+  trainingRoles?: Prisma.ContentItemCreatetrainingRolesInput | $Enums.Role[]
   createdAt?: Date | string
   updatedAt?: Date | string
   requirements?: Prisma.RequirementTemplateCreateNestedManyWithoutContentInput
@@ -696,6 +734,7 @@ export type ContentItemUncheckedCreateWithoutVersionsInput = {
   version?: number
   isActive?: boolean
   updatedByName?: string | null
+  trainingRoles?: Prisma.ContentItemCreatetrainingRolesInput | $Enums.Role[]
   createdAt?: Date | string
   updatedAt?: Date | string
   requirements?: Prisma.RequirementTemplateUncheckedCreateNestedManyWithoutContentInput
@@ -729,6 +768,7 @@ export type ContentItemUpdateWithoutVersionsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requirements?: Prisma.RequirementTemplateUpdateManyWithoutContentNestedInput
@@ -746,6 +786,7 @@ export type ContentItemUncheckedUpdateWithoutVersionsInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedByName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trainingRoles?: Prisma.ContentItemUpdatetrainingRolesInput | $Enums.Role[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requirements?: Prisma.RequirementTemplateUncheckedUpdateManyWithoutContentNestedInput
@@ -803,6 +844,7 @@ export type ContentItemSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   version?: boolean
   isActive?: boolean
   updatedByName?: boolean
+  trainingRoles?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   versions?: boolean | Prisma.ContentItem$versionsArgs<ExtArgs>
@@ -822,6 +864,7 @@ export type ContentItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   version?: boolean
   isActive?: boolean
   updatedByName?: boolean
+  trainingRoles?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["contentItem"]>
@@ -838,6 +881,7 @@ export type ContentItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   version?: boolean
   isActive?: boolean
   updatedByName?: boolean
+  trainingRoles?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["contentItem"]>
@@ -854,11 +898,12 @@ export type ContentItemSelectScalar = {
   version?: boolean
   isActive?: boolean
   updatedByName?: boolean
+  trainingRoles?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ContentItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "title" | "type" | "description" | "url" | "fileUrl" | "fileName" | "version" | "isActive" | "updatedByName" | "createdAt" | "updatedAt", ExtArgs["result"]["contentItem"]>
+export type ContentItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "title" | "type" | "description" | "url" | "fileUrl" | "fileName" | "version" | "isActive" | "updatedByName" | "trainingRoles" | "createdAt" | "updatedAt", ExtArgs["result"]["contentItem"]>
 export type ContentItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   versions?: boolean | Prisma.ContentItem$versionsArgs<ExtArgs>
   requirements?: boolean | Prisma.ContentItem$requirementsArgs<ExtArgs>
@@ -885,6 +930,7 @@ export type $ContentItemPayload<ExtArgs extends runtime.Types.Extensions.Interna
     version: number
     isActive: boolean
     updatedByName: string | null
+    trainingRoles: $Enums.Role[]
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["contentItem"]>
@@ -1323,6 +1369,7 @@ export interface ContentItemFieldRefs {
   readonly version: Prisma.FieldRef<"ContentItem", 'Int'>
   readonly isActive: Prisma.FieldRef<"ContentItem", 'Boolean'>
   readonly updatedByName: Prisma.FieldRef<"ContentItem", 'String'>
+  readonly trainingRoles: Prisma.FieldRef<"ContentItem", 'Role[]'>
   readonly createdAt: Prisma.FieldRef<"ContentItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ContentItem", 'DateTime'>
 }

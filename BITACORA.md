@@ -68,6 +68,17 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-13 — Fase 1 (3/n): evaluador de crédito, capacitación por perfil y lint en cero
+- **Tipo:** feature / fix
+- **Qué se hizo:**
+  - **Evaluador de crédito** (`/admin/evaluador`, permiso `calculator.use`: asesor, gerente de ventas, crédito, operador y admin). Replica la planilla de MYV `3 - UF que peuden aprobar.xlsx` (se leyeron sus fórmulas): dividendo = (crédito × i / (1 − (1+i)^−n) + 0,7 UF de seguros) × UF, con i = (1 + tasa)^(1/12) − 1; renta mínima = dividendo / capacidad. Cuadra exacto con los 3 ejemplos de la planilla y con el reparto del pie de "Hoja1" (bono pie, upfront y 48 cuotas). Dos modos: **por precio** (crédito, dividendo, renta mínima, pie, carga sobre la renta y cuánto falta) y **por renta** (dividendo, crédito y precio máximo, descontando deudas). UF del día desde mindicador.cl (caché 1 h; si falla se ingresa a mano). Trae renta y deudas del Estado de Situación del cliente elegido (queda en el registro de accesos). El administrador guarda los parámetros por defecto (tasa, plazo, financiamiento, capacidad, seguros) en `Settings.calculatorParams`. Imprimible. El pre-análisis por entidad sigue en la fase 2.
+  - **Capacitación** (`/admin/capacitacion`, todo el equipo): guía de uso escrita por perfil (`src/lib/training-guides.ts`) más los videos y documentos de la Biblioteca marcados para ese perfil (`ContentItem.trainingRoles`). Los links de YouTube y Vimeo se ven incrustados. Los archivos de capacitación van a la carpeta `capacitacion`, que los clientes no pueden abrir. El administrador puede "ver como" cada perfil.
+  - **Lint:** se corrigieron los 6 errores que venían de antes (`require` en clientes y `setState` síncrono en clientes, documentos, inmobiliarias y notificaciones). Quedan 0 errores y 8 avisos.
+  - Migración `20261214000000_evaluador_y_capacitacion` (idempotente).
+- **Archivos clave:** `src/lib/calculator.ts`, `src/app/api/evaluador/`, `src/app/admin/evaluador/`, `src/lib/training-guides.ts`, `src/app/api/capacitacion/`, `src/app/admin/capacitacion/`, `src/app/admin/biblioteca/page.tsx`, `src/lib/content-input.ts`, `prisma/schema.prisma`.
+- **Verificación:** `tsc`, `next build` y lint (0 errores). Las 13 migraciones se aplicaron sobre una base vacía y la nueva se reaplicó sin error. Prueba de humo: parámetros (lectura, guardado parcial y límites), UF desde mindicador, renta y deudas desde el Estado de Situación, asesor sin acceso a clientes ajenos ni a cambiar parámetros, Marketing sin evaluador, contenido de capacitación por perfil y su archivo bloqueado para clientes (404), páginas 200.
+- **Commit(s):** ver Despliegues.
+
 ### 2026-12-13 — Fase 1 (2/n): Estado de Situación, reservas, ventas, biblioteca, requisitos, correos, accesos y Microsoft
 - **Tipo:** feature
 - **Qué se hizo:** se desarrolló el resto de la fase 1 sobre la base de perfiles y permisos.
@@ -409,8 +420,8 @@ Formato de cada entrada (la más reciente arriba):
 - [ ] Fase 1: MYV carga sus videos y guías en Biblioteca (hoy los 38 están "sin cargar") y revisa los requisitos de 1.ª y 2.ª fase.
 - [ ] Fase 1: ingreso con Microsoft → registrar la app en Entra ID de MYV (redirect `https://<dominio>/api/auth/microsoft/callback`), pedir el consentimiento del administrador de TI y cargar `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` en EasyPanel.
 - [ ] Fase 1: asignar perfiles nuevos al equipo actual (hoy quedan como "Ejecutivo (perfil anterior)").
-- [ ] Fase 1 pendiente: evaluador de crédito para el asesor y capacitación por perfil.
-- [ ] Corregir los 6 errores de lint que ya estaban (set-state-in-effect y `require`) en clientes, documentos, inmobiliarias y notificaciones.
+- [ ] Fase 1: validar con MYV los parámetros del evaluador (hoy 4,5 %, 30 años, 80 %, 30 %, 0,7 UF de seguros, como la planilla) y grabar los videos de capacitación por perfil (cargarlos en Biblioteca marcando los perfiles); agendar las sesiones de capacitación (consultan si es 1 hora por perfil).
+- [ ] Sincronizar la carpeta `F:/Proyectos/intranet-myv` (el `origin` local de esta copia) con GitHub: está atrasada y tiene un cambio sin commit en `BITACORA.md`.
 - [ ] Reemplazar el `README.md` genérico de create-next-app por uno propio del proyecto.
 - [ ] Revisar si `jsonwebtoken` sigue siendo necesario (se migró a `jose`).
 - [ ] Plataforma hipotecaria: validar con gerencia las preguntas abiertas del bosquejo (diferencias de pasos

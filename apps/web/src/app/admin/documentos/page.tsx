@@ -29,7 +29,6 @@ export default function DocumentosPage() {
   const [reviewDoc, setReviewDoc] = useState<Doc | null>(null);
 
   function load() {
-    setLoading(true);
     fetch("/api/documents")
       .then((r) => r.json())
       .then(setDocs)

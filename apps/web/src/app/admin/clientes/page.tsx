@@ -19,7 +19,6 @@ export default function ClientesPage() {
   const [showModal, setShowModal] = useState(false);
 
   function load(q = "") {
-    setLoading(true);
     fetch(`/api/clients${q ? `?search=${encodeURIComponent(q)}` : ""}`)
       .then((r) => r.json())
       .then(setClients)
@@ -164,7 +163,6 @@ function NewClientModal({ onClose, onCreated }: { onClose: () => void; onCreated
   function handleRutChange(e: React.ChangeEvent<HTMLInputElement>) {
     const raw = e.target.value.replace(/[^0-9kK]/g, "");
     if (raw.length <= 9) {
-      const { formatRut } = require("@/lib/rut");
       setForm((f) => ({ ...f, rut: raw.length > 1 ? formatRut(raw) : raw }));
     }
   }

@@ -283,6 +283,8 @@ model Settings {
   preReservaNotifyEmails String?
   // Datos bancarios para la reserva que se insertan en el procedimiento
   reservaBankInfo        String?
+  // Parámetros del evaluador de crédito (tasa, plazo, financiamiento, carga máxima, seguros)
+  calculatorParams       Json?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }
@@ -411,6 +413,8 @@ model ContentItem {
   version       Int                   @default(1)
   isActive      Boolean               @default(true)
   updatedByName String?
+  // Perfiles del equipo que lo ven en Capacitación. Vacío = contenido para clientes.
+  trainingRoles Role[]                @default([])
   createdAt     DateTime              @default(now())
   updatedAt     DateTime              @updatedAt
   versions      ContentVersion[]

@@ -332,7 +332,6 @@ export default function NotificacionesPage() {
   const [previewTemplate, setPreviewTemplate] = useState<Template | null>(null);
 
   function load() {
-    setLoading(true);
     fetch("/api/email-templates")
       .then((r) => r.json())
       .then(setTemplates)
