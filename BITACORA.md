@@ -77,7 +77,7 @@ Formato de cada entrada (la más reciente arriba):
   - Migración `20261214000000_evaluador_y_capacitacion` (idempotente).
 - **Archivos clave:** `src/lib/calculator.ts`, `src/app/api/evaluador/`, `src/app/admin/evaluador/`, `src/lib/training-guides.ts`, `src/app/api/capacitacion/`, `src/app/admin/capacitacion/`, `src/app/admin/biblioteca/page.tsx`, `src/lib/content-input.ts`, `prisma/schema.prisma`.
 - **Verificación:** `tsc`, `next build` y lint (0 errores). Las 13 migraciones se aplicaron sobre una base vacía y la nueva se reaplicó sin error. Prueba de humo: parámetros (lectura, guardado parcial y límites), UF desde mindicador, renta y deudas desde el Estado de Situación, asesor sin acceso a clientes ajenos ni a cambiar parámetros, Marketing sin evaluador, contenido de capacitación por perfil y su archivo bloqueado para clientes (404), páginas 200.
-- **Commit(s):** ver Despliegues.
+- **Commit(s):** `fee06e0`.
 
 ### 2026-12-13 — Fase 1 (2/n): Estado de Situación, reservas, ventas, biblioteca, requisitos, correos, accesos y Microsoft
 - **Tipo:** feature
@@ -441,5 +441,6 @@ Formato de cada entrada (la más reciente arriba):
 
 | Fecha | Versión / commit | Entorno | Resultado | Notas |
 |---|---|---|---|---|
+| 2026-12-13 | `fee06e0` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m5s) | Evaluador de crédito y capacitación; 1 migración nueva. Confirmar en EasyPanel |
 | 2026-12-13 | `1298a7d` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m17s) | Fase 1 completa salvo evaluador y capacitación; 3 migraciones nuevas. Confirmar en EasyPanel que el contenedor se actualizó y que `start.sh` aplicó las migraciones |
 | 2026-06-26 | `c7c03f8` | EasyPanel (prod) | — | Último commit en `master`; confirmar estado |
