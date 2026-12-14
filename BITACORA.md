@@ -68,6 +68,12 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-14 — Verificación de `documentos/prueba.pdf` y `documentos/evaluador-hipotecario.html`
+- **Tipo:** docs / verificación
+- **Qué se hizo:** se recalcularon de forma independiente las cifras del reporte `prueba.pdf` (Carlos Pérez: UF 3.000, 90 %, 3,7 %, 30 años, UF $40.100, renta $2.500.000): crédito UF 2.700, dividendo UF 13,13 = $526.682, rentas mínimas $2.106.728 / $1.755.606 / $1.596.006 (topes 25/30/33 %), carga 21,1 %, edad al término 60. **Todas correctas.** El evaluador HTML usa la misma fórmula de la planilla de MYV (tasa mensual equivalente) y suma topes 25/30/33 %, endeudamiento global 50 %, DICOM, edad + plazo ≤ 80, antigüedad, complemento de rentas, inversión con arriendo, pie en cuotas con cuotón y notas.
+- **Observaciones:** (1) seguros 0,8 UF fijos vs 0,7 UF en la planilla y en `/admin/evaluador` (≈ $4.000 de diferencia en el dividendo): MYV debe definir cuál; (2) el PDF no tiene las filas "Perfil laboral", "Situación DICOM", "Destino" ni "Pie requerido" que el HTML actual siempre imprime: se generó con una versión anterior; (3) "3.70 %" y "21.1 %" usan punto decimal; (4) los campos numéricos no aceptan montos escritos con puntos de miles; (5) no tiene el cálculo inverso por renta ni bono pie/upfront de la planilla, que sí tiene `/admin/evaluador`.
+- **Commit(s):** — (sin cambios de código)
+
 ### 2026-12-14 — Fase 1 (4/n): plantillas de solicitud de documentos y de reserva a la inmobiliaria
 - **Tipo:** feature
 - **Qué se hizo:** revisión del alcance de la fase 1 del PDF 4 punto por punto; se cerraron los dos huecos de código:
