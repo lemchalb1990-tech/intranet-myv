@@ -1,5 +1,5 @@
 import { prisma } from "./db";
-import { parseDate, parseNum, DELIVERY_TYPE_LABELS, fmtCLP } from "./catalogs";
+import { parseDate, parseNum, DELIVERY_TYPE_LABELS, fmtCLP, fmtDate, fmtUF } from "./catalogs";
 import { sendTemplateEmail } from "./email";
 import { applicableRequirements, effectiveDeliveryType, contentLink, generateRequirementDocuments } from "./requirements";
 import type { Prisma } from "@/generated/prisma/client";
@@ -161,4 +161,40 @@ export async function sendProcedimiento(reservaId: string, sentBy: { id: string;
   );
   if (!ok) throw new Error(`Falta la plantilla ${key}`);
   await prisma.reserva.update({ where: { id: reservaId }, data: { procedimientoEnviadoAt: new Date() } });
+}
+
+/**
+ * Envía la reserva a la inmobiliaria con la plantilla RESERVA_INMOBILIARIA (vía "correo a la
+ * inmobiliaria"). Guarda el correo en la inmobiliaria para la próxima vez y queda en el
+ * historial de correos del cliente.
+ */
+export async function sendCorreoInmobiliaria(reservaId: string, to: string, sentBy: { id: string; name: string }) {
+  const email = to.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("Indica un correo válido de la inmobiliaria");
+  const reserva = await prisma.reserva.findUniqueOrThrow({ where: { id: reservaId }, include: reservaInclude });
+  const u = reserva.unidad;
+  const ok = await sendTemplateEmail(
+    "RESERVA_INMOBILIARIA",
+    email,
+    {
+      inmobiliaria: u.proyecto?.inmobiliaria.name ?? "",
+      proyecto: u.proyecto?.name ?? u.name,
+      unidad: unidadLabel(u),
+      estacionamiento: u.hasParking ? u.parkingNumber || "Sí" : "No",
+      bodega: u.hasStorage ? u.storageNumber || "Sí" : "No",
+      precio_lista: u.precioListaUF ? fmtUF(u.precioListaUF) : "",
+      cliente: u.client.user.name,
+      rut: u.client.user.rut ?? "",
+      correo_cliente: u.client.user.email,
+      telefono: u.client.phone ?? "",
+      monto_reserva: reserva.montoReservaCLP ? fmtCLP(reserva.montoReservaCLP) : "",
+      fecha_transferencia: fmtDate(reserva.fechaTransfMyvInmobiliaria ?? reserva.fechaTransfClienteMyv),
+      asesor: u.venta?.ejecutivo?.name ?? u.client.executive?.name ?? sentBy.name,
+    },
+    { clientId: u.clientId, sentById: sentBy.id, sentByName: sentBy.name }
+  );
+  if (!ok) throw new Error("Falta la plantilla RESERVA_INMOBILIARIA");
+  if (u.proyecto && !u.proyecto.inmobiliaria.reservaEmail) {
+    await prisma.inmobiliaria.update({ where: { id: u.proyecto.inmobiliaria.id }, data: { reservaEmail: email } });
+  }
 }

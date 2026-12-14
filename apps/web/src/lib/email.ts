@@ -117,9 +117,20 @@ function appUrl() {
   return process.env.NEXT_PUBLIC_APP_URL ?? "";
 }
 
-/** Reemplaza {{variable}} por su valor (escapado). Variables sin valor quedan vacías. */
-export function renderVars(text: string, vars: Record<string, string | null | undefined>): string {
-  return text.replace(/\{\{\s*([a-z_]+)\s*\}\}/gi, (_, k: string) => escapeHtml(vars[k.toLowerCase()] ?? ""));
+/**
+ * Reemplaza {{variable}} por su valor (escapado). Variables sin valor quedan vacías.
+ * `html` son variables que ya vienen como HTML armado por el sistema (por ejemplo la lista
+ * de documentos con su guía) y se insertan sin escapar.
+ */
+export function renderVars(
+  text: string,
+  vars: Record<string, string | null | undefined>,
+  html: Record<string, string> = {}
+): string {
+  return text.replace(/\{\{\s*([a-z_]+)\s*\}\}/gi, (_, k: string) => {
+    const key = k.toLowerCase();
+    return key in html ? html[key] : escapeHtml(vars[key] ?? "");
+  });
 }
 
 /**
@@ -131,14 +142,18 @@ export async function sendTemplateEmail(
   key: string,
   to: string,
   vars: Record<string, string | null | undefined>,
-  meta: EmailMeta = {}
+  meta: EmailMeta = {},
+  html: Record<string, string> = {}
 ): Promise<boolean> {
   const tpl = await prisma.emailTemplate.findUnique({ where: { key } });
   if (!tpl) return false;
   const platform = await platformName();
   const allVars = { plataforma: platform, url: appUrl(), ...vars };
   // Los datos bancarios pueden traer saltos de línea: se insertan como texto con <br/>.
-  const body = renderVars(tpl.body, allVars).replace(/\n/g, "<br/>");
+  // Se convierten antes de insertar las variables HTML, que no deben tocarse.
+  const token = (k: string) => `\u0000${k}\u0000`;
+  let body = renderVars(tpl.body, allVars, Object.fromEntries(Object.keys(html).map((k) => [k, token(k)]))).replace(/\n/g, "<br/>");
+  for (const [k, v] of Object.entries(html)) body = body.split(token(k)).join(v);
   const subject = renderVars(tpl.subject, allVars).replace(/&amp;/g, "&");
   await sendEmail(to, subject, baseTemplate(platform, body), { kind: key, ...meta });
   return true;
@@ -173,6 +188,16 @@ export async function sendDocumentRequestEmail(
   note?: string,
   meta: EmailMeta = {}
 ) {
+  const lista = `<ul><li><strong>${escapeHtml(documentTitle)}</strong>${note ? ` — ${escapeHtml(note)}` : ""}</li></ul>`;
+  const viaTemplate = await sendTemplateEmail(
+    "SOLICITUD_DOCUMENTOS",
+    to,
+    { nombre: name, mensaje: "Te solicitamos el siguiente documento:" },
+    { kind: "DOCUMENT_REQUEST", ...meta },
+    { lista_documentos: lista }
+  );
+  if (viaTemplate) return;
+
   const platform = await platformName();
   const url = appUrl();
 
@@ -199,6 +224,18 @@ export async function sendDocumentListEmail(
   documents: { title: string; guideUrl?: string | null }[],
   meta: EmailMeta = {}
 ) {
+  const lista = `<ul>${documents
+    .map((d) => `<li>${escapeHtml(d.title)}${d.guideUrl ? ` — <a href="${escapeHtml(d.guideUrl)}">ver guía</a>` : ""}</li>`)
+    .join("")}</ul>`;
+  const viaTemplate = await sendTemplateEmail(
+    "SOLICITUD_DOCUMENTOS",
+    to,
+    { nombre: name, mensaje: intro },
+    { kind: "DOCUMENT_REQUEST", ...meta },
+    { lista_documentos: lista }
+  );
+  if (viaTemplate) return;
+
   const platform = await platformName();
   const url = appUrl();
   const items = documents

@@ -45,6 +45,7 @@ interface Proyecto {
 interface Inmobiliaria {
   id: string;
   name: string;
+  reservaEmail?: string | null;
   proyectos: Proyecto[];
   _count: { proyectos: number };
 }
@@ -239,6 +240,7 @@ function InmobiliariaModal({
   onSaved: () => void;
 }) {
   const [name, setName] = useState(initial?.name ?? "");
+  const [reservaEmail, setReservaEmail] = useState(initial?.reservaEmail ?? "");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -252,7 +254,7 @@ function InmobiliariaModal({
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name }),
+        body: JSON.stringify({ name, reservaEmail }),
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error); return; }
@@ -281,6 +283,17 @@ function InmobiliariaModal({
               required
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
             />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Correo para reservas (opcional)</label>
+            <input
+              type="email"
+              value={reservaEmail}
+              onChange={(e) => setReservaEmail(e.target.value)}
+              placeholder="reservas@inmobiliaria.cl"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <p className="text-xs text-slate-400 mt-1">Se usa cuando la reserva se hace por correo a la inmobiliaria.</p>
           </div>
           {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
           <div className="flex gap-2 pt-1">

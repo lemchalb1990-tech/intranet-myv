@@ -8,9 +8,11 @@ import TiptapLink from "@tiptap/extension-link";
 import Underline from "@tiptap/extension-underline";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
+import { templateVars } from "@/lib/template-vars";
 
 interface Template {
   id: string;
+  key?: string | null;
   name: string;
   subject: string;
   body: string;
@@ -277,6 +279,14 @@ function TemplateModal({
               <p className="text-xs text-slate-400 mt-1.5">
                 Puedes insertar imágenes y adjuntar documentos con los botones de la barra de herramientas.
               </p>
+              {templateVars(initial?.key) && (
+                <div className="mt-3 rounded-lg bg-slate-50 border border-slate-100 px-3 py-2 text-xs text-slate-600">
+                  <p className="mb-1">{templateVars(initial?.key)!.uso} Variables que puedes usar en el asunto y el contenido:</p>
+                  <p className="font-mono text-slate-700 break-words">
+                    {templateVars(initial?.key)!.vars.map((v) => `{{${v}}}`).join("  ")}
+                  </p>
+                </div>
+              )}
             </div>
 
             {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
@@ -390,7 +400,10 @@ export default function NotificacionesPage() {
                     </svg>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800 text-sm">{t.name}</p>
+                    <p className="font-semibold text-slate-800 text-sm">
+                      {t.name}
+                      {t.key && <span className="ml-2 text-xs font-normal text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">Del sistema</span>}
+                    </p>
                     <p className="text-xs text-slate-400 mt-0.5 truncate">Asunto: {t.subject}</p>
                   </div>
                 </div>
@@ -411,12 +424,14 @@ export default function NotificacionesPage() {
                 >
                   Editar
                 </button>
-                <button
-                  onClick={() => handleDelete(t.id)}
-                  className="text-xs px-3 py-1.5 border border-red-200 rounded-lg text-red-500 hover:bg-red-50 transition"
-                >
-                  Eliminar
-                </button>
+                {!t.key && (
+                  <button
+                    onClick={() => handleDelete(t.id)}
+                    className="text-xs px-3 py-1.5 border border-red-200 rounded-lg text-red-500 hover:bg-red-50 transition"
+                  >
+                    Eliminar
+                  </button>
+                )}
               </div>
             </div>
           ))}

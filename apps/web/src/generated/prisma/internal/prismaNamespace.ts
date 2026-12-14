@@ -2054,6 +2054,7 @@ export const InmobiliariaScalarFieldEnum = {
   name: 'name',
   rut: 'rut',
   address: 'address',
+  reservaEmail: 'reservaEmail',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

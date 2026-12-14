@@ -47,6 +47,11 @@ export async function DELETE(
   if (!guard.ok) return guard.response;
 
   const { id } = await params;
+  const tpl = await prisma.emailTemplate.findUnique({ where: { id }, select: { key: true } });
+  if (!tpl) return NextResponse.json({ error: "Plantilla no encontrada" }, { status: 404 });
+  if (tpl.key) {
+    return NextResponse.json({ error: "Las plantillas del sistema se pueden editar, pero no eliminar" }, { status: 400 });
+  }
   await prisma.emailTemplate.delete({ where: { id } });
 
   return NextResponse.json({ ok: true });

@@ -1,0 +1,8 @@
+-- Correo de la inmobiliaria para enviar reservas
+ALTER TABLE "Inmobiliaria" ADD COLUMN IF NOT EXISTS "reservaEmail" TEXT;
+
+-- Plantillas editables: solicitud de documentos al cliente y reserva por correo a la inmobiliaria
+INSERT INTO "EmailTemplate" ("id","key","name","subject","body","updatedAt") VALUES
+  ('tpl-sol-docs', 'SOLICITUD_DOCUMENTOS', 'Solicitud de documentos al cliente', 'Documentos solicitados — {{plataforma}}', '<p>Hola {{nombre}},</p><p>{{mensaje}}</p>{{lista_documentos}}<p>Súbelos desde <a href="{{url}}/portal/documentos">tu portal</a>. Junto a cada documento encontrarás una guía o video que explica cómo obtenerlo.</p><p>Si tienes dudas, responde a tu asesor.</p>', CURRENT_TIMESTAMP),
+  ('tpl-res-inmo', 'RESERVA_INMOBILIARIA', 'Reserva por correo a la inmobiliaria', 'Reserva {{proyecto}} {{unidad}} — {{cliente}}', '<p>Estimados {{inmobiliaria}}:</p><p>Junto con saludar, solicitamos la reserva de la siguiente unidad para nuestro cliente:</p><ul><li><strong>Proyecto:</strong> {{proyecto}}</li><li><strong>Unidad:</strong> {{unidad}}</li><li><strong>Estacionamiento:</strong> {{estacionamiento}}</li><li><strong>Bodega:</strong> {{bodega}}</li><li><strong>Precio lista:</strong> {{precio_lista}}</li><li><strong>Cliente:</strong> {{cliente}}, RUT {{rut}}</li><li><strong>Correo y teléfono:</strong> {{correo_cliente}} · {{telefono}}</li><li><strong>Monto de la reserva:</strong> {{monto_reserva}}</li><li><strong>Fecha de transferencia:</strong> {{fecha_transferencia}}</li></ul><p>Quedamos atentos a la confirmación de la reserva.</p><p>Saludos cordiales,<br/>{{asesor}}<br/>M&amp;V Gestión Inteligente</p>', CURRENT_TIMESTAMP)
+ON CONFLICT DO NOTHING;

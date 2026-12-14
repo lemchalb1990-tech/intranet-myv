@@ -25,14 +25,14 @@ export async function POST(req: NextRequest) {
   if (!guard.ok) return guard.response;
 
   const body = await req.json();
-  const { name } = body;
+  const { name, reservaEmail } = body;
 
   if (!name) {
     return NextResponse.json({ error: "Nombre requerido" }, { status: 400 });
   }
 
   const inmobiliaria = await prisma.inmobiliaria.create({
-    data: { name },
+    data: { name, reservaEmail: reservaEmail ? String(reservaEmail).trim().toLowerCase() : null },
   });
 
   return NextResponse.json(inmobiliaria, { status: 201 });

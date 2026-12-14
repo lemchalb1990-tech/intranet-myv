@@ -71,7 +71,7 @@ export default function ReservaDetailPage() {
   const [r, setR] = useState<ReservaFull | null>(null);
   const [error, setError] = useState("");
   const [msg, setMsg] = useState("");
-  const [modal, setModal] = useState<"" | "editar" | "reservar" | "devolucion">("");
+  const [modal, setModal] = useState<"" | "editar" | "reservar" | "devolucion" | "correo">("");
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => {
@@ -131,6 +131,9 @@ export default function ReservaDetailPage() {
         <div className="flex flex-wrap gap-2">
           {can("reservations.manage") && r.status === "PRE_RESERVA" && (
             <Btn variant="secondary" onClick={() => setModal("editar")}>Editar pre-reserva</Btn>
+          )}
+          {confirm && (r.status === "PRE_RESERVA" || r.status === "RESERVADA") && (
+            <Btn variant="secondary" onClick={() => setModal("correo")}>Enviar reserva por correo a la inmobiliaria</Btn>
           )}
           {confirm && r.status === "PRE_RESERVA" && <Btn onClick={() => setModal("reservar")}>Registrar reserva en la inmobiliaria</Btn>}
           {can("reservations.manage") && (r.status === "PRE_RESERVA" || r.status === "RESERVADA") && (
@@ -246,6 +249,15 @@ export default function ReservaDetailPage() {
         </Modal>
       )}
       {modal === "reservar" && <ReservarModal r={r} busy={busy} onClose={() => setModal("")} onSubmit={(d) => act("reservar", d, "Reserva registrada.")} />}
+      {modal === "correo" && (
+        <CorreoModal
+          defaultTo={u.proyecto?.inmobiliaria.reservaEmail ?? ""}
+          inmobiliaria={u.proyecto?.inmobiliaria.name ?? ""}
+          busy={busy}
+          onClose={() => setModal("")}
+          onSubmit={(to) => act("correoInmobiliaria", { to }, `Reserva enviada a ${to}. El correo quedó en el historial del cliente.`)}
+        />
+      )}
       {modal === "devolucion" && <DevolucionModal r={r} busy={busy} onClose={() => setModal("")} onSubmit={(d) => act("devolucion", { devolucion: d }, "Devolución solicitada.")} />}
     </div>
   );
@@ -341,6 +353,33 @@ function DevolucionModal({ r, busy, onClose, onSubmit }: {
         <div className="flex justify-end gap-2 pt-1">
           <Btn variant="secondary" onClick={onClose}>Cancelar</Btn>
           <Btn type="submit" disabled={busy}>{busy ? "Guardando..." : "Solicitar devolución"}</Btn>
+        </div>
+      </form>
+    </Modal>
+  );
+}
+
+function CorreoModal({ defaultTo, inmobiliaria, busy, onClose, onSubmit }: {
+  defaultTo: string;
+  inmobiliaria: string;
+  busy: boolean;
+  onClose: () => void;
+  onSubmit: (to: string) => void;
+}) {
+  const [to, setTo] = useState(defaultTo);
+  return (
+    <Modal title="Enviar la reserva a la inmobiliaria" onClose={onClose}>
+      <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); onSubmit(to); }}>
+        <p className="text-sm text-slate-600">
+          Se envía la plantilla &quot;Reserva por correo a la inmobiliaria&quot; con los datos del cliente, la unidad y la transferencia.
+          Puedes editar el texto en Notificaciones.
+        </p>
+        <Field label={`Correo de ${inmobiliaria || "la inmobiliaria"}`} hint={defaultTo ? undefined : "Se guardará en la inmobiliaria para la próxima reserva."}>
+          <input type="email" required className={inputCls} value={to} onChange={(e) => setTo(e.target.value)} placeholder="reservas@inmobiliaria.cl" />
+        </Field>
+        <div className="flex justify-end gap-2 pt-1">
+          <Btn variant="secondary" onClick={onClose}>Cancelar</Btn>
+          <Btn type="submit" disabled={busy}>{busy ? "Enviando..." : "Enviar"}</Btn>
         </div>
       </form>
     </Modal>

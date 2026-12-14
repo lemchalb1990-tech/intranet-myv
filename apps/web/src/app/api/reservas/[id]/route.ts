@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { canAccessClient, requireStaff, type StaffContext } from "@/lib/authz";
 import { parseDate, parseNum } from "@/lib/catalogs";
-import { isBuyerProfile, reservaInclude, sendProcedimiento, unidadFields, ventaData } from "@/lib/reservas";
+import { isBuyerProfile, reservaInclude, sendProcedimiento, sendCorreoInmobiliaria, unidadFields, ventaData } from "@/lib/reservas";
 import type { Prisma } from "@/generated/prisma/client";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -98,6 +98,9 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
       }
       case "procedimiento":
         await sendProcedimiento(id, me);
+        break;
+      case "correoInmobiliaria":
+        await sendCorreoInmobiliaria(id, String(body.to ?? ""), me);
         break;
       case "devolucion": {
         const d = (body.devolucion ?? {}) as Record<string, unknown>;

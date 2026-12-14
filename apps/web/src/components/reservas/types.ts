@@ -39,7 +39,7 @@ export interface ReservaFull {
       comuna: string | null;
       deliveryType: "INMEDIATA" | "FUTURA" | null;
       deliveryStatus: string | null;
-      inmobiliaria: { name: string };
+      inmobiliaria: { name: string; reservaEmail?: string | null };
     } | null;
     status: { name: string; color: string };
     client: {

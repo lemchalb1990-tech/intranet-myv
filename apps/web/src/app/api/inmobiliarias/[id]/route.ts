@@ -35,11 +35,14 @@ export async function PATCH(
   if (!guard.ok) return guard.response;
 
   const { id } = await params;
-  const { name } = await req.json();
+  const { name, reservaEmail } = await req.json();
 
   const updated = await prisma.inmobiliaria.update({
     where: { id },
-    data: { name: name ?? undefined },
+    data: {
+      name: name ?? undefined,
+      reservaEmail: reservaEmail !== undefined ? (reservaEmail ? String(reservaEmail).trim().toLowerCase() : null) : undefined,
+    },
   });
 
   return NextResponse.json(updated);

@@ -29,6 +29,7 @@ export type InmobiliariaMinAggregateOutputType = {
   name: string | null
   rut: string | null
   address: string | null
+  reservaEmail: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +39,7 @@ export type InmobiliariaMaxAggregateOutputType = {
   name: string | null
   rut: string | null
   address: string | null
+  reservaEmail: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +49,7 @@ export type InmobiliariaCountAggregateOutputType = {
   name: number
   rut: number
   address: number
+  reservaEmail: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +61,7 @@ export type InmobiliariaMinAggregateInputType = {
   name?: true
   rut?: true
   address?: true
+  reservaEmail?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +71,7 @@ export type InmobiliariaMaxAggregateInputType = {
   name?: true
   rut?: true
   address?: true
+  reservaEmail?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +81,7 @@ export type InmobiliariaCountAggregateInputType = {
   name?: true
   rut?: true
   address?: true
+  reservaEmail?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type InmobiliariaGroupByOutputType = {
   name: string
   rut: string | null
   address: string | null
+  reservaEmail: string | null
   createdAt: Date
   updatedAt: Date
   _count: InmobiliariaCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type InmobiliariaWhereInput = {
   name?: Prisma.StringFilter<"Inmobiliaria"> | string
   rut?: Prisma.StringNullableFilter<"Inmobiliaria"> | string | null
   address?: Prisma.StringNullableFilter<"Inmobiliaria"> | string | null
+  reservaEmail?: Prisma.StringNullableFilter<"Inmobiliaria"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Inmobiliaria"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inmobiliaria"> | Date | string
   proyectos?: Prisma.ProyectoListRelationFilter
@@ -198,6 +206,7 @@ export type InmobiliariaOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   rut?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservaEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   proyectos?: Prisma.ProyectoOrderByRelationAggregateInput
@@ -211,6 +220,7 @@ export type InmobiliariaWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Inmobiliaria"> | string
   rut?: Prisma.StringNullableFilter<"Inmobiliaria"> | string | null
   address?: Prisma.StringNullableFilter<"Inmobiliaria"> | string | null
+  reservaEmail?: Prisma.StringNullableFilter<"Inmobiliaria"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Inmobiliaria"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Inmobiliaria"> | Date | string
   proyectos?: Prisma.ProyectoListRelationFilter
@@ -221,6 +231,7 @@ export type InmobiliariaOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   rut?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservaEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InmobiliariaCountOrderByAggregateInput
@@ -236,6 +247,7 @@ export type InmobiliariaScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Inmobiliaria"> | string
   rut?: Prisma.StringNullableWithAggregatesFilter<"Inmobiliaria"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Inmobiliaria"> | string | null
+  reservaEmail?: Prisma.StringNullableWithAggregatesFilter<"Inmobiliaria"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Inmobiliaria"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Inmobiliaria"> | Date | string
 }
@@ -245,6 +257,7 @@ export type InmobiliariaCreateInput = {
   name: string
   rut?: string | null
   address?: string | null
+  reservaEmail?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   proyectos?: Prisma.ProyectoCreateNestedManyWithoutInmobiliariaInput
@@ -255,6 +268,7 @@ export type InmobiliariaUncheckedCreateInput = {
   name: string
   rut?: string | null
   address?: string | null
+  reservaEmail?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   proyectos?: Prisma.ProyectoUncheckedCreateNestedManyWithoutInmobiliariaInput
@@ -265,6 +279,7 @@ export type InmobiliariaUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   proyectos?: Prisma.ProyectoUpdateManyWithoutInmobiliariaNestedInput
@@ -275,6 +290,7 @@ export type InmobiliariaUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   proyectos?: Prisma.ProyectoUncheckedUpdateManyWithoutInmobiliariaNestedInput
@@ -285,6 +301,7 @@ export type InmobiliariaCreateManyInput = {
   name: string
   rut?: string | null
   address?: string | null
+  reservaEmail?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -294,6 +311,7 @@ export type InmobiliariaUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -303,6 +321,7 @@ export type InmobiliariaUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -312,6 +331,7 @@ export type InmobiliariaCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   rut?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  reservaEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -321,6 +341,7 @@ export type InmobiliariaMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   rut?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  reservaEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -330,6 +351,7 @@ export type InmobiliariaMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   rut?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  reservaEmail?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -358,6 +380,7 @@ export type InmobiliariaCreateWithoutProyectosInput = {
   name: string
   rut?: string | null
   address?: string | null
+  reservaEmail?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -367,6 +390,7 @@ export type InmobiliariaUncheckedCreateWithoutProyectosInput = {
   name: string
   rut?: string | null
   address?: string | null
+  reservaEmail?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -392,6 +416,7 @@ export type InmobiliariaUpdateWithoutProyectosInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -401,6 +426,7 @@ export type InmobiliariaUncheckedUpdateWithoutProyectosInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -441,6 +467,7 @@ export type InmobiliariaSelect<ExtArgs extends runtime.Types.Extensions.Internal
   name?: boolean
   rut?: boolean
   address?: boolean
+  reservaEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   proyectos?: boolean | Prisma.Inmobiliaria$proyectosArgs<ExtArgs>
@@ -452,6 +479,7 @@ export type InmobiliariaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   name?: boolean
   rut?: boolean
   address?: boolean
+  reservaEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["inmobiliaria"]>
@@ -461,6 +489,7 @@ export type InmobiliariaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   name?: boolean
   rut?: boolean
   address?: boolean
+  reservaEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["inmobiliaria"]>
@@ -470,11 +499,12 @@ export type InmobiliariaSelectScalar = {
   name?: boolean
   rut?: boolean
   address?: boolean
+  reservaEmail?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type InmobiliariaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "rut" | "address" | "createdAt" | "updatedAt", ExtArgs["result"]["inmobiliaria"]>
+export type InmobiliariaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "rut" | "address" | "reservaEmail" | "createdAt" | "updatedAt", ExtArgs["result"]["inmobiliaria"]>
 export type InmobiliariaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   proyectos?: boolean | Prisma.Inmobiliaria$proyectosArgs<ExtArgs>
   _count?: boolean | Prisma.InmobiliariaCountOutputTypeDefaultArgs<ExtArgs>
@@ -492,6 +522,7 @@ export type $InmobiliariaPayload<ExtArgs extends runtime.Types.Extensions.Intern
     name: string
     rut: string | null
     address: string | null
+    reservaEmail: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["inmobiliaria"]>
@@ -922,6 +953,7 @@ export interface InmobiliariaFieldRefs {
   readonly name: Prisma.FieldRef<"Inmobiliaria", 'String'>
   readonly rut: Prisma.FieldRef<"Inmobiliaria", 'String'>
   readonly address: Prisma.FieldRef<"Inmobiliaria", 'String'>
+  readonly reservaEmail: Prisma.FieldRef<"Inmobiliaria", 'String'>
   readonly createdAt: Prisma.FieldRef<"Inmobiliaria", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Inmobiliaria", 'DateTime'>
 }

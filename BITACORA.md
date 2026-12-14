@@ -68,6 +68,18 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-14 — Fase 1 (4/n): plantillas de solicitud de documentos y de reserva a la inmobiliaria
+- **Tipo:** feature
+- **Qué se hizo:** revisión del alcance de la fase 1 del PDF 4 punto por punto; se cerraron los dos huecos de código:
+  - **Solicitud de documentos** como plantilla editable (`SOLICITUD_DOCUMENTOS`), con `{{lista_documentos}}` que inserta la lista con el link a la guía o video de cada documento. La usan la solicitud individual y la de requisitos por fase (si se borrara la plantilla, se usa el texto anterior).
+  - **Reserva por correo a la inmobiliaria** (vía "correo a la inmobiliaria con plantilla"): botón en el detalle de la reserva, plantilla `RESERVA_INMOBILIARIA` con datos del cliente, unidad, estacionamiento, bodega, precio y transferencia. Campo nuevo "Correo para reservas" en la inmobiliaria (se guarda solo la primera vez). Queda en el historial de correos del cliente.
+  - Notificaciones: las plantillas del sistema muestran para qué sirven y sus variables, y no se pueden eliminar (también bloqueado en la API).
+  - `sendTemplateEmail` acepta variables HTML armadas por el sistema; se insertan con un marcador que los datos del cliente no pueden producir (probado con un nombre que contiene `{{lista_documentos}}`).
+  - Migración `20261214000001_plantillas_solicitud_y_reserva` (idempotente).
+- **Archivos clave:** `src/lib/email.ts`, `src/lib/reservas.ts`, `src/lib/template-vars.ts`, `src/app/api/reservas/[id]/route.ts`, `src/app/admin/reservas/[id]/page.tsx`, `src/app/admin/inmobiliarias/page.tsx`, `src/app/admin/notificaciones/page.tsx`, `src/app/api/email-templates/[id]/route.ts`.
+- **Verificación:** `tsc`, `next build`, lint 0 errores; 14 migraciones sobre base vacía y la nueva reaplicada; prueba de humo de ambos correos (contenido en el historial), validación del correo de la inmobiliaria y bloqueo del borrado de plantillas del sistema.
+- **Commit(s):** ver Despliegues.
+
 ### 2026-12-13 — Fase 1 (3/n): evaluador de crédito, capacitación por perfil y lint en cero
 - **Tipo:** feature / fix
 - **Qué se hizo:**
