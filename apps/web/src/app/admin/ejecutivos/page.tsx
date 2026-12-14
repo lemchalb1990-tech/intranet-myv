@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ROLE_LABELS, STAFF_ROLES, type AnyRole } from "@/lib/permissions";
 
 interface Executive {
   id: string;
   name: string;
   email: string;
+  role: AnyRole;
   isActive: boolean;
   createdAt: string;
   _count: { assignedClients: number };
@@ -25,21 +27,29 @@ export default function EjecutivosPage() {
 
   useEffect(() => { load(); }, []);
 
-  async function toggleActive(id: string, isActive: boolean) {
-    await fetch(`/api/executives/${id}`, {
+  const [error, setError] = useState("");
+
+  async function patchUser(id: string, data: Record<string, unknown>) {
+    setError("");
+    const res = await fetch(`/api/executives/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isActive: !isActive }),
+      body: JSON.stringify(data),
     });
+    if (!res.ok) setError((await res.json()).error ?? "No se pudo guardar");
     load();
+  }
+
+  function toggleActive(id: string, isActive: boolean) {
+    return patchUser(id, { isActive: !isActive });
   }
 
   return (
     <div className="max-w-4xl mx-auto space-y-5">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-800">Ejecutivos</h1>
-          <p className="text-sm text-slate-500 mt-0.5">{executives.length} ejecutivo(s)</p>
+          <h1 className="text-xl font-semibold text-slate-800">Equipo</h1>
+          <p className="text-sm text-slate-500 mt-0.5">{executives.length} usuario(s). El perfil define qué puede ver y hacer cada uno.</p>
         </div>
         <button
           onClick={() => setShowModal(true)}
@@ -48,9 +58,11 @@ export default function EjecutivosPage() {
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
-          Nuevo ejecutivo
+          Nuevo usuario
         </button>
       </div>
+
+      {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         {loading ? (
@@ -59,13 +71,14 @@ export default function EjecutivosPage() {
           </div>
         ) : executives.length === 0 ? (
           <div className="flex items-center justify-center h-32 text-slate-400 text-sm">
-            Sin ejecutivos registrados
+            Sin usuarios registrados
           </div>
         ) : (
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-100 bg-slate-50">
-                <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Ejecutivo</th>
+                <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Usuario</th>
+                <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Perfil</th>
                 <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Clientes</th>
                 <th className="text-left px-4 py-3 text-xs font-medium text-slate-500 uppercase tracking-wide">Estado</th>
                 <th className="px-4 py-3" />
@@ -77,6 +90,20 @@ export default function EjecutivosPage() {
                   <td className="px-4 py-3">
                     <p className="font-medium text-slate-800">{ex.name}</p>
                     <p className="text-slate-400 text-xs">{ex.email}</p>
+                  </td>
+                  <td className="px-4 py-3">
+                    {ex.role === "SUPER_ADMIN" ? (
+                      <span className="text-slate-600">{ROLE_LABELS.SUPER_ADMIN}</span>
+                    ) : (
+                      <select
+                        value={ex.role}
+                        onChange={(e) => patchUser(ex.id, { role: e.target.value })}
+                        className="px-2 py-1 border border-slate-200 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-slate-300"
+                      >
+                        {ex.role === "EXECUTIVE" && <option value="EXECUTIVE">{ROLE_LABELS.EXECUTIVE}</option>}
+                        {STAFF_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
+                      </select>
+                    )}
                   </td>
                   <td className="px-4 py-3 text-slate-600">{ex._count.assignedClients}</td>
                   <td className="px-4 py-3">
@@ -107,7 +134,7 @@ export default function EjecutivosPage() {
 }
 
 function NewExecutiveModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [form, setForm] = useState({ name: "", email: "", password: "", role: "OPERATOR" });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -134,7 +161,7 @@ function NewExecutiveModal({ onClose, onCreated }: { onClose: () => void; onCrea
       <div className="absolute inset-0 bg-black/30" onClick={onClose} />
       <div className="relative bg-white rounded-xl border border-slate-200 shadow-lg w-full max-w-md">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-          <h2 className="font-semibold text-slate-800">Nuevo ejecutivo</h2>
+          <h2 className="font-semibold text-slate-800">Nuevo usuario del equipo</h2>
           <button onClick={onClose} className="p-1 rounded-lg hover:bg-slate-100 text-slate-400">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
@@ -161,6 +188,16 @@ function NewExecutiveModal({ onClose, onCreated }: { onClose: () => void; onCrea
               required
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
             />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Perfil</label>
+            <select
+              value={form.role}
+              onChange={(e) => setForm((f) => ({ ...f, role: e.target.value }))}
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-300"
+            >
+              {STAFF_ROLES.map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
+            </select>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Contraseña</label>
@@ -190,7 +227,7 @@ function NewExecutiveModal({ onClose, onCreated }: { onClose: () => void; onCrea
           {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose} className="flex-1 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50">Cancelar</button>
-            <button type="submit" disabled={loading} className="flex-1 py-2 bg-slate-800 text-white rounded-lg text-sm hover:bg-slate-700 disabled:opacity-60">{loading ? "Guardando..." : "Crear ejecutivo"}</button>
+            <button type="submit" disabled={loading} className="flex-1 py-2 bg-slate-800 text-white rounded-lg text-sm hover:bg-slate-700 disabled:opacity-60">{loading ? "Guardando..." : "Crear usuario"}</button>
           </div>
         </form>
       </div>

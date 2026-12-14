@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { formatRut, getDefaultPassword } from "@/lib/rut";
+import { usePermissions } from "@/hooks/usePermissions";
+import { BUYER_PROFILE_LABELS, RESERVATION_STATUS, SHARED_DOC_CATEGORIES } from "@/lib/catalogs";
+import { Alert, Btn, Field, Modal, Pill, api, inputCls } from "@/components/ui/kit";
 import Badge, { DocumentStatusBadge } from "@/components/ui/Badge";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
@@ -19,14 +22,31 @@ interface ClientDetail {
     hasParking: boolean; parkingNumber: string | null;
     proyecto: { id: string; name: string; inmobiliaria: { name: string } } | null;
     status: { id: string; name: string; color: string };
+    reserva: { id: string; status: keyof typeof RESERVATION_STATUS } | null;
   }[];
+  buyerProfile: keyof typeof BUYER_PROFILE_LABELS | null;
   documents: {
     id: string; title: string; status: string; requestNote: string | null;
     reviewNote: string | null; fileName: string | null; fileUrl: string | null;
     createdAt: string; uploadedAt: string | null; reviewedAt: string | null;
     requestedBy: { name: string }; reviewedBy: { name: string } | null;
     project: { name: string } | null;
+    kind: "REQUESTED" | "SHARED";
+    category: string | null;
+    phase: number | null;
   }[];
+}
+
+interface EmailItem {
+  id: string;
+  to: string;
+  subject: string;
+  body: string;
+  kind: string;
+  status: string;
+  error: string | null;
+  sentByName: string | null;
+  sentAt: string;
 }
 
 interface Status { id: string; name: string; color: string }
@@ -37,12 +57,16 @@ export default function ClientDetailPage() {
   const [client, setClient] = useState<ClientDetail | null>(null);
   const [statuses, setStatuses] = useState<Status[]>([]);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<"proyectos" | "documentos">("proyectos");
+  const [tab, setTab] = useState<"proyectos" | "documentos" | "correos">("proyectos");
+  const [emails, setEmails] = useState<EmailItem[] | null>(null);
+  const [openEmail, setOpenEmail] = useState<string | null>(null);
+  const [showShareModal, setShowShareModal] = useState(false);
   const [showProjectModal, setShowProjectModal] = useState(false);
   const [showDocModal, setShowDocModal] = useState(false);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [reviewDoc, setReviewDoc] = useState<ClientDetail["documents"][0] | null>(null);
+  const { can } = usePermissions();
 
   function load() {
     Promise.all([
@@ -55,6 +79,12 @@ export default function ClientDetailPage() {
   }
 
   useEffect(() => { load(); }, [id]);
+
+  useEffect(() => {
+    if (tab === "correos" && emails === null) {
+      api<EmailItem[]>(`/api/clients/${id}/emails`).then(setEmails).catch(() => setEmails([]));
+    }
+  }, [tab, emails, id]);
 
   async function handleDeleteClient() {
     await fetch(`/api/clients/${id}`, { method: "DELETE" });
@@ -118,29 +148,59 @@ export default function ClientDetailPage() {
             <p className="font-medium text-slate-800">{client.phone ?? "—"}</p>
           </div>
           <div>
-            <p className="text-xs text-slate-400 mb-1">Ejecutivo</p>
+            <p className="text-xs text-slate-400 mb-1">Asesor asignado</p>
             <p className="font-medium text-slate-800">{client.executive?.name ?? "—"}</p>
           </div>
+          <div>
+            <p className="text-xs text-slate-400 mb-1">Perfil del comprador</p>
+            <p className="font-medium text-slate-800">{client.buyerProfile ? BUYER_PROFILE_LABELS[client.buyerProfile] : "Sin definir"}</p>
+          </div>
         </div>
-        <div className="flex gap-2 mt-4 pt-4 border-t border-slate-100">
-          <button
-            onClick={() => setShowEditModal(true)}
-            className="text-xs text-slate-600 hover:text-slate-800 transition px-3 py-1.5 rounded-lg hover:bg-slate-100"
+        <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-100">
+          <Link
+            href={`/admin/clientes/${id}/estado-situacion`}
+            className="text-xs text-white bg-slate-800 hover:bg-slate-700 transition px-3 py-1.5 rounded-lg"
           >
-            Editar cliente
-          </button>
-          <button
-            onClick={() => setShowDeleteModal(true)}
-            className="text-xs text-red-500 hover:text-red-700 transition px-3 py-1.5 rounded-lg hover:bg-red-50"
-          >
-            Eliminar cliente
-          </button>
+            Estado de Situación
+          </Link>
+          {can("reservations.manage") && (
+            <Link
+              href={`/admin/reservas/nueva?clientId=${id}`}
+              className="text-xs text-slate-700 border border-slate-200 hover:bg-slate-50 transition px-3 py-1.5 rounded-lg"
+            >
+              Nueva pre-reserva
+            </Link>
+          )}
+          {can("documents.request") && (
+            <button
+              onClick={() => setShowShareModal(true)}
+              className="text-xs text-slate-700 border border-slate-200 hover:bg-slate-50 transition px-3 py-1.5 rounded-lg"
+            >
+              Compartir promesa / oferta
+            </button>
+          )}
+          {can("clients.edit") && (
+            <button
+              onClick={() => setShowEditModal(true)}
+              className="text-xs text-slate-600 hover:text-slate-800 transition px-3 py-1.5 rounded-lg hover:bg-slate-100"
+            >
+              Editar cliente
+            </button>
+          )}
+          {can("clients.delete") && (
+            <button
+              onClick={() => setShowDeleteModal(true)}
+              className="text-xs text-red-500 hover:text-red-700 transition px-3 py-1.5 rounded-lg hover:bg-red-50"
+            >
+              Eliminar cliente
+            </button>
+          )}
         </div>
       </div>
 
       {/* Tabs */}
       <div className="flex gap-1 bg-slate-100 rounded-lg p-1 w-fit">
-        {(["proyectos", "documentos"] as const).map((t) => (
+        {(["proyectos", "documentos", "correos"] as const).map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
@@ -148,7 +208,7 @@ export default function ClientDetailPage() {
               tab === t ? "bg-white shadow-sm text-slate-800" : "text-slate-500 hover:text-slate-700"
             }`}
           >
-            {t} {t === "proyectos" ? `(${client.projects.length})` : `(${client.documents.length})`}
+            {t === "proyectos" ? `Unidades (${client.projects.length})` : t === "documentos" ? `Documentos (${client.documents.length})` : "Correos"}
           </button>
         ))}
       </div>
@@ -156,7 +216,7 @@ export default function ClientDetailPage() {
       {tab === "proyectos" && (
         <div className="space-y-3">
           <div className="flex justify-end">
-            <button
+            {can("units.manage") && <button
               onClick={() => setShowProjectModal(true)}
               className="flex items-center gap-2 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-700 transition"
             >
@@ -164,7 +224,7 @@ export default function ClientDetailPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
               Agregar unidad
-            </button>
+            </button>}
           </div>
 
           {client.projects.length === 0 ? (
@@ -199,6 +259,11 @@ export default function ClientDetailPage() {
                     ))}
                   </select>
                   <Badge color={p.status.color} label={p.status.name} />
+                  {p.reserva && (
+                    <Link href={`/admin/reservas/${p.reserva.id}`} title="Ver reserva">
+                      <Pill color={RESERVATION_STATUS[p.reserva.status].color}>{RESERVATION_STATUS[p.reserva.status].label}</Pill>
+                    </Link>
+                  )}
                   <Link href={`/admin/projects/${p.id}`} className="text-xs text-slate-500 hover:text-slate-700 px-2 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 transition whitespace-nowrap">
                     Ver pasos
                   </Link>
@@ -212,7 +277,7 @@ export default function ClientDetailPage() {
       {tab === "documentos" && (
         <div className="space-y-3">
           <div className="flex justify-end">
-            <button
+            {can("documents.request") && <button
               onClick={() => setShowDocModal(true)}
               className="flex items-center gap-2 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-700 transition"
             >
@@ -220,7 +285,7 @@ export default function ClientDetailPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
               </svg>
               Solicitar documento
-            </button>
+            </button>}
           </div>
 
           {client.documents.length === 0 ? (
@@ -233,14 +298,21 @@ export default function ClientDetailPage() {
                 <div key={doc.id} className="bg-white rounded-xl border border-slate-200 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex-1">
-                      <p className="font-medium text-slate-800 text-sm">{doc.title}</p>
+                      <p className="font-medium text-slate-800 text-sm">
+                        {doc.title}
+                        {doc.kind === "SHARED" && <span className="ml-2 text-xs font-normal text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">Compartido con el cliente</span>}
+                        {doc.phase && <span className="ml-2 text-xs font-normal text-slate-500">{doc.phase === 1 ? "1.ª" : "2.ª"} fase</span>}
+                      </p>
+                      {doc.kind === "SHARED" && doc.fileUrl && (
+                        <a href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-sky-700 underline">{doc.fileName}</a>
+                      )}
                       {doc.requestNote && <p className="text-xs text-slate-400 mt-0.5">{doc.requestNote}</p>}
                       {doc.project && <p className="text-xs text-slate-400">Proyecto: {doc.project.name}</p>}
                       <p className="text-xs text-slate-300 mt-1">Solicitado el {format(new Date(doc.createdAt), "dd MMM yyyy", { locale: es })}</p>
                     </div>
-                    <DocumentStatusBadge status={doc.status} />
+                    {doc.kind !== "SHARED" && <DocumentStatusBadge status={doc.status} />}
                   </div>
-                  {doc.status === "UPLOADED" && (
+                  {doc.kind !== "SHARED" && doc.status === "UPLOADED" && can("documents.review") && (
                     <div className="flex gap-2 mt-3 pt-3 border-t border-slate-100">
                       {doc.fileUrl && (
                         <a
@@ -273,6 +345,51 @@ export default function ClientDetailPage() {
             </div>
           )}
         </div>
+      )}
+
+      {tab === "correos" && (
+        <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100">
+          {emails === null ? (
+            <p className="text-sm text-slate-400 text-center py-8">Cargando…</p>
+          ) : emails.length === 0 ? (
+            <p className="text-sm text-slate-400 text-center py-8">Sin correos enviados.</p>
+          ) : (
+            emails.map((m) => (
+              <div key={m.id} className="px-4 py-3">
+                <button className="w-full text-left flex items-start justify-between gap-3" onClick={() => setOpenEmail(openEmail === m.id ? null : m.id)}>
+                  <div>
+                    <p className="text-sm font-medium text-slate-800">{m.subject}</p>
+                    <p className="text-xs text-slate-400">
+                      Para {m.to} · {new Date(m.sentAt).toLocaleString("es-CL")}{m.sentByName ? ` · ${m.sentByName}` : ""}
+                    </p>
+                  </div>
+                  {m.status !== "SENT" && (
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${m.status === "FAILED" ? "bg-red-50 text-red-600" : "bg-amber-50 text-amber-700"}`}>
+                      {m.status === "FAILED" ? "No enviado" : "Sin proveedor de correo"}
+                    </span>
+                  )}
+                </button>
+                {openEmail === m.id && (
+                  <iframe
+                    title={m.subject}
+                    sandbox=""
+                    srcDoc={m.body}
+                    className="w-full h-96 mt-3 border border-slate-100 rounded-lg"
+                  />
+                )}
+              </div>
+            ))
+          )}
+        </div>
+      )}
+
+      {showShareModal && (
+        <ShareDocModal
+          clientId={id}
+          projects={client.projects}
+          onClose={() => setShowShareModal(false)}
+          onDone={() => { setShowShareModal(false); load(); }}
+        />
       )}
 
       {showProjectModal && (
@@ -335,6 +452,7 @@ function EditClientModal({
     phone: client.phone ?? "",
     rut: formatRut(client.user.rut),
     executiveId: client.executive?.id ?? "",
+    buyerProfile: client.buyerProfile ?? "",
   });
   const [executives, setExecutives] = useState<{ id: string; name: string }[]>([]);
   const [showPassword, setShowPassword] = useState(false);
@@ -371,6 +489,7 @@ function EditClientModal({
           phone: form.phone || null,
           rut: form.rut,
           executiveId: form.executiveId || null,
+          buyerProfile: form.buyerProfile || null,
         }),
       });
       const data = await res.json();
@@ -426,9 +545,16 @@ function EditClientModal({
             </div>
             <p className="text-xs text-slate-400 mt-1">Últimos 6 dígitos del RUT (sin dígito verificador)</p>
           </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Perfil del comprador</label>
+            <select value={form.buyerProfile} onChange={(e) => setForm((f) => ({ ...f, buyerProfile: e.target.value }))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300 bg-white">
+              <option value="">Sin definir</option>
+              {Object.entries(BUYER_PROFILE_LABELS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+            </select>
+          </div>
           {executives.length > 0 && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Ejecutivo asignado</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Asesor asignado</label>
               <select value={form.executiveId} onChange={(e) => setForm((f) => ({ ...f, executiveId: e.target.value }))} className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300 bg-white">
                 <option value="">Sin asignar</option>
                 {executives.map((ex) => <option key={ex.id} value={ex.id}>{ex.name}</option>)}
@@ -775,5 +901,69 @@ function DeleteClientModal({
         </div>
       </div>
     </div>
+  );
+}
+
+function ShareDocModal({ clientId, projects, onClose, onDone }: {
+  clientId: string;
+  projects: ClientDetail["projects"];
+  onClose: () => void;
+  onDone: () => void;
+}) {
+  const [category, setCategory] = useState("PROMESA");
+  const [title, setTitle] = useState("");
+  const [projectId, setProjectId] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!file) { setError("Adjunta el archivo"); return; }
+    setSaving(true);
+    setError("");
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("category", category);
+    fd.append("title", title);
+    if (projectId) fd.append("projectId", projectId);
+    try {
+      await api(`/api/clients/${clientId}/shared-documents`, { method: "POST", body: fd });
+      onDone();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <Modal title="Compartir un documento con el cliente" onClose={onClose}>
+      <form onSubmit={submit} className="space-y-3">
+        <p className="text-xs text-slate-500">El cliente lo verá en &quot;Documentos de tu compra&quot; de su portal.</p>
+        <Field label="Tipo">
+          <select className={inputCls} value={category} onChange={(e) => setCategory(e.target.value)}>
+            {Object.entries(SHARED_DOC_CATEGORIES).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
+          </select>
+        </Field>
+        <Field label="Título (opcional)"><input className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={SHARED_DOC_CATEGORIES[category as keyof typeof SHARED_DOC_CATEGORIES]} /></Field>
+        {projects.length > 0 && (
+          <Field label="Unidad">
+            <select className={inputCls} value={projectId} onChange={(e) => setProjectId(e.target.value)}>
+              <option value="">General</option>
+              {projects.map((p) => <option key={p.id} value={p.id}>{p.proyecto?.name ?? p.name}{p.unitNumber ? ` ${p.unitNumber}` : ""}</option>)}
+            </select>
+          </Field>
+        )}
+        <Field label="Archivo (PDF o imagen, hasta 15 MB)">
+          <input type="file" accept=".pdf,image/*" className="text-sm" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+        </Field>
+        {error && <Alert>{error}</Alert>}
+        <div className="flex justify-end gap-2">
+          <Btn variant="secondary" onClick={onClose}>Cancelar</Btn>
+          <Btn type="submit" disabled={saving}>{saving ? "Subiendo..." : "Compartir"}</Btn>
+        </div>
+      </form>
+    </Modal>
   );
 }

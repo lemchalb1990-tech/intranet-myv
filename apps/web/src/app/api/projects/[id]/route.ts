@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff, canAccessClient } from "@/lib/authz";
+import { unidadFields } from "@/lib/reservas";
 import { prisma } from "@/lib/db";
 import { sendStatusChangeEmail } from "@/lib/email";
+import { SAFE_USER_SELECT } from "@/lib/safe-user";
 
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff();
+  if (!guard.ok) return guard.response;
 
   const { id } = await params;
   const unidad = await prisma.unidad.findUnique({
@@ -22,7 +22,7 @@ export async function GET(
     },
   });
 
-  if (!unidad) {
+  if (!unidad || !(await canAccessClient(guard.ctx, unidad.clientId))) {
     return NextResponse.json({ error: "No encontrado" }, { status: 404 });
   }
 
@@ -33,10 +33,8 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("units.manage");
+  if (!guard.ok) return guard.response;
 
   const { id } = await params;
   const body = await req.json();
@@ -45,10 +43,10 @@ export async function PATCH(
   try {
     const existing = await prisma.unidad.findUnique({
       where: { id },
-      include: { status: true, client: { include: { user: true } } },
+      include: { status: true, client: { include: { user: { select: SAFE_USER_SELECT } } } },
     });
 
-    if (!existing) {
+    if (!existing || !(await canAccessClient(guard.ctx, existing.clientId))) {
       return NextResponse.json({ error: "Proyecto no encontrado" }, { status: 404 });
     }
 
@@ -68,8 +66,9 @@ export async function PATCH(
         parkingNumber: parkingNumber !== undefined ? parkingNumber : undefined,
         deliveryDate: deliveryDate ? new Date(deliveryDate) : undefined,
         notes: notes !== undefined ? notes : undefined,
+        ...unidadFields(body),
       },
-      include: { status: true, proyecto: { include: { inmobiliaria: true } }, client: { include: { user: true } } },
+      include: { status: true, proyecto: { include: { inmobiliaria: true } }, client: { include: { user: { select: SAFE_USER_SELECT } } } },
     });
 
     if (statusId && statusId !== existing.statusId) {
@@ -78,7 +77,8 @@ export async function PATCH(
           updated.client.user.email,
           updated.client.user.name,
           updated.name,
-          updated.status.name
+          updated.status.name,
+          { clientId: updated.clientId }
         );
       } catch (err) {
         console.error("Email error:", err);
@@ -96,10 +96,8 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("units.delete");
+  if (!guard.ok) return guard.response;
 
   const { id } = await params;
   await prisma.unidad.delete({ where: { id } });

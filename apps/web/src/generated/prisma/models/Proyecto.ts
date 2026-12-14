@@ -30,9 +30,12 @@ export type ProyectoMinAggregateOutputType = {
   name: string | null
   type: string | null
   address: string | null
+  comuna: string | null
+  deliveryType: $Enums.DeliveryType | null
   deliveryStatus: $Enums.DeliveryStatus | null
   deliveryDate: Date | null
   description: string | null
+  defaultStatusId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -43,9 +46,12 @@ export type ProyectoMaxAggregateOutputType = {
   name: string | null
   type: string | null
   address: string | null
+  comuna: string | null
+  deliveryType: $Enums.DeliveryType | null
   deliveryStatus: $Enums.DeliveryStatus | null
   deliveryDate: Date | null
   description: string | null
+  defaultStatusId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,9 +62,12 @@ export type ProyectoCountAggregateOutputType = {
   name: number
   type: number
   address: number
+  comuna: number
+  deliveryType: number
   deliveryStatus: number
   deliveryDate: number
   description: number
+  defaultStatusId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -71,9 +80,12 @@ export type ProyectoMinAggregateInputType = {
   name?: true
   type?: true
   address?: true
+  comuna?: true
+  deliveryType?: true
   deliveryStatus?: true
   deliveryDate?: true
   description?: true
+  defaultStatusId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -84,9 +96,12 @@ export type ProyectoMaxAggregateInputType = {
   name?: true
   type?: true
   address?: true
+  comuna?: true
+  deliveryType?: true
   deliveryStatus?: true
   deliveryDate?: true
   description?: true
+  defaultStatusId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -97,9 +112,12 @@ export type ProyectoCountAggregateInputType = {
   name?: true
   type?: true
   address?: true
+  comuna?: true
+  deliveryType?: true
   deliveryStatus?: true
   deliveryDate?: true
   description?: true
+  defaultStatusId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -183,9 +201,12 @@ export type ProyectoGroupByOutputType = {
   name: string
   type: string
   address: string | null
+  comuna: string | null
+  deliveryType: $Enums.DeliveryType | null
   deliveryStatus: $Enums.DeliveryStatus | null
   deliveryDate: Date | null
   description: string | null
+  defaultStatusId: string | null
   createdAt: Date
   updatedAt: Date
   _count: ProyectoCountAggregateOutputType | null
@@ -217,12 +238,16 @@ export type ProyectoWhereInput = {
   name?: Prisma.StringFilter<"Proyecto"> | string
   type?: Prisma.StringFilter<"Proyecto"> | string
   address?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  comuna?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeNullableFilter<"Proyecto"> | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.EnumDeliveryStatusNullableFilter<"Proyecto"> | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.DateTimeNullableFilter<"Proyecto"> | Date | string | null
   description?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  defaultStatusId?: Prisma.StringNullableFilter<"Proyecto"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Proyecto"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Proyecto"> | Date | string
   inmobiliaria?: Prisma.XOR<Prisma.InmobiliariaScalarRelationFilter, Prisma.InmobiliariaWhereInput>
+  defaultStatus?: Prisma.XOR<Prisma.ProjectStatusNullableScalarRelationFilter, Prisma.ProjectStatusWhereInput> | null
   unidades?: Prisma.UnidadListRelationFilter
 }
 
@@ -232,12 +257,16 @@ export type ProyectoOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  comuna?: Prisma.SortOrderInput | Prisma.SortOrder
+  deliveryType?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryDate?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultStatusId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   inmobiliaria?: Prisma.InmobiliariaOrderByWithRelationInput
+  defaultStatus?: Prisma.ProjectStatusOrderByWithRelationInput
   unidades?: Prisma.UnidadOrderByRelationAggregateInput
 }
 
@@ -250,12 +279,16 @@ export type ProyectoWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Proyecto"> | string
   type?: Prisma.StringFilter<"Proyecto"> | string
   address?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  comuna?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeNullableFilter<"Proyecto"> | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.EnumDeliveryStatusNullableFilter<"Proyecto"> | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.DateTimeNullableFilter<"Proyecto"> | Date | string | null
   description?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  defaultStatusId?: Prisma.StringNullableFilter<"Proyecto"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Proyecto"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Proyecto"> | Date | string
   inmobiliaria?: Prisma.XOR<Prisma.InmobiliariaScalarRelationFilter, Prisma.InmobiliariaWhereInput>
+  defaultStatus?: Prisma.XOR<Prisma.ProjectStatusNullableScalarRelationFilter, Prisma.ProjectStatusWhereInput> | null
   unidades?: Prisma.UnidadListRelationFilter
 }, "id">
 
@@ -265,9 +298,12 @@ export type ProyectoOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  comuna?: Prisma.SortOrderInput | Prisma.SortOrder
+  deliveryType?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrderInput | Prisma.SortOrder
   deliveryDate?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  defaultStatusId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProyectoCountOrderByAggregateInput
@@ -284,9 +320,12 @@ export type ProyectoScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Proyecto"> | string
   type?: Prisma.StringWithAggregatesFilter<"Proyecto"> | string
   address?: Prisma.StringNullableWithAggregatesFilter<"Proyecto"> | string | null
+  comuna?: Prisma.StringNullableWithAggregatesFilter<"Proyecto"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeNullableWithAggregatesFilter<"Proyecto"> | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.EnumDeliveryStatusNullableWithAggregatesFilter<"Proyecto"> | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.DateTimeNullableWithAggregatesFilter<"Proyecto"> | Date | string | null
   description?: Prisma.StringNullableWithAggregatesFilter<"Proyecto"> | string | null
+  defaultStatusId?: Prisma.StringNullableWithAggregatesFilter<"Proyecto"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Proyecto"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Proyecto"> | Date | string
 }
@@ -296,12 +335,15 @@ export type ProyectoCreateInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inmobiliaria: Prisma.InmobiliariaCreateNestedOneWithoutProyectosInput
+  defaultStatus?: Prisma.ProjectStatusCreateNestedOneWithoutProyectoDefaultInput
   unidades?: Prisma.UnidadCreateNestedManyWithoutProyectoInput
 }
 
@@ -311,9 +353,12 @@ export type ProyectoUncheckedCreateInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
+  defaultStatusId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   unidades?: Prisma.UnidadUncheckedCreateNestedManyWithoutProyectoInput
@@ -324,12 +369,15 @@ export type ProyectoUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inmobiliaria?: Prisma.InmobiliariaUpdateOneRequiredWithoutProyectosNestedInput
+  defaultStatus?: Prisma.ProjectStatusUpdateOneWithoutProyectoDefaultNestedInput
   unidades?: Prisma.UnidadUpdateManyWithoutProyectoNestedInput
 }
 
@@ -339,9 +387,12 @@ export type ProyectoUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultStatusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unidades?: Prisma.UnidadUncheckedUpdateManyWithoutProyectoNestedInput
@@ -353,9 +404,12 @@ export type ProyectoCreateManyInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
+  defaultStatusId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -365,6 +419,8 @@ export type ProyectoUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -378,9 +434,12 @@ export type ProyectoUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultStatusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -401,9 +460,12 @@ export type ProyectoCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  comuna?: Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   deliveryDate?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  defaultStatusId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -414,9 +476,12 @@ export type ProyectoMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  comuna?: Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   deliveryDate?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  defaultStatusId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -427,9 +492,12 @@ export type ProyectoMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   type?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  comuna?: Prisma.SortOrder
+  deliveryType?: Prisma.SortOrder
   deliveryStatus?: Prisma.SortOrder
   deliveryDate?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  defaultStatusId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -481,12 +549,54 @@ export type ProyectoUncheckedUpdateManyWithoutInmobiliariaNestedInput = {
   deleteMany?: Prisma.ProyectoScalarWhereInput | Prisma.ProyectoScalarWhereInput[]
 }
 
+export type NullableEnumDeliveryTypeFieldUpdateOperationsInput = {
+  set?: $Enums.DeliveryType | null
+}
+
 export type NullableEnumDeliveryStatusFieldUpdateOperationsInput = {
   set?: $Enums.DeliveryStatus | null
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
+export type ProyectoCreateNestedManyWithoutDefaultStatusInput = {
+  create?: Prisma.XOR<Prisma.ProyectoCreateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput> | Prisma.ProyectoCreateWithoutDefaultStatusInput[] | Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput[]
+  connectOrCreate?: Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput | Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput[]
+  createMany?: Prisma.ProyectoCreateManyDefaultStatusInputEnvelope
+  connect?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+}
+
+export type ProyectoUncheckedCreateNestedManyWithoutDefaultStatusInput = {
+  create?: Prisma.XOR<Prisma.ProyectoCreateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput> | Prisma.ProyectoCreateWithoutDefaultStatusInput[] | Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput[]
+  connectOrCreate?: Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput | Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput[]
+  createMany?: Prisma.ProyectoCreateManyDefaultStatusInputEnvelope
+  connect?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+}
+
+export type ProyectoUpdateManyWithoutDefaultStatusNestedInput = {
+  create?: Prisma.XOR<Prisma.ProyectoCreateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput> | Prisma.ProyectoCreateWithoutDefaultStatusInput[] | Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput[]
+  connectOrCreate?: Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput | Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput[]
+  upsert?: Prisma.ProyectoUpsertWithWhereUniqueWithoutDefaultStatusInput | Prisma.ProyectoUpsertWithWhereUniqueWithoutDefaultStatusInput[]
+  createMany?: Prisma.ProyectoCreateManyDefaultStatusInputEnvelope
+  set?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  disconnect?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  delete?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  connect?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  update?: Prisma.ProyectoUpdateWithWhereUniqueWithoutDefaultStatusInput | Prisma.ProyectoUpdateWithWhereUniqueWithoutDefaultStatusInput[]
+  updateMany?: Prisma.ProyectoUpdateManyWithWhereWithoutDefaultStatusInput | Prisma.ProyectoUpdateManyWithWhereWithoutDefaultStatusInput[]
+  deleteMany?: Prisma.ProyectoScalarWhereInput | Prisma.ProyectoScalarWhereInput[]
+}
+
+export type ProyectoUncheckedUpdateManyWithoutDefaultStatusNestedInput = {
+  create?: Prisma.XOR<Prisma.ProyectoCreateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput> | Prisma.ProyectoCreateWithoutDefaultStatusInput[] | Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput[]
+  connectOrCreate?: Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput | Prisma.ProyectoCreateOrConnectWithoutDefaultStatusInput[]
+  upsert?: Prisma.ProyectoUpsertWithWhereUniqueWithoutDefaultStatusInput | Prisma.ProyectoUpsertWithWhereUniqueWithoutDefaultStatusInput[]
+  createMany?: Prisma.ProyectoCreateManyDefaultStatusInputEnvelope
+  set?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  disconnect?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  delete?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  connect?: Prisma.ProyectoWhereUniqueInput | Prisma.ProyectoWhereUniqueInput[]
+  update?: Prisma.ProyectoUpdateWithWhereUniqueWithoutDefaultStatusInput | Prisma.ProyectoUpdateWithWhereUniqueWithoutDefaultStatusInput[]
+  updateMany?: Prisma.ProyectoUpdateManyWithWhereWithoutDefaultStatusInput | Prisma.ProyectoUpdateManyWithWhereWithoutDefaultStatusInput[]
+  deleteMany?: Prisma.ProyectoScalarWhereInput | Prisma.ProyectoScalarWhereInput[]
 }
 
 export type ProyectoCreateNestedOneWithoutUnidadesInput = {
@@ -510,11 +620,14 @@ export type ProyectoCreateWithoutInmobiliariaInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  defaultStatus?: Prisma.ProjectStatusCreateNestedOneWithoutProyectoDefaultInput
   unidades?: Prisma.UnidadCreateNestedManyWithoutProyectoInput
 }
 
@@ -523,9 +636,12 @@ export type ProyectoUncheckedCreateWithoutInmobiliariaInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
+  defaultStatusId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   unidades?: Prisma.UnidadUncheckedCreateNestedManyWithoutProyectoInput
@@ -566,11 +682,72 @@ export type ProyectoScalarWhereInput = {
   name?: Prisma.StringFilter<"Proyecto"> | string
   type?: Prisma.StringFilter<"Proyecto"> | string
   address?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  comuna?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  deliveryType?: Prisma.EnumDeliveryTypeNullableFilter<"Proyecto"> | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.EnumDeliveryStatusNullableFilter<"Proyecto"> | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.DateTimeNullableFilter<"Proyecto"> | Date | string | null
   description?: Prisma.StringNullableFilter<"Proyecto"> | string | null
+  defaultStatusId?: Prisma.StringNullableFilter<"Proyecto"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Proyecto"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Proyecto"> | Date | string
+}
+
+export type ProyectoCreateWithoutDefaultStatusInput = {
+  id?: string
+  name: string
+  type?: string
+  address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
+  deliveryStatus?: $Enums.DeliveryStatus | null
+  deliveryDate?: Date | string | null
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inmobiliaria: Prisma.InmobiliariaCreateNestedOneWithoutProyectosInput
+  unidades?: Prisma.UnidadCreateNestedManyWithoutProyectoInput
+}
+
+export type ProyectoUncheckedCreateWithoutDefaultStatusInput = {
+  id?: string
+  inmobiliariaId: string
+  name: string
+  type?: string
+  address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
+  deliveryStatus?: $Enums.DeliveryStatus | null
+  deliveryDate?: Date | string | null
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  unidades?: Prisma.UnidadUncheckedCreateNestedManyWithoutProyectoInput
+}
+
+export type ProyectoCreateOrConnectWithoutDefaultStatusInput = {
+  where: Prisma.ProyectoWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProyectoCreateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput>
+}
+
+export type ProyectoCreateManyDefaultStatusInputEnvelope = {
+  data: Prisma.ProyectoCreateManyDefaultStatusInput | Prisma.ProyectoCreateManyDefaultStatusInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProyectoUpsertWithWhereUniqueWithoutDefaultStatusInput = {
+  where: Prisma.ProyectoWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProyectoUpdateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedUpdateWithoutDefaultStatusInput>
+  create: Prisma.XOR<Prisma.ProyectoCreateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedCreateWithoutDefaultStatusInput>
+}
+
+export type ProyectoUpdateWithWhereUniqueWithoutDefaultStatusInput = {
+  where: Prisma.ProyectoWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProyectoUpdateWithoutDefaultStatusInput, Prisma.ProyectoUncheckedUpdateWithoutDefaultStatusInput>
+}
+
+export type ProyectoUpdateManyWithWhereWithoutDefaultStatusInput = {
+  where: Prisma.ProyectoScalarWhereInput
+  data: Prisma.XOR<Prisma.ProyectoUpdateManyMutationInput, Prisma.ProyectoUncheckedUpdateManyWithoutDefaultStatusInput>
 }
 
 export type ProyectoCreateWithoutUnidadesInput = {
@@ -578,12 +755,15 @@ export type ProyectoCreateWithoutUnidadesInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inmobiliaria: Prisma.InmobiliariaCreateNestedOneWithoutProyectosInput
+  defaultStatus?: Prisma.ProjectStatusCreateNestedOneWithoutProyectoDefaultInput
 }
 
 export type ProyectoUncheckedCreateWithoutUnidadesInput = {
@@ -592,9 +772,12 @@ export type ProyectoUncheckedCreateWithoutUnidadesInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
+  defaultStatusId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -620,12 +803,15 @@ export type ProyectoUpdateWithoutUnidadesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inmobiliaria?: Prisma.InmobiliariaUpdateOneRequiredWithoutProyectosNestedInput
+  defaultStatus?: Prisma.ProjectStatusUpdateOneWithoutProyectoDefaultNestedInput
 }
 
 export type ProyectoUncheckedUpdateWithoutUnidadesInput = {
@@ -634,9 +820,12 @@ export type ProyectoUncheckedUpdateWithoutUnidadesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultStatusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -646,9 +835,12 @@ export type ProyectoCreateManyInmobiliariaInput = {
   name: string
   type?: string
   address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
   deliveryStatus?: $Enums.DeliveryStatus | null
   deliveryDate?: Date | string | null
   description?: string | null
+  defaultStatusId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -658,11 +850,14 @@ export type ProyectoUpdateWithoutInmobiliariaInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  defaultStatus?: Prisma.ProjectStatusUpdateOneWithoutProyectoDefaultNestedInput
   unidades?: Prisma.UnidadUpdateManyWithoutProyectoNestedInput
 }
 
@@ -671,9 +866,12 @@ export type ProyectoUncheckedUpdateWithoutInmobiliariaInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultStatusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   unidades?: Prisma.UnidadUncheckedUpdateManyWithoutProyectoNestedInput
@@ -684,6 +882,71 @@ export type ProyectoUncheckedUpdateManyWithoutInmobiliariaInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
+  deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
+  deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultStatusId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProyectoCreateManyDefaultStatusInput = {
+  id?: string
+  inmobiliariaId: string
+  name: string
+  type?: string
+  address?: string | null
+  comuna?: string | null
+  deliveryType?: $Enums.DeliveryType | null
+  deliveryStatus?: $Enums.DeliveryStatus | null
+  deliveryDate?: Date | string | null
+  description?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProyectoUpdateWithoutDefaultStatusInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
+  deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
+  deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inmobiliaria?: Prisma.InmobiliariaUpdateOneRequiredWithoutProyectosNestedInput
+  unidades?: Prisma.UnidadUpdateManyWithoutProyectoNestedInput
+}
+
+export type ProyectoUncheckedUpdateWithoutDefaultStatusInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inmobiliariaId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
+  deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
+  deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  unidades?: Prisma.UnidadUncheckedUpdateManyWithoutProyectoNestedInput
+}
+
+export type ProyectoUncheckedUpdateManyWithoutDefaultStatusInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  inmobiliariaId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  comuna?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
   deliveryStatus?: Prisma.NullableEnumDeliveryStatusFieldUpdateOperationsInput | $Enums.DeliveryStatus | null
   deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -728,12 +991,16 @@ export type ProyectoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   type?: boolean
   address?: boolean
+  comuna?: boolean
+  deliveryType?: boolean
   deliveryStatus?: boolean
   deliveryDate?: boolean
   description?: boolean
+  defaultStatusId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   inmobiliaria?: boolean | Prisma.InmobiliariaDefaultArgs<ExtArgs>
+  defaultStatus?: boolean | Prisma.Proyecto$defaultStatusArgs<ExtArgs>
   unidades?: boolean | Prisma.Proyecto$unidadesArgs<ExtArgs>
   _count?: boolean | Prisma.ProyectoCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["proyecto"]>
@@ -744,12 +1011,16 @@ export type ProyectoSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   type?: boolean
   address?: boolean
+  comuna?: boolean
+  deliveryType?: boolean
   deliveryStatus?: boolean
   deliveryDate?: boolean
   description?: boolean
+  defaultStatusId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   inmobiliaria?: boolean | Prisma.InmobiliariaDefaultArgs<ExtArgs>
+  defaultStatus?: boolean | Prisma.Proyecto$defaultStatusArgs<ExtArgs>
 }, ExtArgs["result"]["proyecto"]>
 
 export type ProyectoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -758,12 +1029,16 @@ export type ProyectoSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   type?: boolean
   address?: boolean
+  comuna?: boolean
+  deliveryType?: boolean
   deliveryStatus?: boolean
   deliveryDate?: boolean
   description?: boolean
+  defaultStatusId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   inmobiliaria?: boolean | Prisma.InmobiliariaDefaultArgs<ExtArgs>
+  defaultStatus?: boolean | Prisma.Proyecto$defaultStatusArgs<ExtArgs>
 }, ExtArgs["result"]["proyecto"]>
 
 export type ProyectoSelectScalar = {
@@ -772,30 +1047,37 @@ export type ProyectoSelectScalar = {
   name?: boolean
   type?: boolean
   address?: boolean
+  comuna?: boolean
+  deliveryType?: boolean
   deliveryStatus?: boolean
   deliveryDate?: boolean
   description?: boolean
+  defaultStatusId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProyectoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "inmobiliariaId" | "name" | "type" | "address" | "deliveryStatus" | "deliveryDate" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["proyecto"]>
+export type ProyectoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "inmobiliariaId" | "name" | "type" | "address" | "comuna" | "deliveryType" | "deliveryStatus" | "deliveryDate" | "description" | "defaultStatusId" | "createdAt" | "updatedAt", ExtArgs["result"]["proyecto"]>
 export type ProyectoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inmobiliaria?: boolean | Prisma.InmobiliariaDefaultArgs<ExtArgs>
+  defaultStatus?: boolean | Prisma.Proyecto$defaultStatusArgs<ExtArgs>
   unidades?: boolean | Prisma.Proyecto$unidadesArgs<ExtArgs>
   _count?: boolean | Prisma.ProyectoCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProyectoIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inmobiliaria?: boolean | Prisma.InmobiliariaDefaultArgs<ExtArgs>
+  defaultStatus?: boolean | Prisma.Proyecto$defaultStatusArgs<ExtArgs>
 }
 export type ProyectoIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inmobiliaria?: boolean | Prisma.InmobiliariaDefaultArgs<ExtArgs>
+  defaultStatus?: boolean | Prisma.Proyecto$defaultStatusArgs<ExtArgs>
 }
 
 export type $ProyectoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Proyecto"
   objects: {
     inmobiliaria: Prisma.$InmobiliariaPayload<ExtArgs>
+    defaultStatus: Prisma.$ProjectStatusPayload<ExtArgs> | null
     unidades: Prisma.$UnidadPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -804,9 +1086,12 @@ export type $ProyectoPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     type: string
     address: string | null
+    comuna: string | null
+    deliveryType: $Enums.DeliveryType | null
     deliveryStatus: $Enums.DeliveryStatus | null
     deliveryDate: Date | null
     description: string | null
+    defaultStatusId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["proyecto"]>
@@ -1204,6 +1489,7 @@ readonly fields: ProyectoFieldRefs;
 export interface Prisma__ProyectoClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   inmobiliaria<T extends Prisma.InmobiliariaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InmobiliariaDefaultArgs<ExtArgs>>): Prisma.Prisma__InmobiliariaClient<runtime.Types.Result.GetResult<Prisma.$InmobiliariaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  defaultStatus<T extends Prisma.Proyecto$defaultStatusArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Proyecto$defaultStatusArgs<ExtArgs>>): Prisma.Prisma__ProjectStatusClient<runtime.Types.Result.GetResult<Prisma.$ProjectStatusPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   unidades<T extends Prisma.Proyecto$unidadesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Proyecto$unidadesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnidadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1239,9 +1525,12 @@ export interface ProyectoFieldRefs {
   readonly name: Prisma.FieldRef<"Proyecto", 'String'>
   readonly type: Prisma.FieldRef<"Proyecto", 'String'>
   readonly address: Prisma.FieldRef<"Proyecto", 'String'>
+  readonly comuna: Prisma.FieldRef<"Proyecto", 'String'>
+  readonly deliveryType: Prisma.FieldRef<"Proyecto", 'DeliveryType'>
   readonly deliveryStatus: Prisma.FieldRef<"Proyecto", 'DeliveryStatus'>
   readonly deliveryDate: Prisma.FieldRef<"Proyecto", 'DateTime'>
   readonly description: Prisma.FieldRef<"Proyecto", 'String'>
+  readonly defaultStatusId: Prisma.FieldRef<"Proyecto", 'String'>
   readonly createdAt: Prisma.FieldRef<"Proyecto", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Proyecto", 'DateTime'>
 }
@@ -1642,6 +1931,25 @@ export type ProyectoDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Proyectos to delete.
    */
   limit?: number
+}
+
+/**
+ * Proyecto.defaultStatus
+ */
+export type Proyecto$defaultStatusArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectStatus
+   */
+  select?: Prisma.ProjectStatusSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProjectStatus
+   */
+  omit?: Prisma.ProjectStatusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProjectStatusInclude<ExtArgs> | null
+  where?: Prisma.ProjectStatusWhereInput
 }
 
 /**

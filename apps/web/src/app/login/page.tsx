@@ -4,6 +4,14 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { formatRut, validateRut } from "@/lib/rut";
 
+const MS_ERRORS: Record<string, string> = {
+  microsoft_no_configurado: "El ingreso con Microsoft no está habilitado.",
+  usuario_no_registrado: "Tu cuenta de Microsoft no está registrada en la plataforma o está inactiva. Pide al administrador que te agregue al equipo.",
+  sesion_expirada: "La solicitud de ingreso expiró. Intenta nuevamente.",
+  estado_invalido: "La solicitud de ingreso no es válida. Intenta nuevamente.",
+  no_se_pudo_validar: "No se pudo validar tu cuenta de Microsoft. Intenta nuevamente.",
+};
+
 export default function LoginPage() {
   const router = useRouter();
   const [identifier, setIdentifier] = useState("");
@@ -13,6 +21,7 @@ export default function LoginPage() {
   const [platformName, setPlatformName] = useState("Intranet MYV");
   const [logoUrl, setLogoUrl] = useState<string | null>(null);
   const [primaryColor, setPrimaryColor] = useState("#475569");
+  const [microsoftLogin, setMicrosoftLogin] = useState(false);
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -30,6 +39,9 @@ export default function LoginPage() {
         if (d.platformName) setPlatformName(d.platformName);
         if (d.logoUrl) setLogoUrl(d.logoUrl);
         if (d.primaryColor) setPrimaryColor(d.primaryColor);
+        setMicrosoftLogin(!!d.microsoftLogin);
+        const code = new URLSearchParams(window.location.search).get("error");
+        if (code) setError(MS_ERRORS[code] ?? "No se pudo ingresar con Microsoft.");
       })
       .catch(() => {});
   }, [router]);
@@ -150,6 +162,25 @@ export default function LoginPage() {
             >
               {loading ? "Iniciando sesión..." : "Ingresar"}
             </button>
+            {microsoftLogin && (
+              <>
+                <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <span className="h-px flex-1 bg-slate-200" /> o <span className="h-px flex-1 bg-slate-200" />
+                </div>
+                <a
+                  href="/api/auth/microsoft"
+                  className="w-full py-2.5 rounded-lg border border-slate-200 text-slate-700 text-sm font-medium flex items-center justify-center gap-2 hover:bg-slate-50 transition"
+                >
+                  <svg className="w-4 h-4" viewBox="0 0 21 21" aria-hidden="true">
+                    <rect x="1" y="1" width="9" height="9" fill="#f25022" />
+                    <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
+                    <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
+                    <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
+                  </svg>
+                  Ingresar con Microsoft (equipo M&amp;V)
+                </a>
+              </>
+            )}
           </form>
         </div>
         <p className="text-center text-xs text-slate-400 mt-4">

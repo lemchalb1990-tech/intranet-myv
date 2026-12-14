@@ -6,6 +6,8 @@ const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 function createPrismaClient() {
   const adapter = new PrismaPg({
     connectionString: process.env.DATABASE_URL!,
+    // Opcional: limita el pool (útil en pruebas locales con PGlite, que acepta una conexión).
+    ...(process.env.DATABASE_POOL_MAX ? { max: Number(process.env.DATABASE_POOL_MAX) } : {}),
   });
   return new PrismaClient({
     adapter,

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { saveFile } from "@/lib/storage";
+import { canAccessClient, getStaffContext } from "@/lib/authz";
+import { SAFE_USER_SELECT } from "@/lib/safe-user";
 
 const MAX_SIZE = 10 * 1024 * 1024; // 10MB
 const ALLOWED_TYPES = [
@@ -23,14 +25,19 @@ export async function POST(
 
   const doc = await prisma.document.findUnique({
     where: { id },
-    include: { client: { include: { user: true } } },
+    include: { client: { include: { user: { select: SAFE_USER_SELECT } } } },
   });
 
   if (!doc) return NextResponse.json({ error: "Documento no encontrado" }, { status: 404 });
 
   if (session.role === "CLIENT") {
     const client = await prisma.client.findUnique({ where: { userId: session.userId } });
-    if (!client || doc.clientId !== client.id) {
+    if (!client || doc.clientId !== client.id || doc.kind === "SHARED" || doc.status === "APPROVED") {
+      return NextResponse.json({ error: "No autorizado" }, { status: 403 });
+    }
+  } else {
+    const ctx = await getStaffContext();
+    if (!ctx || !ctx.can("documents.request") || !(await canAccessClient(ctx, doc.clientId))) {
       return NextResponse.json({ error: "No autorizado" }, { status: 403 });
     }
   }

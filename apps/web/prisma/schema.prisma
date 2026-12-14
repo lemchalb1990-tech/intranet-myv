@@ -11,6 +11,13 @@ enum Role {
   SUPER_ADMIN
   EXECUTIVE
   CLIENT
+  ADMIN
+  OPERATOR
+  SALES_ADVISOR
+  SALES_MANAGER
+  CREDIT_MANAGER
+  DELIVERY
+  MARKETING
 }
 
 enum DocumentStatus {
@@ -18,6 +25,42 @@ enum DocumentStatus {
   UPLOADED
   APPROVED
   REJECTED
+}
+
+enum DeliveryType {
+  INMEDIATA
+  FUTURA
+}
+
+enum BuyerProfile {
+  DEPENDIENTE
+  INDEPENDIENTE
+  DUENO_EMPRESA
+  RENTISTA
+}
+
+enum ReservationStatus {
+  PRE_RESERVA
+  RESERVADA
+  DEVOLUCION_SOLICITADA
+  DEVUELTA
+  ANULADA
+}
+
+enum ReservationChannel {
+  CRM_INMOBILIARIA
+  CORREO
+}
+
+enum DocumentKind {
+  REQUESTED
+  SHARED
+}
+
+enum ContentType {
+  VIDEO
+  GUIA
+  DOCUMENTO
 }
 
 enum DeliveryStatus {
@@ -37,7 +80,16 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
+  // Ley de datos personales: consentimiento del cliente al ingresar.
+  consentAt      DateTime?
+  consentVersion String?
+  // Ingreso con Microsoft 365 (Entra ID): object id del usuario.
+  microsoftOid   String?   @unique
+  lastLoginAt    DateTime?
+
   client             Client?
+  accessLogs         AccessLog[]
+  ventas             Venta[]    @relation("VentaEjecutivo")
   assignedClients    Client[]   @relation("ExecutiveClients")
   reviewedDocuments  Document[] @relation("DocumentReviewer")
   requestedDocuments Document[] @relation("DocumentRequester")
@@ -51,8 +103,11 @@ model Client {
   phone       String?
   executiveId String?
   executive   User?      @relation("ExecutiveClients", fields: [executiveId], references: [id])
+  buyerProfile BuyerProfile?
   projects    Unidad[]
   documents   Document[]
+  estadoSituacion EstadoSituacion?
+  emailLogs   EmailLog[]
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 }
@@ -74,6 +129,8 @@ model Proyecto {
   name            String
   type            String          @default("Departamento")
   address         String?
+  comuna          String?
+  deliveryType    DeliveryType?
   deliveryStatus  DeliveryStatus?
   deliveryDate    DateTime?
   description     String?
@@ -113,9 +170,21 @@ model Unidad {
   status        ProjectStatus @relation(fields: [statusId], references: [id])
   deliveryDate  DateTime?
   notes         String?
+  // Ficha comercial de la unidad
+  deliveryType  DeliveryType?
+  modelo        String?
+  tipologia     String?
+  orientacion   String?
+  superficieM2        Float?
+  superficieTerrazaM2 Float?
+  precioListaUF       Float?
+  precioEstacionamientoUF Float?
+  precioBodegaUF      Float?
   documents          Document[]
   steps              UnitStep[]
   notificationLogs   NotificationLog[]
+  reserva            Reserva?
+  venta              Venta?
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
 
@@ -156,6 +225,12 @@ model Document {
   fileType      String?
   fileSize      Int?
   status        DocumentStatus @default(PENDING)
+  kind          DocumentKind   @default(REQUESTED)
+  // Documentos que MYV comparte con el cliente: PROMESA, OFERTA, OTRO
+  category      String?
+  phase         Int?
+  requirementId String?
+  requirement   RequirementTemplate? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
   reviewNote    String?
   reviewedById  String?
   reviewedBy    User?          @relation("DocumentReviewer", fields: [reviewedById], references: [id])
@@ -180,6 +255,8 @@ model NotificationLog {
 
 model EmailTemplate {
   id        String   @id @default(cuid())
+  // Plantillas del sistema (procedimiento de reserva, aviso de pre-reserva...)
+  key       String?  @unique
   name      String
   subject   String
   body      String
@@ -202,6 +279,186 @@ model Settings {
   smtpFrom       String?
   resendApiKey   String?
   resendFrom     String?
+  // Correos que reciben el aviso de cada pre-reserva (separados por coma)
+  preReservaNotifyEmails String?
+  // Datos bancarios para la reserva que se insertan en el procedimiento
+  reservaBankInfo        String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+}
+
+// Permisos editables por perfil (matriz del administrador).
+// Si un perfil no tiene fila, se usan los permisos por defecto del código.
+model RoleConfig {
+  role        Role     @id
+  permissions String[]
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}
+
+// Estado de Situación web: uno por RUT, editable, con historial de cambios.
+model EstadoSituacion {
+  id          String    @id @default(cuid())
+  rut         String    @unique
+  clientId    String?   @unique
+  client      Client?   @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  data        Json      @default("{}")
+  shareToken  String?   @unique
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  changes     EstadoSituacionChange[]
+}
+
+model EstadoSituacionChange {
+  id            String          @id @default(cuid())
+  estadoId      String
+  estado        EstadoSituacion @relation(fields: [estadoId], references: [id], onDelete: Cascade)
+  field         String
+  label         String
+  oldValue      String?
+  newValue      String?
+  changedById   String?
+  changedByName String
+  changedAt     DateTime        @default(now())
+
+  @@index([estadoId, changedAt])
+}
+
+// Pre-reserva → reserva → devolución, una por unidad.
+model Reserva {
+  id                         String              @id @default(cuid())
+  unidadId                   String              @unique
+  unidad                     Unidad              @relation(fields: [unidadId], references: [id], onDelete: Cascade)
+  status                     ReservationStatus   @default(PRE_RESERVA)
+  preReservaAt               DateTime            @default(now())
+  createdById                String?
+  montoReservaCLP            Int?
+  fechaTransfClienteMyv      DateTime?
+  fechaTransfMyvInmobiliaria DateTime?
+  fechaReservaInmobiliaria   DateTime?
+  ufDiaReserva               Float?
+  canal                      ReservationChannel?
+  reservadaAt                DateTime?
+  reservadaById              String?
+  procedimientoEnviadoAt     DateTime?
+  notas                      String?
+  // Formulario de devolución: banco, tipo y número de cuenta, titular, RUT, monto, observaciones
+  devolucion                 Json?
+  devolucionAt               DateTime?
+  createdAt                  DateTime            @default(now())
+  updatedAt                  DateTime            @updatedAt
+}
+
+// Relación de ventas (una por unidad), con los campos del formato de MYV.
+model Venta {
+  id                    String    @id @default(cuid())
+  unidadId              String    @unique
+  unidad                Unidad    @relation(fields: [unidadId], references: [id], onDelete: Cascade)
+  ejecutivoId           String?
+  ejecutivo             User?     @relation("VentaEjecutivo", fields: [ejecutivoId], references: [id], onDelete: SetNull)
+  tipoVenta             String?
+  fechaIngresoEmpresa   DateTime?
+  fechaSolicitudReserva DateTime?
+  clienteOtorgadoMyv    Boolean   @default(false)
+  campana               String?
+  medioLlegada          String?
+  medioLlegadaDetalle   String?
+  destinoCompra         String?
+  precioListaUF         Float?
+  descuentoPct          Float?
+  bonoPiePct            Float?
+  piePct                Float?
+  creditoPct            Float?
+  precioTotalUF         Float?
+  estadoVenta           String?
+  fechaFirmaPromesa     DateTime?
+  fechaFirmaEscritura   DateTime?
+  // Resto de los campos de la pre-reserva (cuotas, cuotón, FDI, FOGAES, comentarios...)
+  extra                 Json      @default("{}")
+  observaciones         String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+// Requisitos de fase 1 y fase 2 de la reserva, editables por el administrador.
+model RequirementTemplate {
+  id           String        @id @default(cuid())
+  name         String
+  description  String?
+  phase        Int
+  deliveryType DeliveryType?
+  buyerProfile BuyerProfile?
+  order        Int           @default(0)
+  isActive     Boolean       @default(true)
+  contentId    String?
+  content      ContentItem?  @relation(fields: [contentId], references: [id], onDelete: SetNull)
+  documents    Document[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+// Biblioteca de videos, guías y documentos administrada por MYV.
+model ContentItem {
+  id            String                @id @default(cuid())
+  code          String?               @unique
+  title         String
+  type          ContentType
+  description   String?
+  url           String?
+  fileUrl       String?
+  fileName      String?
+  version       Int                   @default(1)
+  isActive      Boolean               @default(true)
+  updatedByName String?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+  versions      ContentVersion[]
+  requirements  RequirementTemplate[]
+}
+
+model ContentVersion {
+  id            String      @id @default(cuid())
+  contentId     String
+  content       ContentItem @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  version       Int
+  url           String?
+  fileUrl       String?
+  fileName      String?
+  changedByName String?
+  changedAt     DateTime    @default(now())
+}
+
+// Todo correo enviado queda en el historial del cliente.
+model EmailLog {
+  id         String   @id @default(cuid())
+  clientId   String?
+  client     Client?  @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  to         String
+  subject    String
+  body       String
+  kind       String
+  status     String   @default("SENT")
+  error      String?
+  sentById   String?
+  sentByName String?
+  sentAt     DateTime @default(now())
+
+  @@index([clientId, sentAt])
+}
+
+// Registro de accesos (ley de datos personales).
+model AccessLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  email     String?
+  action    String
+  detail    String?
+  ip        String?
+  userAgent String?
+  at        DateTime @default(now())
+
+  @@index([at])
+  @@index([userId, at])
 }

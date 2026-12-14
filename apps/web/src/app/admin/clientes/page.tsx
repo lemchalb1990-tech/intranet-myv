@@ -234,7 +234,7 @@ function NewClientModal({ onClose, onCreated }: { onClose: () => void; onCreated
 
           {executives.length > 0 && (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">Ejecutivo asignado</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Asesor asignado</label>
               <select
                 value={executiveId}
                 onChange={(e) => setExecutiveId(e.target.value)}

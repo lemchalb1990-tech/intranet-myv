@@ -1,44 +1,60 @@
+// Usuarios del equipo (todos los perfiles menos Cliente).
+// La ruta conserva el nombre "executives" por compatibilidad.
 import { NextRequest, NextResponse } from "next/server";
-import { getSession, hashPassword } from "@/lib/auth";
+import { hashPassword } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
+import { STAFF_ROLES, type StaffRole } from "@/lib/permissions";
+import type { Role } from "@/generated/prisma/enums";
 
-export async function GET() {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+const userSelect = {
+  id: true,
+  name: true,
+  email: true,
+  role: true,
+  isActive: true,
+  createdAt: true,
+  _count: { select: { assignedClients: true } },
+} as const;
 
-  const executives = await prisma.user.findMany({
-    where: { role: "EXECUTIVE" },
-    select: {
-      id: true,
-      name: true,
-      email: true,
-      isActive: true,
-      createdAt: true,
-      _count: { select: { assignedClients: true } },
+export async function GET(req: NextRequest) {
+  const guard = await requireStaff();
+  if (!guard.ok) return guard.response;
+
+  const role = new URL(req.url).searchParams.get("role");
+  const hideSuper = guard.ctx.session.role !== "SUPER_ADMIN";
+
+  const users = await prisma.user.findMany({
+    where: {
+      role: role
+        ? (role as Role)
+        : { notIn: hideSuper ? ["CLIENT", "SUPER_ADMIN"] : ["CLIENT"] },
     },
+    select: userSelect,
     orderBy: { createdAt: "desc" },
   });
 
-  return NextResponse.json(executives);
+  return NextResponse.json(users);
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("users.manage");
+  if (!guard.ok) return guard.response;
 
   try {
     const body = await req.json();
     const { name, email, password } = body;
+    const role: string = body.role ?? "OPERATOR";
 
     if (!name || !email || !password) {
       return NextResponse.json(
         { error: "Nombre, email y contraseña son requeridos" },
         { status: 400 }
       );
+    }
+
+    if (!STAFF_ROLES.includes(role as StaffRole)) {
+      return NextResponse.json({ error: "Perfil inválido" }, { status: 400 });
     }
 
     if (password.length < 6) {
@@ -51,7 +67,13 @@ export async function POST(req: NextRequest) {
     const hashed = await hashPassword(password);
 
     const user = await prisma.user.create({
-      data: { name, email: email.trim().toLowerCase(), password: hashed, role: "EXECUTIVE" },
+      data: {
+        name,
+        email: email.trim().toLowerCase(),
+        password: hashed,
+        role: role as Role,
+      },
+      select: userSelect,
     });
 
     return NextResponse.json(user, { status: 201 });

@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff();
+  if (!guard.ok) return guard.response;
 
   const { searchParams } = new URL(req.url);
   const inmobiliariaId = searchParams.get("inmobiliariaId");
@@ -24,13 +22,11 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("catalog.manage");
+  if (!guard.ok) return guard.response;
 
   const body = await req.json();
-  const { inmobiliariaId, name, type, address, deliveryStatus, deliveryDate, description, defaultStatusId } = body;
+  const { inmobiliariaId, name, type, address, deliveryStatus, deliveryDate, description, defaultStatusId, comuna, deliveryType } = body;
 
   if (!inmobiliariaId || !name) {
     return NextResponse.json({ error: "Inmobiliaria y nombre son requeridos" }, { status: 400 });
@@ -49,6 +45,8 @@ export async function POST(req: NextRequest) {
       name,
       type: type ?? "Departamento",
       address: address ?? null,
+      comuna: comuna || null,
+      deliveryType: deliveryType === "INMEDIATA" || deliveryType === "FUTURA" ? deliveryType : deliveryStatus === "ENTREGA_INMEDIATA" ? "INMEDIATA" : deliveryStatus ? "FUTURA" : null,
       deliveryStatus: deliveryStatus ?? null,
       deliveryDate: resolvedDeliveryDate,
       description: description ?? null,

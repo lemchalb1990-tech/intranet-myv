@@ -233,6 +233,7 @@ export type ProjectStatusWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ProjectStatus"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectStatus"> | Date | string
   projects?: Prisma.UnidadListRelationFilter
+  proyectoDefault?: Prisma.ProyectoListRelationFilter
 }
 
 export type ProjectStatusOrderByWithRelationInput = {
@@ -244,6 +245,7 @@ export type ProjectStatusOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   projects?: Prisma.UnidadOrderByRelationAggregateInput
+  proyectoDefault?: Prisma.ProyectoOrderByRelationAggregateInput
 }
 
 export type ProjectStatusWhereUniqueInput = Prisma.AtLeast<{
@@ -258,6 +260,7 @@ export type ProjectStatusWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ProjectStatus"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ProjectStatus"> | Date | string
   projects?: Prisma.UnidadListRelationFilter
+  proyectoDefault?: Prisma.ProyectoListRelationFilter
 }, "id">
 
 export type ProjectStatusOrderByWithAggregationInput = {
@@ -297,6 +300,7 @@ export type ProjectStatusCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.UnidadCreateNestedManyWithoutStatusInput
+  proyectoDefault?: Prisma.ProyectoCreateNestedManyWithoutDefaultStatusInput
 }
 
 export type ProjectStatusUncheckedCreateInput = {
@@ -308,6 +312,7 @@ export type ProjectStatusUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutStatusInput
+  proyectoDefault?: Prisma.ProyectoUncheckedCreateNestedManyWithoutDefaultStatusInput
 }
 
 export type ProjectStatusUpdateInput = {
@@ -319,6 +324,7 @@ export type ProjectStatusUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.UnidadUpdateManyWithoutStatusNestedInput
+  proyectoDefault?: Prisma.ProyectoUpdateManyWithoutDefaultStatusNestedInput
 }
 
 export type ProjectStatusUncheckedUpdateInput = {
@@ -330,6 +336,7 @@ export type ProjectStatusUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.UnidadUncheckedUpdateManyWithoutStatusNestedInput
+  proyectoDefault?: Prisma.ProyectoUncheckedUpdateManyWithoutDefaultStatusNestedInput
 }
 
 export type ProjectStatusCreateManyInput = {
@@ -360,6 +367,11 @@ export type ProjectStatusUncheckedUpdateManyInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProjectStatusNullableScalarRelationFilter = {
+  is?: Prisma.ProjectStatusWhereInput | null
+  isNot?: Prisma.ProjectStatusWhereInput | null
 }
 
 export type ProjectStatusCountOrderByAggregateInput = {
@@ -405,6 +417,22 @@ export type ProjectStatusScalarRelationFilter = {
   isNot?: Prisma.ProjectStatusWhereInput
 }
 
+export type ProjectStatusCreateNestedOneWithoutProyectoDefaultInput = {
+  create?: Prisma.XOR<Prisma.ProjectStatusCreateWithoutProyectoDefaultInput, Prisma.ProjectStatusUncheckedCreateWithoutProyectoDefaultInput>
+  connectOrCreate?: Prisma.ProjectStatusCreateOrConnectWithoutProyectoDefaultInput
+  connect?: Prisma.ProjectStatusWhereUniqueInput
+}
+
+export type ProjectStatusUpdateOneWithoutProyectoDefaultNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectStatusCreateWithoutProyectoDefaultInput, Prisma.ProjectStatusUncheckedCreateWithoutProyectoDefaultInput>
+  connectOrCreate?: Prisma.ProjectStatusCreateOrConnectWithoutProyectoDefaultInput
+  upsert?: Prisma.ProjectStatusUpsertWithoutProyectoDefaultInput
+  disconnect?: Prisma.ProjectStatusWhereInput | boolean
+  delete?: Prisma.ProjectStatusWhereInput | boolean
+  connect?: Prisma.ProjectStatusWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectStatusUpdateToOneWithWhereWithoutProyectoDefaultInput, Prisma.ProjectStatusUpdateWithoutProyectoDefaultInput>, Prisma.ProjectStatusUncheckedUpdateWithoutProyectoDefaultInput>
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -427,6 +455,66 @@ export type ProjectStatusUpdateOneRequiredWithoutProjectsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectStatusUpdateToOneWithWhereWithoutProjectsInput, Prisma.ProjectStatusUpdateWithoutProjectsInput>, Prisma.ProjectStatusUncheckedUpdateWithoutProjectsInput>
 }
 
+export type ProjectStatusCreateWithoutProyectoDefaultInput = {
+  id?: string
+  name: string
+  color?: string
+  order?: number
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.UnidadCreateNestedManyWithoutStatusInput
+}
+
+export type ProjectStatusUncheckedCreateWithoutProyectoDefaultInput = {
+  id?: string
+  name: string
+  color?: string
+  order?: number
+  isDefault?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutStatusInput
+}
+
+export type ProjectStatusCreateOrConnectWithoutProyectoDefaultInput = {
+  where: Prisma.ProjectStatusWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectStatusCreateWithoutProyectoDefaultInput, Prisma.ProjectStatusUncheckedCreateWithoutProyectoDefaultInput>
+}
+
+export type ProjectStatusUpsertWithoutProyectoDefaultInput = {
+  update: Prisma.XOR<Prisma.ProjectStatusUpdateWithoutProyectoDefaultInput, Prisma.ProjectStatusUncheckedUpdateWithoutProyectoDefaultInput>
+  create: Prisma.XOR<Prisma.ProjectStatusCreateWithoutProyectoDefaultInput, Prisma.ProjectStatusUncheckedCreateWithoutProyectoDefaultInput>
+  where?: Prisma.ProjectStatusWhereInput
+}
+
+export type ProjectStatusUpdateToOneWithWhereWithoutProyectoDefaultInput = {
+  where?: Prisma.ProjectStatusWhereInput
+  data: Prisma.XOR<Prisma.ProjectStatusUpdateWithoutProyectoDefaultInput, Prisma.ProjectStatusUncheckedUpdateWithoutProyectoDefaultInput>
+}
+
+export type ProjectStatusUpdateWithoutProyectoDefaultInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.UnidadUpdateManyWithoutStatusNestedInput
+}
+
+export type ProjectStatusUncheckedUpdateWithoutProyectoDefaultInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  color?: Prisma.StringFieldUpdateOperationsInput | string
+  order?: Prisma.IntFieldUpdateOperationsInput | number
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.UnidadUncheckedUpdateManyWithoutStatusNestedInput
+}
+
 export type ProjectStatusCreateWithoutProjectsInput = {
   id?: string
   name: string
@@ -435,6 +523,7 @@ export type ProjectStatusCreateWithoutProjectsInput = {
   isDefault?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  proyectoDefault?: Prisma.ProyectoCreateNestedManyWithoutDefaultStatusInput
 }
 
 export type ProjectStatusUncheckedCreateWithoutProjectsInput = {
@@ -445,6 +534,7 @@ export type ProjectStatusUncheckedCreateWithoutProjectsInput = {
   isDefault?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  proyectoDefault?: Prisma.ProyectoUncheckedCreateNestedManyWithoutDefaultStatusInput
 }
 
 export type ProjectStatusCreateOrConnectWithoutProjectsInput = {
@@ -471,6 +561,7 @@ export type ProjectStatusUpdateWithoutProjectsInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  proyectoDefault?: Prisma.ProyectoUpdateManyWithoutDefaultStatusNestedInput
 }
 
 export type ProjectStatusUncheckedUpdateWithoutProjectsInput = {
@@ -481,6 +572,7 @@ export type ProjectStatusUncheckedUpdateWithoutProjectsInput = {
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  proyectoDefault?: Prisma.ProyectoUncheckedUpdateManyWithoutDefaultStatusNestedInput
 }
 
 
@@ -490,10 +582,12 @@ export type ProjectStatusUncheckedUpdateWithoutProjectsInput = {
 
 export type ProjectStatusCountOutputType = {
   projects: number
+  proyectoDefault: number
 }
 
 export type ProjectStatusCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | ProjectStatusCountOutputTypeCountProjectsArgs
+  proyectoDefault?: boolean | ProjectStatusCountOutputTypeCountProyectoDefaultArgs
 }
 
 /**
@@ -513,6 +607,13 @@ export type ProjectStatusCountOutputTypeCountProjectsArgs<ExtArgs extends runtim
   where?: Prisma.UnidadWhereInput
 }
 
+/**
+ * ProjectStatusCountOutputType without action
+ */
+export type ProjectStatusCountOutputTypeCountProyectoDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProyectoWhereInput
+}
+
 
 export type ProjectStatusSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -523,6 +624,7 @@ export type ProjectStatusSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdAt?: boolean
   updatedAt?: boolean
   projects?: boolean | Prisma.ProjectStatus$projectsArgs<ExtArgs>
+  proyectoDefault?: boolean | Prisma.ProjectStatus$proyectoDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectStatusCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["projectStatus"]>
 
@@ -559,6 +661,7 @@ export type ProjectStatusSelectScalar = {
 export type ProjectStatusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "color" | "order" | "isDefault" | "createdAt" | "updatedAt", ExtArgs["result"]["projectStatus"]>
 export type ProjectStatusInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | Prisma.ProjectStatus$projectsArgs<ExtArgs>
+  proyectoDefault?: boolean | Prisma.ProjectStatus$proyectoDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.ProjectStatusCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectStatusIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -568,6 +671,7 @@ export type $ProjectStatusPayload<ExtArgs extends runtime.Types.Extensions.Inter
   name: "ProjectStatus"
   objects: {
     projects: Prisma.$UnidadPayload<ExtArgs>[]
+    proyectoDefault: Prisma.$ProyectoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -972,6 +1076,7 @@ readonly fields: ProjectStatusFieldRefs;
 export interface Prisma__ProjectStatusClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   projects<T extends Prisma.ProjectStatus$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectStatus$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnidadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  proyectoDefault<T extends Prisma.ProjectStatus$proyectoDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProjectStatus$proyectoDefaultArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProyectoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1422,6 +1527,30 @@ export type ProjectStatus$projectsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.UnidadScalarFieldEnum | Prisma.UnidadScalarFieldEnum[]
+}
+
+/**
+ * ProjectStatus.proyectoDefault
+ */
+export type ProjectStatus$proyectoDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Proyecto
+   */
+  select?: Prisma.ProyectoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Proyecto
+   */
+  omit?: Prisma.ProyectoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProyectoInclude<ExtArgs> | null
+  where?: Prisma.ProyectoWhereInput
+  orderBy?: Prisma.ProyectoOrderByWithRelationInput | Prisma.ProyectoOrderByWithRelationInput[]
+  cursor?: Prisma.ProyectoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProyectoScalarFieldEnum | Prisma.ProyectoScalarFieldEnum[]
 }
 
 /**

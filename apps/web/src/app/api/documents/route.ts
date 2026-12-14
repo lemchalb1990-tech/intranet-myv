@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
+import { requireStaff, getStaffContext, canAccessClient } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { sendDocumentRequestEmail } from "@/lib/email";
+import { SAFE_USER_SELECT } from "@/lib/safe-user";
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -19,15 +21,19 @@ export async function GET(req: NextRequest) {
       include: {
         requestedBy: { select: { name: true } },
         reviewedBy: { select: { name: true } },
-        project: { select: { id: true, name: true } },
+        project: { select: { id: true, name: true, unitNumber: true } },
+        requirement: { select: { content: { select: { id: true, title: true, type: true, url: true, fileUrl: true, isActive: true } } } },
       },
       orderBy: { createdAt: "desc" },
     });
     return NextResponse.json(docs);
   }
 
+  const ctx = await getStaffContext();
+  if (!ctx) return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+
   const docs = await prisma.document.findMany({
-    where: clientId ? { clientId } : undefined,
+    where: { ...(clientId ? { clientId } : {}), client: ctx.clientScope },
     include: {
       client: { include: { user: { select: { name: true, rut: true } } } },
       requestedBy: { select: { name: true } },
@@ -41,10 +47,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("documents.request");
+  if (!guard.ok) return guard.response;
+  const { session } = guard.ctx;
 
   try {
     const body = await req.json();
@@ -57,9 +62,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if (!(await canAccessClient(guard.ctx, clientId))) {
+      return NextResponse.json({ error: "Cliente no encontrado" }, { status: 404 });
+    }
+
     const client = await prisma.client.findUnique({
       where: { id: clientId },
-      include: { user: true },
+      include: { user: { select: SAFE_USER_SELECT } },
     });
 
     if (!client) {
@@ -86,7 +95,8 @@ export async function POST(req: NextRequest) {
         client.user.email,
         client.user.name,
         title,
-        requestNote
+        requestNote,
+        { clientId: client.id, sentById: guard.ctx.session.userId }
       );
     } catch (err) {
       console.error("Email error:", err);

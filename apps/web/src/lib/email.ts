@@ -2,40 +2,88 @@ import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { prisma } from "./db";
 
+export interface EmailMeta {
+  /** Cliente al que se asocia el correo en su historial. */
+  clientId?: string | null;
+  /** Tipo de correo: WELCOME, DOCUMENT_REQUEST, PRE_RESERVA, PROCEDIMIENTO_RESERVA... */
+  kind?: string;
+  sentById?: string | null;
+  sentByName?: string | null;
+  /** Cuerpo a guardar en el historial si difiere del enviado (p. ej. sin la contraseña). */
+  logBody?: string;
+}
+
 async function getEmailConfig() {
-  const settings = await prisma.settings.findFirst();
-  return settings;
+  return prisma.settings.findFirst();
 }
 
-async function sendEmail(to: string, subject: string, html: string) {
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Envía un correo y lo registra en EmailLog (historial del cliente).
+ * Si no hay proveedor configurado, queda registrado como NOT_CONFIGURED.
+ * Los errores de envío se registran y se vuelven a lanzar.
+ */
+export async function sendEmail(to: string, subject: string, html: string, meta: EmailMeta = {}) {
   const config = await getEmailConfig();
-  if (!config) return;
+  let status = "SENT";
+  let error: string | null = null;
 
-  if (config.emailProvider === "resend" && config.resendApiKey) {
-    const resend = new Resend(config.resendApiKey);
-    await resend.emails.send({
-      from: config.resendFrom ?? "no-reply@intranet.cl",
-      to,
-      subject,
-      html,
-    });
-  } else if (config.smtpHost && config.smtpUser && config.smtpPassword) {
-    const transporter = nodemailer.createTransport({
-      host: config.smtpHost,
-      port: config.smtpPort ?? 587,
-      secure: config.smtpSecure,
-      auth: { user: config.smtpUser, pass: config.smtpPassword },
-    });
-    await transporter.sendMail({
-      from: config.smtpFrom ?? config.smtpUser,
-      to,
-      subject,
-      html,
-    });
+  try {
+    if (config?.emailProvider === "resend" && config.resendApiKey) {
+      const resend = new Resend(config.resendApiKey);
+      const res = await resend.emails.send({
+        from: config.resendFrom ?? "no-reply@intranet.cl",
+        to,
+        subject,
+        html,
+      });
+      if (res.error) throw new Error(res.error.message);
+    } else if (config?.smtpHost && config.smtpUser && config.smtpPassword) {
+      const transporter = nodemailer.createTransport({
+        host: config.smtpHost,
+        port: config.smtpPort ?? 587,
+        secure: config.smtpSecure,
+        auth: { user: config.smtpUser, pass: config.smtpPassword },
+      });
+      await transporter.sendMail({ from: config.smtpFrom ?? config.smtpUser, to, subject, html });
+    } else {
+      status = "NOT_CONFIGURED";
+    }
+  } catch (e) {
+    status = "FAILED";
+    error = (e as Error).message?.slice(0, 500) ?? "Error";
   }
+
+  try {
+    await prisma.emailLog.create({
+      data: {
+        clientId: meta.clientId ?? null,
+        to,
+        subject,
+        body: meta.logBody ?? html,
+        kind: meta.kind ?? "OTHER",
+        status,
+        error,
+        sentById: meta.sentById ?? null,
+        sentByName: meta.sentByName ?? null,
+      },
+    });
+  } catch (logErr) {
+    console.error("EmailLog error:", logErr);
+  }
+
+  if (status === "FAILED") throw new Error(error ?? "No se pudo enviar el correo");
+  return status;
 }
 
-function baseTemplate(platformName: string, content: string): string {
+export function baseTemplate(platformName: string, content: string): string {
   return `
 <!DOCTYPE html>
 <html>
@@ -52,7 +100,7 @@ function baseTemplate(platformName: string, content: string): string {
 </head>
 <body>
   <div class="container">
-    <div class="header"><h1>${platformName}</h1></div>
+    <div class="header"><h1>${escapeHtml(platformName)}</h1></div>
     <div class="body">${content}</div>
     <div class="footer">Este es un mensaje automático, por favor no responda este correo.</div>
   </div>
@@ -60,51 +108,116 @@ function baseTemplate(platformName: string, content: string): string {
 </html>`;
 }
 
+async function platformName() {
+  const config = await getEmailConfig();
+  return config?.platformName ?? "Intranet MYV";
+}
+
+function appUrl() {
+  return process.env.NEXT_PUBLIC_APP_URL ?? "";
+}
+
+/** Reemplaza {{variable}} por su valor (escapado). Variables sin valor quedan vacías. */
+export function renderVars(text: string, vars: Record<string, string | null | undefined>): string {
+  return text.replace(/\{\{\s*([a-z_]+)\s*\}\}/gi, (_, k: string) => escapeHtml(vars[k.toLowerCase()] ?? ""));
+}
+
+/**
+ * Envía una plantilla del sistema (EmailTemplate.key). El cuerpo de la plantilla es HTML
+ * del editor de correos; las variables se reemplazan escapadas.
+ * Devuelve false si la plantilla no existe.
+ */
+export async function sendTemplateEmail(
+  key: string,
+  to: string,
+  vars: Record<string, string | null | undefined>,
+  meta: EmailMeta = {}
+): Promise<boolean> {
+  const tpl = await prisma.emailTemplate.findUnique({ where: { key } });
+  if (!tpl) return false;
+  const platform = await platformName();
+  const allVars = { plataforma: platform, url: appUrl(), ...vars };
+  // Los datos bancarios pueden traer saltos de línea: se insertan como texto con <br/>.
+  const body = renderVars(tpl.body, allVars).replace(/\n/g, "<br/>");
+  const subject = renderVars(tpl.subject, allVars).replace(/&amp;/g, "&");
+  await sendEmail(to, subject, baseTemplate(platform, body), { kind: key, ...meta });
+  return true;
+}
+
 export async function sendWelcomeEmail(
   to: string,
   name: string,
   rut: string,
-  password: string
+  password: string,
+  meta: EmailMeta = {}
 ) {
-  const config = await getEmailConfig();
-  const platform = config?.platformName ?? "Intranet MYV";
-  const url = process.env.NEXT_PUBLIC_APP_URL ?? "";
-
-  await sendEmail(
-    to,
-    `Bienvenido a ${platform}`,
-    baseTemplate(
-      platform,
-      `<p>Hola <strong>${name}</strong>,</p>
-      <p>Tu cuenta en <strong>${platform}</strong> ha sido creada. Puedes acceder con las siguientes credenciales:</p>
-      <p><strong>RUT:</strong> ${rut}<br/><strong>Contraseña:</strong> ${password}</p>
+  const platform = await platformName();
+  const url = appUrl();
+  const content = (pwd: string) => `<p>Hola <strong>${escapeHtml(name)}</strong>,</p>
+      <p>Tu cuenta en <strong>${escapeHtml(platform)}</strong> ha sido creada. Puedes acceder con las siguientes credenciales:</p>
+      <p><strong>RUT:</strong> ${escapeHtml(rut)}<br/><strong>Contraseña:</strong> ${pwd}</p>
       <p>Accede al portal: <a href="${url}/login">${url}/login</a></p>
-      <p>Te recomendamos guardar estas credenciales en un lugar seguro.</p>`
-    )
-  );
+      <p>Te recomendamos guardar estas credenciales en un lugar seguro.</p>`;
+
+  await sendEmail(to, `Bienvenido a ${platform}`, baseTemplate(platform, content(escapeHtml(password))), {
+    kind: "WELCOME",
+    ...meta,
+    logBody: baseTemplate(platform, content("•••••• (oculta)")),
+  });
 }
 
 export async function sendDocumentRequestEmail(
   to: string,
   name: string,
   documentTitle: string,
-  note?: string
+  note?: string,
+  meta: EmailMeta = {}
 ) {
-  const config = await getEmailConfig();
-  const platform = config?.platformName ?? "Intranet MYV";
-  const url = process.env.NEXT_PUBLIC_APP_URL ?? "";
+  const platform = await platformName();
+  const url = appUrl();
 
   await sendEmail(
     to,
     `Nuevo documento solicitado — ${platform}`,
     baseTemplate(
       platform,
-      `<p>Hola <strong>${name}</strong>,</p>
+      `<p>Hola <strong>${escapeHtml(name)}</strong>,</p>
       <p>Se te ha solicitado el siguiente documento:</p>
-      <p><strong>${documentTitle}</strong></p>
-      ${note ? `<p>Observación: ${note}</p>` : ""}
+      <p><strong>${escapeHtml(documentTitle)}</strong></p>
+      ${note ? `<p>Observación: ${escapeHtml(note)}</p>` : ""}
       <p>Ingresa al portal para subir el documento: <a href="${url}/portal/documentos">${url}/portal/documentos</a></p>`
+    ),
+    { kind: "DOCUMENT_REQUEST", ...meta }
+  );
+}
+
+/** Solicitud de varios documentos en un solo correo (requisitos de fase 1 o 2). */
+export async function sendDocumentListEmail(
+  to: string,
+  name: string,
+  intro: string,
+  documents: { title: string; guideUrl?: string | null }[],
+  meta: EmailMeta = {}
+) {
+  const platform = await platformName();
+  const url = appUrl();
+  const items = documents
+    .map(
+      (d) =>
+        `<li>${escapeHtml(d.title)}${d.guideUrl ? ` — <a href="${escapeHtml(d.guideUrl)}">ver guía</a>` : ""}</li>`
     )
+    .join("");
+  await sendEmail(
+    to,
+    `Documentos solicitados — ${platform}`,
+    baseTemplate(
+      platform,
+      `<p>Hola <strong>${escapeHtml(name)}</strong>,</p>
+      <p>${escapeHtml(intro)}</p>
+      <ul>${items}</ul>
+      <p>Súbelos desde el portal: <a href="${url}/portal/documentos">${url}/portal/documentos</a></p>`
+    ),
+    { kind: "DOCUMENT_REQUEST", ...meta }
   );
 }
 
@@ -113,52 +226,57 @@ export async function sendDocumentReviewEmail(
   name: string,
   documentTitle: string,
   approved: boolean,
-  reviewNote?: string
+  reviewNote?: string,
+  meta: EmailMeta = {}
 ) {
-  const config = await getEmailConfig();
-  const platform = config?.platformName ?? "Intranet MYV";
-  const status = approved ? "aprobado" : "rechazado";
+  const platform = await platformName();
+  const status = approved ? "aprobado" : "observado";
 
   await sendEmail(
     to,
     `Documento ${status} — ${platform}`,
     baseTemplate(
       platform,
-      `<p>Hola <strong>${name}</strong>,</p>
-      <p>Tu documento <strong>${documentTitle}</strong> ha sido <strong>${status}</strong>.</p>
-      ${reviewNote ? `<p>Comentario: ${reviewNote}</p>` : ""}
-      <p>Ingresa al portal para más detalles: <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal/documentos">${process.env.NEXT_PUBLIC_APP_URL}/portal/documentos</a></p>`
-    )
+      `<p>Hola <strong>${escapeHtml(name)}</strong>,</p>
+      <p>Tu documento <strong>${escapeHtml(documentTitle)}</strong> ha sido <strong>${status}</strong>.</p>
+      ${reviewNote ? `<p>Comentario: ${escapeHtml(reviewNote)}</p>` : ""}
+      <p>Ingresa al portal para más detalles: <a href="${appUrl()}/portal/documentos">${appUrl()}/portal/documentos</a></p>`
+    ),
+    { kind: "DOCUMENT_REVIEW", ...meta }
   );
 }
 
 export async function sendStepNotificationEmail(
   to: string,
   subject: string,
-  body: string
+  body: string,
+  meta: EmailMeta = {}
 ) {
-  const config = await getEmailConfig();
-  const platform = config?.platformName ?? "Intranet MYV";
-  await sendEmail(to, subject, baseTemplate(platform, `<p>${body.replace(/\n/g, "<br/>")}</p>`));
+  const platform = await platformName();
+  await sendEmail(to, subject, baseTemplate(platform, `<p>${body.replace(/\n/g, "<br/>")}</p>`), {
+    kind: "STEP",
+    ...meta,
+  });
 }
 
 export async function sendStatusChangeEmail(
   to: string,
   name: string,
   projectName: string,
-  newStatus: string
+  newStatus: string,
+  meta: EmailMeta = {}
 ) {
-  const config = await getEmailConfig();
-  const platform = config?.platformName ?? "Intranet MYV";
+  const platform = await platformName();
 
   await sendEmail(
     to,
     `Actualización de proyecto — ${platform}`,
     baseTemplate(
       platform,
-      `<p>Hola <strong>${name}</strong>,</p>
-      <p>El estado de tu proyecto <strong>${projectName}</strong> ha sido actualizado a: <strong>${newStatus}</strong>.</p>
-      <p>Ingresa al portal para ver los detalles: <a href="${process.env.NEXT_PUBLIC_APP_URL}/portal">${process.env.NEXT_PUBLIC_APP_URL}/portal</a></p>`
-    )
+      `<p>Hola <strong>${escapeHtml(name)}</strong>,</p>
+      <p>El estado de tu proyecto <strong>${escapeHtml(projectName)}</strong> ha sido actualizado a: <strong>${escapeHtml(newStatus)}</strong>.</p>
+      <p>Ingresa al portal para ver los detalles: <a href="${appUrl()}/portal">${appUrl()}/portal</a></p>`
+    ),
+    { kind: "STATUS_CHANGE", ...meta }
   );
 }

@@ -49,6 +49,8 @@ export type SettingsMinAggregateOutputType = {
   smtpFrom: string | null
   resendApiKey: string | null
   resendFrom: string | null
+  preReservaNotifyEmails: string | null
+  reservaBankInfo: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +70,8 @@ export type SettingsMaxAggregateOutputType = {
   smtpFrom: string | null
   resendApiKey: string | null
   resendFrom: string | null
+  preReservaNotifyEmails: string | null
+  reservaBankInfo: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -87,6 +91,8 @@ export type SettingsCountAggregateOutputType = {
   smtpFrom: number
   resendApiKey: number
   resendFrom: number
+  preReservaNotifyEmails: number
+  reservaBankInfo: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -116,6 +122,8 @@ export type SettingsMinAggregateInputType = {
   smtpFrom?: true
   resendApiKey?: true
   resendFrom?: true
+  preReservaNotifyEmails?: true
+  reservaBankInfo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -135,6 +143,8 @@ export type SettingsMaxAggregateInputType = {
   smtpFrom?: true
   resendApiKey?: true
   resendFrom?: true
+  preReservaNotifyEmails?: true
+  reservaBankInfo?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -154,6 +164,8 @@ export type SettingsCountAggregateInputType = {
   smtpFrom?: true
   resendApiKey?: true
   resendFrom?: true
+  preReservaNotifyEmails?: true
+  reservaBankInfo?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -260,6 +272,8 @@ export type SettingsGroupByOutputType = {
   smtpFrom: string | null
   resendApiKey: string | null
   resendFrom: string | null
+  preReservaNotifyEmails: string | null
+  reservaBankInfo: string | null
   createdAt: Date
   updatedAt: Date
   _count: SettingsCountAggregateOutputType | null
@@ -302,6 +316,8 @@ export type SettingsWhereInput = {
   smtpFrom?: Prisma.StringNullableFilter<"Settings"> | string | null
   resendApiKey?: Prisma.StringNullableFilter<"Settings"> | string | null
   resendFrom?: Prisma.StringNullableFilter<"Settings"> | string | null
+  preReservaNotifyEmails?: Prisma.StringNullableFilter<"Settings"> | string | null
+  reservaBankInfo?: Prisma.StringNullableFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
 }
@@ -321,6 +337,8 @@ export type SettingsOrderByWithRelationInput = {
   smtpFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   resendApiKey?: Prisma.SortOrderInput | Prisma.SortOrder
   resendFrom?: Prisma.SortOrderInput | Prisma.SortOrder
+  preReservaNotifyEmails?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservaBankInfo?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -343,6 +361,8 @@ export type SettingsWhereUniqueInput = Prisma.AtLeast<{
   smtpFrom?: Prisma.StringNullableFilter<"Settings"> | string | null
   resendApiKey?: Prisma.StringNullableFilter<"Settings"> | string | null
   resendFrom?: Prisma.StringNullableFilter<"Settings"> | string | null
+  preReservaNotifyEmails?: Prisma.StringNullableFilter<"Settings"> | string | null
+  reservaBankInfo?: Prisma.StringNullableFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
 }, "id">
@@ -362,6 +382,8 @@ export type SettingsOrderByWithAggregationInput = {
   smtpFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   resendApiKey?: Prisma.SortOrderInput | Prisma.SortOrder
   resendFrom?: Prisma.SortOrderInput | Prisma.SortOrder
+  preReservaNotifyEmails?: Prisma.SortOrderInput | Prisma.SortOrder
+  reservaBankInfo?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SettingsCountOrderByAggregateInput
@@ -389,6 +411,8 @@ export type SettingsScalarWhereWithAggregatesInput = {
   smtpFrom?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   resendApiKey?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   resendFrom?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
+  preReservaNotifyEmails?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
+  reservaBankInfo?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Settings"> | Date | string
 }
@@ -408,6 +432,8 @@ export type SettingsCreateInput = {
   smtpFrom?: string | null
   resendApiKey?: string | null
   resendFrom?: string | null
+  preReservaNotifyEmails?: string | null
+  reservaBankInfo?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -427,6 +453,8 @@ export type SettingsUncheckedCreateInput = {
   smtpFrom?: string | null
   resendApiKey?: string | null
   resendFrom?: string | null
+  preReservaNotifyEmails?: string | null
+  reservaBankInfo?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -446,6 +474,8 @@ export type SettingsUpdateInput = {
   smtpFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendApiKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -465,6 +495,8 @@ export type SettingsUncheckedUpdateInput = {
   smtpFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendApiKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -484,6 +516,8 @@ export type SettingsCreateManyInput = {
   smtpFrom?: string | null
   resendApiKey?: string | null
   resendFrom?: string | null
+  preReservaNotifyEmails?: string | null
+  reservaBankInfo?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -503,6 +537,8 @@ export type SettingsUpdateManyMutationInput = {
   smtpFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendApiKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -522,6 +558,8 @@ export type SettingsUncheckedUpdateManyInput = {
   smtpFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendApiKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   resendFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -541,6 +579,8 @@ export type SettingsCountOrderByAggregateInput = {
   smtpFrom?: Prisma.SortOrder
   resendApiKey?: Prisma.SortOrder
   resendFrom?: Prisma.SortOrder
+  preReservaNotifyEmails?: Prisma.SortOrder
+  reservaBankInfo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -564,6 +604,8 @@ export type SettingsMaxOrderByAggregateInput = {
   smtpFrom?: Prisma.SortOrder
   resendApiKey?: Prisma.SortOrder
   resendFrom?: Prisma.SortOrder
+  preReservaNotifyEmails?: Prisma.SortOrder
+  reservaBankInfo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -583,6 +625,8 @@ export type SettingsMinOrderByAggregateInput = {
   smtpFrom?: Prisma.SortOrder
   resendApiKey?: Prisma.SortOrder
   resendFrom?: Prisma.SortOrder
+  preReservaNotifyEmails?: Prisma.SortOrder
+  reservaBankInfo?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -608,6 +652,8 @@ export type SettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   smtpFrom?: boolean
   resendApiKey?: boolean
   resendFrom?: boolean
+  preReservaNotifyEmails?: boolean
+  reservaBankInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["settings"]>
@@ -627,6 +673,8 @@ export type SettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   smtpFrom?: boolean
   resendApiKey?: boolean
   resendFrom?: boolean
+  preReservaNotifyEmails?: boolean
+  reservaBankInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["settings"]>
@@ -646,6 +694,8 @@ export type SettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   smtpFrom?: boolean
   resendApiKey?: boolean
   resendFrom?: boolean
+  preReservaNotifyEmails?: boolean
+  reservaBankInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["settings"]>
@@ -665,11 +715,13 @@ export type SettingsSelectScalar = {
   smtpFrom?: boolean
   resendApiKey?: boolean
   resendFrom?: boolean
+  preReservaNotifyEmails?: boolean
+  reservaBankInfo?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platformName" | "logoUrl" | "primaryColor" | "accentColor" | "emailProvider" | "smtpHost" | "smtpPort" | "smtpSecure" | "smtpUser" | "smtpPassword" | "smtpFrom" | "resendApiKey" | "resendFrom" | "createdAt" | "updatedAt", ExtArgs["result"]["settings"]>
+export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platformName" | "logoUrl" | "primaryColor" | "accentColor" | "emailProvider" | "smtpHost" | "smtpPort" | "smtpSecure" | "smtpUser" | "smtpPassword" | "smtpFrom" | "resendApiKey" | "resendFrom" | "preReservaNotifyEmails" | "reservaBankInfo" | "createdAt" | "updatedAt", ExtArgs["result"]["settings"]>
 
 export type $SettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Settings"
@@ -689,6 +741,8 @@ export type $SettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     smtpFrom: string | null
     resendApiKey: string | null
     resendFrom: string | null
+    preReservaNotifyEmails: string | null
+    reservaBankInfo: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["settings"]>
@@ -1128,6 +1182,8 @@ export interface SettingsFieldRefs {
   readonly smtpFrom: Prisma.FieldRef<"Settings", 'String'>
   readonly resendApiKey: Prisma.FieldRef<"Settings", 'String'>
   readonly resendFrom: Prisma.FieldRef<"Settings", 'String'>
+  readonly preReservaNotifyEmails: Prisma.FieldRef<"Settings", 'String'>
+  readonly reservaBankInfo: Prisma.FieldRef<"Settings", 'String'>
   readonly createdAt: Prisma.FieldRef<"Settings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Settings", 'DateTime'>
 }

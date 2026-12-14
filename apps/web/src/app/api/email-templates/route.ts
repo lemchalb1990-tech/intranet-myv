@@ -1,12 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 
 export async function GET() {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff();
+  if (!guard.ok) return guard.response;
 
   const templates = await prisma.emailTemplate.findMany({
     orderBy: { createdAt: "desc" },
@@ -16,10 +14,8 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("templates.manage");
+  if (!guard.ok) return guard.response;
 
   const { name, subject, body } = await req.json();
 

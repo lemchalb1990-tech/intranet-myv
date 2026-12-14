@@ -1,14 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { getSettings } from "@/lib/settings";
 import { saveLogo } from "@/lib/storage";
 
 export async function GET() {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("settings.manage");
+  if (!guard.ok) return guard.response;
 
   const settings = await getSettings();
   return NextResponse.json({
@@ -19,10 +17,8 @@ export async function GET() {
 }
 
 export async function PATCH(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("settings.manage");
+  if (!guard.ok) return guard.response;
 
   const contentType = req.headers.get("content-type") ?? "";
 
@@ -73,6 +69,9 @@ export async function PATCH(req: NextRequest) {
       smtpFrom: (data.smtpFrom as string) ?? undefined,
       resendApiKey: resendApiKey ?? undefined,
       resendFrom: (data.resendFrom as string) ?? undefined,
+      preReservaNotifyEmails:
+        data.preReservaNotifyEmails !== undefined ? String(data.preReservaNotifyEmails) || null : undefined,
+      reservaBankInfo: data.reservaBankInfo !== undefined ? String(data.reservaBankInfo) || null : undefined,
     },
   });
 

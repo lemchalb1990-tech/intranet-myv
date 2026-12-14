@@ -1,4 +1,5 @@
-export type Role = "SUPER_ADMIN" | "EXECUTIVE" | "CLIENT";
+import type { AnyRole } from "@/lib/permissions";
+export type Role = AnyRole;
 export type DocumentStatus = "PENDING" | "UPLOADED" | "APPROVED" | "REJECTED";
 
 export interface UserSession {

@@ -7,5 +7,9 @@ export default async function PortalLayout({ children }: { children: React.React
   if (!user) redirect("/login");
   if (user.role !== "CLIENT") redirect("/admin");
 
-  return <PortalShell user={{ name: user.name }}>{children}</PortalShell>;
+  return (
+    <PortalShell user={{ name: user.name }} needsConsent={!user.consentAt}>
+      {children}
+    </PortalShell>
+  );
 }

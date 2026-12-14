@@ -28,10 +28,12 @@ export type AggregateDocument = {
 
 export type DocumentAvgAggregateOutputType = {
   fileSize: number | null
+  phase: number | null
 }
 
 export type DocumentSumAggregateOutputType = {
   fileSize: number | null
+  phase: number | null
 }
 
 export type DocumentMinAggregateOutputType = {
@@ -47,6 +49,10 @@ export type DocumentMinAggregateOutputType = {
   fileType: string | null
   fileSize: number | null
   status: $Enums.DocumentStatus | null
+  kind: $Enums.DocumentKind | null
+  category: string | null
+  phase: number | null
+  requirementId: string | null
   reviewNote: string | null
   reviewedById: string | null
   createdAt: Date | null
@@ -68,6 +74,10 @@ export type DocumentMaxAggregateOutputType = {
   fileType: string | null
   fileSize: number | null
   status: $Enums.DocumentStatus | null
+  kind: $Enums.DocumentKind | null
+  category: string | null
+  phase: number | null
+  requirementId: string | null
   reviewNote: string | null
   reviewedById: string | null
   createdAt: Date | null
@@ -89,6 +99,10 @@ export type DocumentCountAggregateOutputType = {
   fileType: number
   fileSize: number
   status: number
+  kind: number
+  category: number
+  phase: number
+  requirementId: number
   reviewNote: number
   reviewedById: number
   createdAt: number
@@ -101,10 +115,12 @@ export type DocumentCountAggregateOutputType = {
 
 export type DocumentAvgAggregateInputType = {
   fileSize?: true
+  phase?: true
 }
 
 export type DocumentSumAggregateInputType = {
   fileSize?: true
+  phase?: true
 }
 
 export type DocumentMinAggregateInputType = {
@@ -120,6 +136,10 @@ export type DocumentMinAggregateInputType = {
   fileType?: true
   fileSize?: true
   status?: true
+  kind?: true
+  category?: true
+  phase?: true
+  requirementId?: true
   reviewNote?: true
   reviewedById?: true
   createdAt?: true
@@ -141,6 +161,10 @@ export type DocumentMaxAggregateInputType = {
   fileType?: true
   fileSize?: true
   status?: true
+  kind?: true
+  category?: true
+  phase?: true
+  requirementId?: true
   reviewNote?: true
   reviewedById?: true
   createdAt?: true
@@ -162,6 +186,10 @@ export type DocumentCountAggregateInputType = {
   fileType?: true
   fileSize?: true
   status?: true
+  kind?: true
+  category?: true
+  phase?: true
+  requirementId?: true
   reviewNote?: true
   reviewedById?: true
   createdAt?: true
@@ -270,6 +298,10 @@ export type DocumentGroupByOutputType = {
   fileType: string | null
   fileSize: number | null
   status: $Enums.DocumentStatus
+  kind: $Enums.DocumentKind
+  category: string | null
+  phase: number | null
+  requirementId: string | null
   reviewNote: string | null
   reviewedById: string | null
   createdAt: Date
@@ -314,6 +346,10 @@ export type DocumentWhereInput = {
   fileType?: Prisma.StringNullableFilter<"Document"> | string | null
   fileSize?: Prisma.IntNullableFilter<"Document"> | number | null
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFilter<"Document"> | $Enums.DocumentKind
+  category?: Prisma.StringNullableFilter<"Document"> | string | null
+  phase?: Prisma.IntNullableFilter<"Document"> | number | null
+  requirementId?: Prisma.StringNullableFilter<"Document"> | string | null
   reviewNote?: Prisma.StringNullableFilter<"Document"> | string | null
   reviewedById?: Prisma.StringNullableFilter<"Document"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
@@ -324,6 +360,7 @@ export type DocumentWhereInput = {
   project?: Prisma.XOR<Prisma.UnidadNullableScalarRelationFilter, Prisma.UnidadWhereInput> | null
   step?: Prisma.XOR<Prisma.UnitStepNullableScalarRelationFilter, Prisma.UnitStepWhereInput> | null
   requestedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  requirement?: Prisma.XOR<Prisma.RequirementTemplateNullableScalarRelationFilter, Prisma.RequirementTemplateWhereInput> | null
   reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
@@ -340,6 +377,10 @@ export type DocumentOrderByWithRelationInput = {
   fileType?: Prisma.SortOrderInput | Prisma.SortOrder
   fileSize?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  phase?: Prisma.SortOrderInput | Prisma.SortOrder
+  requirementId?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -350,6 +391,7 @@ export type DocumentOrderByWithRelationInput = {
   project?: Prisma.UnidadOrderByWithRelationInput
   step?: Prisma.UnitStepOrderByWithRelationInput
   requestedBy?: Prisma.UserOrderByWithRelationInput
+  requirement?: Prisma.RequirementTemplateOrderByWithRelationInput
   reviewedBy?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -369,6 +411,10 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   fileType?: Prisma.StringNullableFilter<"Document"> | string | null
   fileSize?: Prisma.IntNullableFilter<"Document"> | number | null
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFilter<"Document"> | $Enums.DocumentKind
+  category?: Prisma.StringNullableFilter<"Document"> | string | null
+  phase?: Prisma.IntNullableFilter<"Document"> | number | null
+  requirementId?: Prisma.StringNullableFilter<"Document"> | string | null
   reviewNote?: Prisma.StringNullableFilter<"Document"> | string | null
   reviewedById?: Prisma.StringNullableFilter<"Document"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
@@ -379,6 +425,7 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   project?: Prisma.XOR<Prisma.UnidadNullableScalarRelationFilter, Prisma.UnidadWhereInput> | null
   step?: Prisma.XOR<Prisma.UnitStepNullableScalarRelationFilter, Prisma.UnitStepWhereInput> | null
   requestedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  requirement?: Prisma.XOR<Prisma.RequirementTemplateNullableScalarRelationFilter, Prisma.RequirementTemplateWhereInput> | null
   reviewedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
@@ -395,6 +442,10 @@ export type DocumentOrderByWithAggregationInput = {
   fileType?: Prisma.SortOrderInput | Prisma.SortOrder
   fileSize?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
+  phase?: Prisma.SortOrderInput | Prisma.SortOrder
+  requirementId?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedById?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -424,6 +475,10 @@ export type DocumentScalarWhereWithAggregatesInput = {
   fileType?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   fileSize?: Prisma.IntNullableWithAggregatesFilter<"Document"> | number | null
   status?: Prisma.EnumDocumentStatusWithAggregatesFilter<"Document"> | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindWithAggregatesFilter<"Document"> | $Enums.DocumentKind
+  category?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
+  phase?: Prisma.IntNullableWithAggregatesFilter<"Document"> | number | null
+  requirementId?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   reviewNote?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   reviewedById?: Prisma.StringNullableWithAggregatesFilter<"Document"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Document"> | Date | string
@@ -441,6 +496,9 @@ export type DocumentCreateInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -450,6 +508,7 @@ export type DocumentCreateInput = {
   project?: Prisma.UnidadCreateNestedOneWithoutDocumentsInput
   step?: Prisma.UnitStepCreateNestedOneWithoutDocumentsInput
   requestedBy: Prisma.UserCreateNestedOneWithoutRequestedDocumentsInput
+  requirement?: Prisma.RequirementTemplateCreateNestedOneWithoutDocumentsInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedDocumentsInput
 }
 
@@ -466,6 +525,10 @@ export type DocumentUncheckedCreateInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -483,6 +546,9 @@ export type DocumentUpdateInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -492,6 +558,7 @@ export type DocumentUpdateInput = {
   project?: Prisma.UnidadUpdateOneWithoutDocumentsNestedInput
   step?: Prisma.UnitStepUpdateOneWithoutDocumentsNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedDocumentsNestedInput
+  requirement?: Prisma.RequirementTemplateUpdateOneWithoutDocumentsNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutReviewedDocumentsNestedInput
 }
 
@@ -508,6 +575,10 @@ export type DocumentUncheckedUpdateInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -529,6 +600,10 @@ export type DocumentCreateManyInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -546,6 +621,9 @@ export type DocumentUpdateManyMutationInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -566,6 +644,10 @@ export type DocumentUncheckedUpdateManyInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -597,6 +679,10 @@ export type DocumentCountOrderByAggregateInput = {
   fileType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  phase?: Prisma.SortOrder
+  requirementId?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -607,6 +693,7 @@ export type DocumentCountOrderByAggregateInput = {
 
 export type DocumentAvgOrderByAggregateInput = {
   fileSize?: Prisma.SortOrder
+  phase?: Prisma.SortOrder
 }
 
 export type DocumentMaxOrderByAggregateInput = {
@@ -622,6 +709,10 @@ export type DocumentMaxOrderByAggregateInput = {
   fileType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  phase?: Prisma.SortOrder
+  requirementId?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -643,6 +734,10 @@ export type DocumentMinOrderByAggregateInput = {
   fileType?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  kind?: Prisma.SortOrder
+  category?: Prisma.SortOrder
+  phase?: Prisma.SortOrder
+  requirementId?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedById?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -653,6 +748,7 @@ export type DocumentMinOrderByAggregateInput = {
 
 export type DocumentSumOrderByAggregateInput = {
   fileSize?: Prisma.SortOrder
+  phase?: Prisma.SortOrder
 }
 
 export type DocumentCreateNestedManyWithoutReviewedByInput = {
@@ -877,6 +973,52 @@ export type EnumDocumentStatusFieldUpdateOperationsInput = {
   set?: $Enums.DocumentStatus
 }
 
+export type EnumDocumentKindFieldUpdateOperationsInput = {
+  set?: $Enums.DocumentKind
+}
+
+export type DocumentCreateNestedManyWithoutRequirementInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutRequirementInput, Prisma.DocumentUncheckedCreateWithoutRequirementInput> | Prisma.DocumentCreateWithoutRequirementInput[] | Prisma.DocumentUncheckedCreateWithoutRequirementInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutRequirementInput | Prisma.DocumentCreateOrConnectWithoutRequirementInput[]
+  createMany?: Prisma.DocumentCreateManyRequirementInputEnvelope
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+}
+
+export type DocumentUncheckedCreateNestedManyWithoutRequirementInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutRequirementInput, Prisma.DocumentUncheckedCreateWithoutRequirementInput> | Prisma.DocumentCreateWithoutRequirementInput[] | Prisma.DocumentUncheckedCreateWithoutRequirementInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutRequirementInput | Prisma.DocumentCreateOrConnectWithoutRequirementInput[]
+  createMany?: Prisma.DocumentCreateManyRequirementInputEnvelope
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+}
+
+export type DocumentUpdateManyWithoutRequirementNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutRequirementInput, Prisma.DocumentUncheckedCreateWithoutRequirementInput> | Prisma.DocumentCreateWithoutRequirementInput[] | Prisma.DocumentUncheckedCreateWithoutRequirementInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutRequirementInput | Prisma.DocumentCreateOrConnectWithoutRequirementInput[]
+  upsert?: Prisma.DocumentUpsertWithWhereUniqueWithoutRequirementInput | Prisma.DocumentUpsertWithWhereUniqueWithoutRequirementInput[]
+  createMany?: Prisma.DocumentCreateManyRequirementInputEnvelope
+  set?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  disconnect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  delete?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  update?: Prisma.DocumentUpdateWithWhereUniqueWithoutRequirementInput | Prisma.DocumentUpdateWithWhereUniqueWithoutRequirementInput[]
+  updateMany?: Prisma.DocumentUpdateManyWithWhereWithoutRequirementInput | Prisma.DocumentUpdateManyWithWhereWithoutRequirementInput[]
+  deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
+}
+
+export type DocumentUncheckedUpdateManyWithoutRequirementNestedInput = {
+  create?: Prisma.XOR<Prisma.DocumentCreateWithoutRequirementInput, Prisma.DocumentUncheckedCreateWithoutRequirementInput> | Prisma.DocumentCreateWithoutRequirementInput[] | Prisma.DocumentUncheckedCreateWithoutRequirementInput[]
+  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutRequirementInput | Prisma.DocumentCreateOrConnectWithoutRequirementInput[]
+  upsert?: Prisma.DocumentUpsertWithWhereUniqueWithoutRequirementInput | Prisma.DocumentUpsertWithWhereUniqueWithoutRequirementInput[]
+  createMany?: Prisma.DocumentCreateManyRequirementInputEnvelope
+  set?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  disconnect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  delete?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  connect?: Prisma.DocumentWhereUniqueInput | Prisma.DocumentWhereUniqueInput[]
+  update?: Prisma.DocumentUpdateWithWhereUniqueWithoutRequirementInput | Prisma.DocumentUpdateWithWhereUniqueWithoutRequirementInput[]
+  updateMany?: Prisma.DocumentUpdateManyWithWhereWithoutRequirementInput | Prisma.DocumentUpdateManyWithWhereWithoutRequirementInput[]
+  deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
+}
+
 export type DocumentCreateWithoutReviewedByInput = {
   id?: string
   title: string
@@ -886,6 +1028,9 @@ export type DocumentCreateWithoutReviewedByInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -895,6 +1040,7 @@ export type DocumentCreateWithoutReviewedByInput = {
   project?: Prisma.UnidadCreateNestedOneWithoutDocumentsInput
   step?: Prisma.UnitStepCreateNestedOneWithoutDocumentsInput
   requestedBy: Prisma.UserCreateNestedOneWithoutRequestedDocumentsInput
+  requirement?: Prisma.RequirementTemplateCreateNestedOneWithoutDocumentsInput
 }
 
 export type DocumentUncheckedCreateWithoutReviewedByInput = {
@@ -910,6 +1056,10 @@ export type DocumentUncheckedCreateWithoutReviewedByInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -936,6 +1086,9 @@ export type DocumentCreateWithoutRequestedByInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -944,6 +1097,7 @@ export type DocumentCreateWithoutRequestedByInput = {
   client: Prisma.ClientCreateNestedOneWithoutDocumentsInput
   project?: Prisma.UnidadCreateNestedOneWithoutDocumentsInput
   step?: Prisma.UnitStepCreateNestedOneWithoutDocumentsInput
+  requirement?: Prisma.RequirementTemplateCreateNestedOneWithoutDocumentsInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedDocumentsInput
 }
 
@@ -959,6 +1113,10 @@ export type DocumentUncheckedCreateWithoutRequestedByInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1009,6 +1167,10 @@ export type DocumentScalarWhereInput = {
   fileType?: Prisma.StringNullableFilter<"Document"> | string | null
   fileSize?: Prisma.IntNullableFilter<"Document"> | number | null
   status?: Prisma.EnumDocumentStatusFilter<"Document"> | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFilter<"Document"> | $Enums.DocumentKind
+  category?: Prisma.StringNullableFilter<"Document"> | string | null
+  phase?: Prisma.IntNullableFilter<"Document"> | number | null
+  requirementId?: Prisma.StringNullableFilter<"Document"> | string | null
   reviewNote?: Prisma.StringNullableFilter<"Document"> | string | null
   reviewedById?: Prisma.StringNullableFilter<"Document"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Document"> | Date | string
@@ -1042,6 +1204,9 @@ export type DocumentCreateWithoutClientInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -1050,6 +1215,7 @@ export type DocumentCreateWithoutClientInput = {
   project?: Prisma.UnidadCreateNestedOneWithoutDocumentsInput
   step?: Prisma.UnitStepCreateNestedOneWithoutDocumentsInput
   requestedBy: Prisma.UserCreateNestedOneWithoutRequestedDocumentsInput
+  requirement?: Prisma.RequirementTemplateCreateNestedOneWithoutDocumentsInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedDocumentsInput
 }
 
@@ -1065,6 +1231,10 @@ export type DocumentUncheckedCreateWithoutClientInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1108,6 +1278,9 @@ export type DocumentCreateWithoutProjectInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -1116,6 +1289,7 @@ export type DocumentCreateWithoutProjectInput = {
   client: Prisma.ClientCreateNestedOneWithoutDocumentsInput
   step?: Prisma.UnitStepCreateNestedOneWithoutDocumentsInput
   requestedBy: Prisma.UserCreateNestedOneWithoutRequestedDocumentsInput
+  requirement?: Prisma.RequirementTemplateCreateNestedOneWithoutDocumentsInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedDocumentsInput
 }
 
@@ -1131,6 +1305,10 @@ export type DocumentUncheckedCreateWithoutProjectInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1174,6 +1352,9 @@ export type DocumentCreateWithoutStepInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -1182,6 +1363,7 @@ export type DocumentCreateWithoutStepInput = {
   client: Prisma.ClientCreateNestedOneWithoutDocumentsInput
   project?: Prisma.UnidadCreateNestedOneWithoutDocumentsInput
   requestedBy: Prisma.UserCreateNestedOneWithoutRequestedDocumentsInput
+  requirement?: Prisma.RequirementTemplateCreateNestedOneWithoutDocumentsInput
   reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedDocumentsInput
 }
 
@@ -1197,6 +1379,10 @@ export type DocumentUncheckedCreateWithoutStepInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1231,6 +1417,80 @@ export type DocumentUpdateManyWithWhereWithoutStepInput = {
   data: Prisma.XOR<Prisma.DocumentUpdateManyMutationInput, Prisma.DocumentUncheckedUpdateManyWithoutStepInput>
 }
 
+export type DocumentCreateWithoutRequirementInput = {
+  id?: string
+  title: string
+  requestNote?: string | null
+  fileName?: string | null
+  fileUrl?: string | null
+  fileType?: string | null
+  fileSize?: number | null
+  status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  reviewNote?: string | null
+  createdAt?: Date | string
+  uploadedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutDocumentsInput
+  project?: Prisma.UnidadCreateNestedOneWithoutDocumentsInput
+  step?: Prisma.UnitStepCreateNestedOneWithoutDocumentsInput
+  requestedBy: Prisma.UserCreateNestedOneWithoutRequestedDocumentsInput
+  reviewedBy?: Prisma.UserCreateNestedOneWithoutReviewedDocumentsInput
+}
+
+export type DocumentUncheckedCreateWithoutRequirementInput = {
+  id?: string
+  title: string
+  clientId: string
+  projectId?: string | null
+  stepId?: string | null
+  requestedById: string
+  requestNote?: string | null
+  fileName?: string | null
+  fileUrl?: string | null
+  fileType?: string | null
+  fileSize?: number | null
+  status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  reviewNote?: string | null
+  reviewedById?: string | null
+  createdAt?: Date | string
+  uploadedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  updatedAt?: Date | string
+}
+
+export type DocumentCreateOrConnectWithoutRequirementInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutRequirementInput, Prisma.DocumentUncheckedCreateWithoutRequirementInput>
+}
+
+export type DocumentCreateManyRequirementInputEnvelope = {
+  data: Prisma.DocumentCreateManyRequirementInput | Prisma.DocumentCreateManyRequirementInput[]
+  skipDuplicates?: boolean
+}
+
+export type DocumentUpsertWithWhereUniqueWithoutRequirementInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  update: Prisma.XOR<Prisma.DocumentUpdateWithoutRequirementInput, Prisma.DocumentUncheckedUpdateWithoutRequirementInput>
+  create: Prisma.XOR<Prisma.DocumentCreateWithoutRequirementInput, Prisma.DocumentUncheckedCreateWithoutRequirementInput>
+}
+
+export type DocumentUpdateWithWhereUniqueWithoutRequirementInput = {
+  where: Prisma.DocumentWhereUniqueInput
+  data: Prisma.XOR<Prisma.DocumentUpdateWithoutRequirementInput, Prisma.DocumentUncheckedUpdateWithoutRequirementInput>
+}
+
+export type DocumentUpdateManyWithWhereWithoutRequirementInput = {
+  where: Prisma.DocumentScalarWhereInput
+  data: Prisma.XOR<Prisma.DocumentUpdateManyMutationInput, Prisma.DocumentUncheckedUpdateManyWithoutRequirementInput>
+}
+
 export type DocumentCreateManyReviewedByInput = {
   id?: string
   title: string
@@ -1244,6 +1504,10 @@ export type DocumentCreateManyReviewedByInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   createdAt?: Date | string
   uploadedAt?: Date | string | null
@@ -1263,6 +1527,10 @@ export type DocumentCreateManyRequestedByInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1280,6 +1548,9 @@ export type DocumentUpdateWithoutReviewedByInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1289,6 +1560,7 @@ export type DocumentUpdateWithoutReviewedByInput = {
   project?: Prisma.UnidadUpdateOneWithoutDocumentsNestedInput
   step?: Prisma.UnitStepUpdateOneWithoutDocumentsNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedDocumentsNestedInput
+  requirement?: Prisma.RequirementTemplateUpdateOneWithoutDocumentsNestedInput
 }
 
 export type DocumentUncheckedUpdateWithoutReviewedByInput = {
@@ -1304,6 +1576,10 @@ export type DocumentUncheckedUpdateWithoutReviewedByInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1324,6 +1600,10 @@ export type DocumentUncheckedUpdateManyWithoutReviewedByInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1340,6 +1620,9 @@ export type DocumentUpdateWithoutRequestedByInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1348,6 +1631,7 @@ export type DocumentUpdateWithoutRequestedByInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutDocumentsNestedInput
   project?: Prisma.UnidadUpdateOneWithoutDocumentsNestedInput
   step?: Prisma.UnitStepUpdateOneWithoutDocumentsNestedInput
+  requirement?: Prisma.RequirementTemplateUpdateOneWithoutDocumentsNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutReviewedDocumentsNestedInput
 }
 
@@ -1363,6 +1647,10 @@ export type DocumentUncheckedUpdateWithoutRequestedByInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1383,6 +1671,10 @@ export type DocumentUncheckedUpdateManyWithoutRequestedByInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1403,6 +1695,10 @@ export type DocumentCreateManyClientInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1420,6 +1716,9 @@ export type DocumentUpdateWithoutClientInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1428,6 +1727,7 @@ export type DocumentUpdateWithoutClientInput = {
   project?: Prisma.UnidadUpdateOneWithoutDocumentsNestedInput
   step?: Prisma.UnitStepUpdateOneWithoutDocumentsNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedDocumentsNestedInput
+  requirement?: Prisma.RequirementTemplateUpdateOneWithoutDocumentsNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutReviewedDocumentsNestedInput
 }
 
@@ -1443,6 +1743,10 @@ export type DocumentUncheckedUpdateWithoutClientInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1463,6 +1767,10 @@ export type DocumentUncheckedUpdateManyWithoutClientInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1483,6 +1791,10 @@ export type DocumentCreateManyProjectInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1500,6 +1812,9 @@ export type DocumentUpdateWithoutProjectInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1508,6 +1823,7 @@ export type DocumentUpdateWithoutProjectInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutDocumentsNestedInput
   step?: Prisma.UnitStepUpdateOneWithoutDocumentsNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedDocumentsNestedInput
+  requirement?: Prisma.RequirementTemplateUpdateOneWithoutDocumentsNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutReviewedDocumentsNestedInput
 }
 
@@ -1523,6 +1839,10 @@ export type DocumentUncheckedUpdateWithoutProjectInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1543,6 +1863,10 @@ export type DocumentUncheckedUpdateManyWithoutProjectInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1563,6 +1887,10 @@ export type DocumentCreateManyStepInput = {
   fileType?: string | null
   fileSize?: number | null
   status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  requirementId?: string | null
   reviewNote?: string | null
   reviewedById?: string | null
   createdAt?: Date | string
@@ -1580,6 +1908,9 @@ export type DocumentUpdateWithoutStepInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1588,6 +1919,7 @@ export type DocumentUpdateWithoutStepInput = {
   client?: Prisma.ClientUpdateOneRequiredWithoutDocumentsNestedInput
   project?: Prisma.UnidadUpdateOneWithoutDocumentsNestedInput
   requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedDocumentsNestedInput
+  requirement?: Prisma.RequirementTemplateUpdateOneWithoutDocumentsNestedInput
   reviewedBy?: Prisma.UserUpdateOneWithoutReviewedDocumentsNestedInput
 }
 
@@ -1603,6 +1935,10 @@ export type DocumentUncheckedUpdateWithoutStepInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1623,6 +1959,106 @@ export type DocumentUncheckedUpdateManyWithoutStepInput = {
   fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  requirementId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DocumentCreateManyRequirementInput = {
+  id?: string
+  title: string
+  clientId: string
+  projectId?: string | null
+  stepId?: string | null
+  requestedById: string
+  requestNote?: string | null
+  fileName?: string | null
+  fileUrl?: string | null
+  fileType?: string | null
+  fileSize?: number | null
+  status?: $Enums.DocumentStatus
+  kind?: $Enums.DocumentKind
+  category?: string | null
+  phase?: number | null
+  reviewNote?: string | null
+  reviewedById?: string | null
+  createdAt?: Date | string
+  uploadedAt?: Date | string | null
+  reviewedAt?: Date | string | null
+  updatedAt?: Date | string
+}
+
+export type DocumentUpdateWithoutRequirementInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  requestNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutDocumentsNestedInput
+  project?: Prisma.UnidadUpdateOneWithoutDocumentsNestedInput
+  step?: Prisma.UnitStepUpdateOneWithoutDocumentsNestedInput
+  requestedBy?: Prisma.UserUpdateOneRequiredWithoutRequestedDocumentsNestedInput
+  reviewedBy?: Prisma.UserUpdateOneWithoutReviewedDocumentsNestedInput
+}
+
+export type DocumentUncheckedUpdateWithoutRequirementInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stepId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedById?: Prisma.StringFieldUpdateOperationsInput | string
+  requestNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  uploadedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DocumentUncheckedUpdateManyWithoutRequirementInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  projectId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  stepId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  requestedById?: Prisma.StringFieldUpdateOperationsInput | string
+  requestNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fileSize?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  status?: Prisma.EnumDocumentStatusFieldUpdateOperationsInput | $Enums.DocumentStatus
+  kind?: Prisma.EnumDocumentKindFieldUpdateOperationsInput | $Enums.DocumentKind
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phase?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1646,6 +2082,10 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   fileType?: boolean
   fileSize?: boolean
   status?: boolean
+  kind?: boolean
+  category?: boolean
+  phase?: boolean
+  requirementId?: boolean
   reviewNote?: boolean
   reviewedById?: boolean
   createdAt?: boolean
@@ -1656,6 +2096,7 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   project?: boolean | Prisma.Document$projectArgs<ExtArgs>
   step?: boolean | Prisma.Document$stepArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  requirement?: boolean | Prisma.Document$requirementArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.Document$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
@@ -1672,6 +2113,10 @@ export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   fileType?: boolean
   fileSize?: boolean
   status?: boolean
+  kind?: boolean
+  category?: boolean
+  phase?: boolean
+  requirementId?: boolean
   reviewNote?: boolean
   reviewedById?: boolean
   createdAt?: boolean
@@ -1682,6 +2127,7 @@ export type DocumentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   project?: boolean | Prisma.Document$projectArgs<ExtArgs>
   step?: boolean | Prisma.Document$stepArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  requirement?: boolean | Prisma.Document$requirementArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.Document$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
@@ -1698,6 +2144,10 @@ export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   fileType?: boolean
   fileSize?: boolean
   status?: boolean
+  kind?: boolean
+  category?: boolean
+  phase?: boolean
+  requirementId?: boolean
   reviewNote?: boolean
   reviewedById?: boolean
   createdAt?: boolean
@@ -1708,6 +2158,7 @@ export type DocumentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   project?: boolean | Prisma.Document$projectArgs<ExtArgs>
   step?: boolean | Prisma.Document$stepArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  requirement?: boolean | Prisma.Document$requirementArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.Document$reviewedByArgs<ExtArgs>
 }, ExtArgs["result"]["document"]>
 
@@ -1724,6 +2175,10 @@ export type DocumentSelectScalar = {
   fileType?: boolean
   fileSize?: boolean
   status?: boolean
+  kind?: boolean
+  category?: boolean
+  phase?: boolean
+  requirementId?: boolean
   reviewNote?: boolean
   reviewedById?: boolean
   createdAt?: boolean
@@ -1732,12 +2187,13 @@ export type DocumentSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "clientId" | "projectId" | "stepId" | "requestedById" | "requestNote" | "fileName" | "fileUrl" | "fileType" | "fileSize" | "status" | "reviewNote" | "reviewedById" | "createdAt" | "uploadedAt" | "reviewedAt" | "updatedAt", ExtArgs["result"]["document"]>
+export type DocumentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "clientId" | "projectId" | "stepId" | "requestedById" | "requestNote" | "fileName" | "fileUrl" | "fileType" | "fileSize" | "status" | "kind" | "category" | "phase" | "requirementId" | "reviewNote" | "reviewedById" | "createdAt" | "uploadedAt" | "reviewedAt" | "updatedAt", ExtArgs["result"]["document"]>
 export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   project?: boolean | Prisma.Document$projectArgs<ExtArgs>
   step?: boolean | Prisma.Document$stepArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  requirement?: boolean | Prisma.Document$requirementArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.Document$reviewedByArgs<ExtArgs>
 }
 export type DocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1745,6 +2201,7 @@ export type DocumentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   project?: boolean | Prisma.Document$projectArgs<ExtArgs>
   step?: boolean | Prisma.Document$stepArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  requirement?: boolean | Prisma.Document$requirementArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.Document$reviewedByArgs<ExtArgs>
 }
 export type DocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1752,6 +2209,7 @@ export type DocumentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   project?: boolean | Prisma.Document$projectArgs<ExtArgs>
   step?: boolean | Prisma.Document$stepArgs<ExtArgs>
   requestedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  requirement?: boolean | Prisma.Document$requirementArgs<ExtArgs>
   reviewedBy?: boolean | Prisma.Document$reviewedByArgs<ExtArgs>
 }
 
@@ -1762,6 +2220,7 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     project: Prisma.$UnidadPayload<ExtArgs> | null
     step: Prisma.$UnitStepPayload<ExtArgs> | null
     requestedBy: Prisma.$UserPayload<ExtArgs>
+    requirement: Prisma.$RequirementTemplatePayload<ExtArgs> | null
     reviewedBy: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1777,6 +2236,10 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     fileType: string | null
     fileSize: number | null
     status: $Enums.DocumentStatus
+    kind: $Enums.DocumentKind
+    category: string | null
+    phase: number | null
+    requirementId: string | null
     reviewNote: string | null
     reviewedById: string | null
     createdAt: Date
@@ -2181,6 +2644,7 @@ export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends runtime
   project<T extends Prisma.Document$projectArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$projectArgs<ExtArgs>>): Prisma.Prisma__UnidadClient<runtime.Types.Result.GetResult<Prisma.$UnidadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   step<T extends Prisma.Document$stepArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$stepArgs<ExtArgs>>): Prisma.Prisma__UnitStepClient<runtime.Types.Result.GetResult<Prisma.$UnitStepPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   requestedBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  requirement<T extends Prisma.Document$requirementArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$requirementArgs<ExtArgs>>): Prisma.Prisma__RequirementTemplateClient<runtime.Types.Result.GetResult<Prisma.$RequirementTemplatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reviewedBy<T extends Prisma.Document$reviewedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$reviewedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2223,6 +2687,10 @@ export interface DocumentFieldRefs {
   readonly fileType: Prisma.FieldRef<"Document", 'String'>
   readonly fileSize: Prisma.FieldRef<"Document", 'Int'>
   readonly status: Prisma.FieldRef<"Document", 'DocumentStatus'>
+  readonly kind: Prisma.FieldRef<"Document", 'DocumentKind'>
+  readonly category: Prisma.FieldRef<"Document", 'String'>
+  readonly phase: Prisma.FieldRef<"Document", 'Int'>
+  readonly requirementId: Prisma.FieldRef<"Document", 'String'>
   readonly reviewNote: Prisma.FieldRef<"Document", 'String'>
   readonly reviewedById: Prisma.FieldRef<"Document", 'String'>
   readonly createdAt: Prisma.FieldRef<"Document", 'DateTime'>
@@ -2665,6 +3133,25 @@ export type Document$stepArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    */
   include?: Prisma.UnitStepInclude<ExtArgs> | null
   where?: Prisma.UnitStepWhereInput
+}
+
+/**
+ * Document.requirement
+ */
+export type Document$requirementArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequirementTemplate
+   */
+  select?: Prisma.RequirementTemplateSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequirementTemplate
+   */
+  omit?: Prisma.RequirementTemplateOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequirementTemplateInclude<ExtArgs> | null
+  where?: Prisma.RequirementTemplateWhereInput
 }
 
 /**

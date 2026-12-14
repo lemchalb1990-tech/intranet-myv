@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePermissions } from "@/hooks/usePermissions";
 
 type DeliveryStatus = "VERDE" | "EN_BLANCO" | "ENTREGA_INMEDIATA";
 
@@ -34,6 +35,7 @@ interface Proyecto {
   name: string;
   type: string;
   address: string | null;
+  comuna?: string | null;
   deliveryStatus: DeliveryStatus | null;
   deliveryDate: string | null;
   defaultStatusId: string | null;
@@ -54,7 +56,8 @@ export default function InmobiliariasPage() {
   const [editInm, setEditInm] = useState<Inmobiliaria | null>(null);
   const [showProyModal, setShowProyModal] = useState(false);
   const [editProy, setEditProy] = useState<Proyecto | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const { can } = usePermissions();
+  const isAdmin = can("catalog.manage");
 
   function load() {
     setLoading(true);
@@ -65,7 +68,6 @@ export default function InmobiliariasPage() {
   }
 
   useEffect(() => {
-    fetch("/api/auth/me").then((r) => r.json()).then((u) => setIsAdmin(u.role === "SUPER_ADMIN"));
     load();
   }, []);
 
@@ -307,6 +309,7 @@ function ProyectoModal({
     inmobiliariaId: initial ? (inmobiliarias.find((i) => i.proyectos.some((p) => p.id === initial.id))?.id ?? "") : (inmobiliarias[0]?.id ?? ""),
     name: initial?.name ?? "",
     address: initial?.address ?? "",
+    comuna: initial?.comuna ?? "",
     deliveryStatus: initial?.deliveryStatus ?? ("" as DeliveryStatus | ""),
     deliveryDate: initial?.deliveryDate ? new Date(initial.deliveryDate).toISOString().split("T")[0] : "",
     defaultStatusId: initial?.defaultStatusId ?? "",
@@ -332,6 +335,7 @@ function ProyectoModal({
         ...(initial ? {} : { inmobiliariaId: form.inmobiliariaId }),
         name: form.name,
         address: form.address || null,
+        comuna: form.comuna || null,
         deliveryStatus: form.deliveryStatus || null,
         deliveryDate: form.deliveryDate || null,
         defaultStatusId: form.defaultStatusId || null,
@@ -395,6 +399,17 @@ function ProyectoModal({
               placeholder="Av. Principal 123, Santiago"
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
             />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Comuna</label>
+            <input
+              type="text"
+              value={form.comuna}
+              onChange={(e) => setForm((f) => ({ ...f, comuna: e.target.value }))}
+              placeholder="Ñuñoa"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <p className="text-xs text-slate-400 mt-1">El tipo de entrega (inmediata o futura) define qué requisitos se piden en la reserva.</p>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-2">Estado actual de entrega</label>

@@ -60,7 +60,18 @@ export const ModelName = {
   UnitStep: 'UnitStep',
   Document: 'Document',
   NotificationLog: 'NotificationLog',
-  Settings: 'Settings'
+  EmailTemplate: 'EmailTemplate',
+  Settings: 'Settings',
+  RoleConfig: 'RoleConfig',
+  EstadoSituacion: 'EstadoSituacion',
+  EstadoSituacionChange: 'EstadoSituacionChange',
+  Reserva: 'Reserva',
+  Venta: 'Venta',
+  RequirementTemplate: 'RequirementTemplate',
+  ContentItem: 'ContentItem',
+  ContentVersion: 'ContentVersion',
+  EmailLog: 'EmailLog',
+  AccessLog: 'AccessLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -88,7 +99,11 @@ export const UserScalarFieldEnum = {
   role: 'role',
   isActive: 'isActive',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  consentAt: 'consentAt',
+  consentVersion: 'consentVersion',
+  microsoftOid: 'microsoftOid',
+  lastLoginAt: 'lastLoginAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -99,6 +114,7 @@ export const ClientScalarFieldEnum = {
   userId: 'userId',
   phone: 'phone',
   executiveId: 'executiveId',
+  buyerProfile: 'buyerProfile',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -124,9 +140,12 @@ export const ProyectoScalarFieldEnum = {
   name: 'name',
   type: 'type',
   address: 'address',
+  comuna: 'comuna',
+  deliveryType: 'deliveryType',
   deliveryStatus: 'deliveryStatus',
   deliveryDate: 'deliveryDate',
   description: 'description',
+  defaultStatusId: 'defaultStatusId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -161,6 +180,15 @@ export const UnidadScalarFieldEnum = {
   statusId: 'statusId',
   deliveryDate: 'deliveryDate',
   notes: 'notes',
+  deliveryType: 'deliveryType',
+  modelo: 'modelo',
+  tipologia: 'tipologia',
+  orientacion: 'orientacion',
+  superficieM2: 'superficieM2',
+  superficieTerrazaM2: 'superficieTerrazaM2',
+  precioListaUF: 'precioListaUF',
+  precioEstacionamientoUF: 'precioEstacionamientoUF',
+  precioBodegaUF: 'precioBodegaUF',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -198,6 +226,10 @@ export const DocumentScalarFieldEnum = {
   fileType: 'fileType',
   fileSize: 'fileSize',
   status: 'status',
+  kind: 'kind',
+  category: 'category',
+  phase: 'phase',
+  requirementId: 'requirementId',
   reviewNote: 'reviewNote',
   reviewedById: 'reviewedById',
   createdAt: 'createdAt',
@@ -224,6 +256,19 @@ export const NotificationLogScalarFieldEnum = {
 export type NotificationLogScalarFieldEnum = (typeof NotificationLogScalarFieldEnum)[keyof typeof NotificationLogScalarFieldEnum]
 
 
+export const EmailTemplateScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  name: 'name',
+  subject: 'subject',
+  body: 'body',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EmailTemplateScalarFieldEnum = (typeof EmailTemplateScalarFieldEnum)[keyof typeof EmailTemplateScalarFieldEnum]
+
+
 export const SettingsScalarFieldEnum = {
   id: 'id',
   platformName: 'platformName',
@@ -239,11 +284,188 @@ export const SettingsScalarFieldEnum = {
   smtpFrom: 'smtpFrom',
   resendApiKey: 'resendApiKey',
   resendFrom: 'resendFrom',
+  preReservaNotifyEmails: 'preReservaNotifyEmails',
+  reservaBankInfo: 'reservaBankInfo',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type SettingsScalarFieldEnum = (typeof SettingsScalarFieldEnum)[keyof typeof SettingsScalarFieldEnum]
+
+
+export const RoleConfigScalarFieldEnum = {
+  role: 'role',
+  permissions: 'permissions',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RoleConfigScalarFieldEnum = (typeof RoleConfigScalarFieldEnum)[keyof typeof RoleConfigScalarFieldEnum]
+
+
+export const EstadoSituacionScalarFieldEnum = {
+  id: 'id',
+  rut: 'rut',
+  clientId: 'clientId',
+  data: 'data',
+  shareToken: 'shareToken',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EstadoSituacionScalarFieldEnum = (typeof EstadoSituacionScalarFieldEnum)[keyof typeof EstadoSituacionScalarFieldEnum]
+
+
+export const EstadoSituacionChangeScalarFieldEnum = {
+  id: 'id',
+  estadoId: 'estadoId',
+  field: 'field',
+  label: 'label',
+  oldValue: 'oldValue',
+  newValue: 'newValue',
+  changedById: 'changedById',
+  changedByName: 'changedByName',
+  changedAt: 'changedAt'
+} as const
+
+export type EstadoSituacionChangeScalarFieldEnum = (typeof EstadoSituacionChangeScalarFieldEnum)[keyof typeof EstadoSituacionChangeScalarFieldEnum]
+
+
+export const ReservaScalarFieldEnum = {
+  id: 'id',
+  unidadId: 'unidadId',
+  status: 'status',
+  preReservaAt: 'preReservaAt',
+  createdById: 'createdById',
+  montoReservaCLP: 'montoReservaCLP',
+  fechaTransfClienteMyv: 'fechaTransfClienteMyv',
+  fechaTransfMyvInmobiliaria: 'fechaTransfMyvInmobiliaria',
+  fechaReservaInmobiliaria: 'fechaReservaInmobiliaria',
+  ufDiaReserva: 'ufDiaReserva',
+  canal: 'canal',
+  reservadaAt: 'reservadaAt',
+  reservadaById: 'reservadaById',
+  procedimientoEnviadoAt: 'procedimientoEnviadoAt',
+  notas: 'notas',
+  devolucion: 'devolucion',
+  devolucionAt: 'devolucionAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ReservaScalarFieldEnum = (typeof ReservaScalarFieldEnum)[keyof typeof ReservaScalarFieldEnum]
+
+
+export const VentaScalarFieldEnum = {
+  id: 'id',
+  unidadId: 'unidadId',
+  ejecutivoId: 'ejecutivoId',
+  tipoVenta: 'tipoVenta',
+  fechaIngresoEmpresa: 'fechaIngresoEmpresa',
+  fechaSolicitudReserva: 'fechaSolicitudReserva',
+  clienteOtorgadoMyv: 'clienteOtorgadoMyv',
+  campana: 'campana',
+  medioLlegada: 'medioLlegada',
+  medioLlegadaDetalle: 'medioLlegadaDetalle',
+  destinoCompra: 'destinoCompra',
+  precioListaUF: 'precioListaUF',
+  descuentoPct: 'descuentoPct',
+  bonoPiePct: 'bonoPiePct',
+  piePct: 'piePct',
+  creditoPct: 'creditoPct',
+  precioTotalUF: 'precioTotalUF',
+  estadoVenta: 'estadoVenta',
+  fechaFirmaPromesa: 'fechaFirmaPromesa',
+  fechaFirmaEscritura: 'fechaFirmaEscritura',
+  extra: 'extra',
+  observaciones: 'observaciones',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type VentaScalarFieldEnum = (typeof VentaScalarFieldEnum)[keyof typeof VentaScalarFieldEnum]
+
+
+export const RequirementTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  phase: 'phase',
+  deliveryType: 'deliveryType',
+  buyerProfile: 'buyerProfile',
+  order: 'order',
+  isActive: 'isActive',
+  contentId: 'contentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RequirementTemplateScalarFieldEnum = (typeof RequirementTemplateScalarFieldEnum)[keyof typeof RequirementTemplateScalarFieldEnum]
+
+
+export const ContentItemScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  title: 'title',
+  type: 'type',
+  description: 'description',
+  url: 'url',
+  fileUrl: 'fileUrl',
+  fileName: 'fileName',
+  version: 'version',
+  isActive: 'isActive',
+  updatedByName: 'updatedByName',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ContentItemScalarFieldEnum = (typeof ContentItemScalarFieldEnum)[keyof typeof ContentItemScalarFieldEnum]
+
+
+export const ContentVersionScalarFieldEnum = {
+  id: 'id',
+  contentId: 'contentId',
+  version: 'version',
+  url: 'url',
+  fileUrl: 'fileUrl',
+  fileName: 'fileName',
+  changedByName: 'changedByName',
+  changedAt: 'changedAt'
+} as const
+
+export type ContentVersionScalarFieldEnum = (typeof ContentVersionScalarFieldEnum)[keyof typeof ContentVersionScalarFieldEnum]
+
+
+export const EmailLogScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  to: 'to',
+  subject: 'subject',
+  body: 'body',
+  kind: 'kind',
+  status: 'status',
+  error: 'error',
+  sentById: 'sentById',
+  sentByName: 'sentByName',
+  sentAt: 'sentAt'
+} as const
+
+export type EmailLogScalarFieldEnum = (typeof EmailLogScalarFieldEnum)[keyof typeof EmailLogScalarFieldEnum]
+
+
+export const AccessLogScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  email: 'email',
+  action: 'action',
+  detail: 'detail',
+  ip: 'ip',
+  userAgent: 'userAgent',
+  at: 'at'
+} as const
+
+export type AccessLogScalarFieldEnum = (typeof AccessLogScalarFieldEnum)[keyof typeof AccessLogScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -252,6 +474,21 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -268,4 +505,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

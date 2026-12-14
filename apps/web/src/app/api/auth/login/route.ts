@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { comparePassword, signToken } from "@/lib/auth";
 import { normalizeRut, validateRut } from "@/lib/rut";
+import { logAccess } from "@/lib/access-log";
 
 export async function POST(req: NextRequest) {
   try {
@@ -28,13 +29,18 @@ export async function POST(req: NextRequest) {
     }
 
     if (!user || !user.isActive) {
+      await logAccess("LOGIN_FAILED", { email: String(identifier).slice(0, 200), detail: user ? "usuario inactivo" : "no existe" });
       return NextResponse.json({ error: "Credenciales incorrectas" }, { status: 401 });
     }
 
     const valid = await comparePassword(password, user.password);
     if (!valid) {
+      await logAccess("LOGIN_FAILED", { userId: user.id, email: user.email, detail: "contraseña incorrecta" });
       return NextResponse.json({ error: "Credenciales incorrectas" }, { status: 401 });
     }
+
+    await prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } });
+    await logAccess("LOGIN", { userId: user.id, email: user.email, detail: "correo o RUT y contraseña" });
 
     const token = await signToken({ userId: user.id, role: user.role, rut: user.rut ?? "" });
 

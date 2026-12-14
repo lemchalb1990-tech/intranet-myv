@@ -12,7 +12,14 @@
 export const Role = {
   SUPER_ADMIN: 'SUPER_ADMIN',
   EXECUTIVE: 'EXECUTIVE',
-  CLIENT: 'CLIENT'
+  CLIENT: 'CLIENT',
+  ADMIN: 'ADMIN',
+  OPERATOR: 'OPERATOR',
+  SALES_ADVISOR: 'SALES_ADVISOR',
+  SALES_MANAGER: 'SALES_MANAGER',
+  CREDIT_MANAGER: 'CREDIT_MANAGER',
+  DELIVERY: 'DELIVERY',
+  MARKETING: 'MARKETING'
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
@@ -26,6 +33,60 @@ export const DocumentStatus = {
 } as const
 
 export type DocumentStatus = (typeof DocumentStatus)[keyof typeof DocumentStatus]
+
+
+export const DeliveryType = {
+  INMEDIATA: 'INMEDIATA',
+  FUTURA: 'FUTURA'
+} as const
+
+export type DeliveryType = (typeof DeliveryType)[keyof typeof DeliveryType]
+
+
+export const BuyerProfile = {
+  DEPENDIENTE: 'DEPENDIENTE',
+  INDEPENDIENTE: 'INDEPENDIENTE',
+  DUENO_EMPRESA: 'DUENO_EMPRESA',
+  RENTISTA: 'RENTISTA'
+} as const
+
+export type BuyerProfile = (typeof BuyerProfile)[keyof typeof BuyerProfile]
+
+
+export const ReservationStatus = {
+  PRE_RESERVA: 'PRE_RESERVA',
+  RESERVADA: 'RESERVADA',
+  DEVOLUCION_SOLICITADA: 'DEVOLUCION_SOLICITADA',
+  DEVUELTA: 'DEVUELTA',
+  ANULADA: 'ANULADA'
+} as const
+
+export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
+
+
+export const ReservationChannel = {
+  CRM_INMOBILIARIA: 'CRM_INMOBILIARIA',
+  CORREO: 'CORREO'
+} as const
+
+export type ReservationChannel = (typeof ReservationChannel)[keyof typeof ReservationChannel]
+
+
+export const DocumentKind = {
+  REQUESTED: 'REQUESTED',
+  SHARED: 'SHARED'
+} as const
+
+export type DocumentKind = (typeof DocumentKind)[keyof typeof DocumentKind]
+
+
+export const ContentType = {
+  VIDEO: 'VIDEO',
+  GUIA: 'GUIA',
+  DOCUMENTO: 'DOCUMENTO'
+} as const
+
+export type ContentType = (typeof ContentType)[keyof typeof ContentType]
 
 
 export const DeliveryStatus = {

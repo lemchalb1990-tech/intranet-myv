@@ -1,23 +1,23 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { hashPassword } from "@/lib/auth";
 import { normalizeRut, validateRut, getDefaultPassword, formatRut } from "@/lib/rut";
 import { sendWelcomeEmail } from "@/lib/email";
+import { isBuyerProfile } from "@/lib/reservas";
 
 export async function GET(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff();
+  if (!guard.ok) return guard.response;
+  const { clientScope } = guard.ctx;
 
   const { searchParams } = new URL(req.url);
   const search = searchParams.get("search") ?? "";
   const executiveId = searchParams.get("executiveId");
 
-  const where: Record<string, unknown> = {};
+  const where: Record<string, unknown> = { ...clientScope };
 
-  if (executiveId) {
+  if (executiveId && !clientScope.executiveId) {
     where.executiveId = executiveId;
   }
 
@@ -47,14 +47,12 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("clients.create");
+  if (!guard.ok) return guard.response;
 
   try {
     const body = await req.json();
-    const { name, rut, email, phone, executiveId } = body;
+    const { name, rut, email, phone, executiveId, buyerProfile } = body;
 
     if (!name || !rut || !email) {
       return NextResponse.json(
@@ -81,7 +79,10 @@ export async function POST(req: NextRequest) {
         client: {
           create: {
             phone: phone ?? null,
-            executiveId: executiveId ?? null,
+            buyerProfile: isBuyerProfile(buyerProfile) ? buyerProfile : null,
+            executiveId: guard.ctx.can("clients.view_all")
+              ? executiveId ?? null
+              : guard.ctx.session.userId,
           },
         },
       },
@@ -89,12 +90,17 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      await sendWelcomeEmail(email, name, formatRut(normalized), defaultPassword);
+      await sendWelcomeEmail(email, name, formatRut(normalized), defaultPassword, {
+        clientId: user.client?.id,
+        sentById: guard.ctx.session.userId,
+      });
     } catch (emailErr) {
       console.error("Email error:", emailErr);
     }
 
-    return NextResponse.json(user, { status: 201 });
+    const { password: _omit, ...safeUser } = user;
+    void _omit;
+    return NextResponse.json(safeUser, { status: 201 });
   } catch (error: unknown) {
     const e = error as { code?: string };
     if (e.code === "P2002") {

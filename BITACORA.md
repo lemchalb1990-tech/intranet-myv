@@ -29,7 +29,8 @@ inmobiliarias → proyectos → unidades, con pasos de seguimiento, documentos y
 
 ### Roles
 - **SUPER_ADMIN** — acceso total.
-- **EXECUTIVE** — ve todos los clientes y su detalle; **no** puede editar/eliminar inmobiliarias ni proyectos.
+- **ADMIN, OPERATOR, SALES_ADVISOR, SALES_MANAGER, CREDIT_MANAGER, DELIVERY, MARKETING** — accesos según la matriz de permisos editable en `/admin/perfiles` (valores por defecto en `src/lib/permissions.ts`).
+- **EXECUTIVE** — perfil anterior a la fase 1 (ve todos los clientes, sin editar inmobiliarias ni proyectos).
 - **CLIENT** — portal propio (`/portal`): ve sus unidades, pasos con fechas y documentos.
 
 ### Modelo de datos (Prisma)
@@ -66,6 +67,272 @@ Formato de cada entrada (la más reciente arriba):
 ---
 
 ## 3. Registro de movimientos
+
+### 2026-12-13 — Fase 1 (2/n): Estado de Situación, reservas, ventas, biblioteca, requisitos, correos, accesos y Microsoft
+- **Tipo:** feature
+- **Qué se hizo:** se desarrolló el resto de la fase 1 sobre la base de perfiles y permisos.
+  - **Modelo de datos** (migraciones `20261213000001_fase1_crm_ventas` y `20261213000002_fase1_datos_iniciales`, idempotentes): tipo de entrega (inmediata/futura) por proyecto y unidad, comuna, ficha comercial de la unidad (modelo, tipología, orientación, m², precios UF), perfil del comprador del cliente, `EstadoSituacion` + historial de cambios, `Reserva`, `Venta`, `RequirementTemplate`, `ContentItem` + versiones, `EmailLog` y `AccessLog`. Datos iniciales: 38 contenidos (V01–V15, G01–G23, sin archivo), 51 requisitos de 1.ª y 2.ª fase según los procedimientos de MYV y 4 plantillas de correo (procedimiento de reserva inmediata/futura, aviso de pre-reserva y link del Estado de Situación).
+  - **Estado de Situación web** (formato v1.3): se llena desde la ficha del cliente, desde el portal o con un link sin contraseña. Uno por RUT. Historial de cada cambio (campo, antes, después, quién). El link pide aceptar el uso de los datos.
+  - **Pre-reserva → reserva → devolución** (`/admin/reservas`): formulario con los campos del formato de pre-reserva. Crea la unidad, la fila de la relación de ventas y la reserva; pide los requisitos de 1.ª fase y avisa a la jefatura de ventas y a los correos configurados. Desde el detalle: registrar la reserva en la inmobiliaria (vía, fechas, UF), enviar el procedimiento de reserva (pide los requisitos de 2.ª fase según tipo de entrega y perfil, e incluye los datos bancarios de Configuración), solicitar devolución con formulario, marcar devuelta, anular y reabrir. Informe de pre-reserva y formulario de devolución imprimibles (guardar como PDF).
+  - **Relación de ventas** (`/admin/ventas`) y **Marketing** (`/admin/marketing`: origen de los clientes cerrados por medio y campaña, con fechas); ambos exportan a Excel (CSV con `;`).
+  - **Requisitos** (`/admin/requisitos`) y **Biblioteca** (`/admin/biblioteca`): MYV edita los documentos que se piden por fase, entrega y perfil, y carga o reemplaza videos y guías (link o archivo) con historial de versiones. En la unidad, botones "Pedir requisitos 1.ª / 2.ª fase".
+  - **Portal del cliente:** consentimiento de datos al primer ingreso, Estado de Situación, "Documentos de tu compra" (promesa, oferta y otros que comparte el equipo desde la ficha), guía o video junto a cada requisito y reemplazo de un documento observado.
+  - **Correos:** todos quedan en `EmailLog` (enviado, fallido o sin proveedor); pestaña "Correos" en la ficha del cliente con el contenido de cada uno.
+  - **Registro de accesos** (`/admin/accesos`): ingresos, ingresos fallidos, salidas, consentimientos y consultas del Estado de Situación.
+  - **Ingreso con Microsoft** (Entra ID, OIDC con PKCE): botón en el login solo si están `MS_TENANT_ID`, `MS_CLIENT_ID` y `MS_CLIENT_SECRET`. Solo entra quien ya existe en Equipo con el mismo correo; la clave sigue funcionando.
+  - **Seguridad:** las respuestas ya no incluyen el hash de la contraseña (crear cliente, unidades, documentos, etc.: se usa `SAFE_USER_SELECT`); `/api/uploads` valida rutas y el cliente solo abre sus propios archivos.
+  - Configuración: correos del aviso de pre-reserva y datos bancarios para la reserva. Proyecto: comuna. Ficha del cliente: perfil del comprador, Estado de Situación, nueva pre-reserva, compartir promesa/oferta, estado de la reserva por unidad.
+- **Archivos clave:** `prisma/schema.prisma`, `prisma/migrations/20261213000001_*`, `20261213000002_*`, `src/lib/{estado-situacion,estado-situacion-server,reservas,reservas-fields,requirements,catalogs,email,access-log,microsoft,safe-user}.ts`, `src/app/admin/{reservas,ventas,marketing,biblioteca,requisitos,accesos}/`, `src/app/admin/clientes/[id]/estado-situacion/`, `src/app/estado-situacion/[token]/`, `src/app/portal/estado-situacion/`, `src/components/{estado,reservas}/`, `src/components/ui/kit.tsx`, `src/app/api/{reservas,ventas,marketing,requisitos,contenidos,access-logs,portal,public/estado-situacion,auth/microsoft}/`.
+- **Verificación:** `tsc`, `next build` y `prisma validate` OK. Las 12 migraciones se aplicaron sobre una base vacía (PGlite) y las 3 nuevas se reaplicaron sin error. Prueba de humo con la app compilada: login, cliente, pre-reserva (3 requisitos de 1.ª fase), procedimiento (16 de 2.ª fase), reservar, devolución, ventas/CSV, marketing, Estado de Situación y link público (exige consentimiento), historial de correos, accesos, todas las pantallas nuevas (200), asesor limitado a sus clientes y sin ventas ni permisos, y cliente sin acceso a la API interna. Lint: quedan 6 errores que ya estaban en HEAD (clientes, documentos, inmobiliarias, notificaciones).
+- **Commit(s):** ver Despliegues (mismo commit que la entrada 1/n).
+- **Notas / pendientes:** ver la sección 5.
+
+### 2026-12-13 — Fase 1 (1/n): perfiles nuevos y permisos configurables
+- **Tipo:** feature
+- **Qué se hizo:** inicio del desarrollo de la fase 1.
+  - Perfiles nuevos en el enum `Role`: ADMIN, OPERATOR, SALES_ADVISOR (asesor inmobiliario), SALES_MANAGER (gerente de ventas), CREDIT_MANAGER, DELIVERY y MARKETING. EXECUTIVE queda como "perfil anterior", con los mismos accesos que tenía; se cambia de perfil desde la pantalla Equipo.
+  - Catálogo de 22 permisos con valores por defecto por perfil (`src/lib/permissions.ts`). Según lo pedido por el cliente: el operador tiene todo menos comisiones (y menos usuarios, configuración y permisos); el asesor ve solo a sus clientes y usa el evaluador; Marketing ve el origen de los clientes cerrados.
+  - Tabla `RoleConfig`: el administrador edita la matriz en **/admin/perfiles** ("Perfiles y permisos"). Si un perfil no tiene fila, rigen los permisos por defecto ("Restablecer" borra la fila).
+  - `src/lib/authz.ts`: `requireStaff(...permisos)` para las rutas API, `getStaffContext()` y `canAccessClient()`. Todas las rutas que revisaban `SUPER_ADMIN`/`CLIENT` pasan a permisos. Quien no tiene `clients.view_all` ve solo los clientes donde es el asesor asignado (`Client.executiveId`), en las listas, el detalle, los documentos, las unidades y el dashboard. Si un asesor crea un cliente, queda asignado a él.
+  - El menú lateral se filtra por permisos. "Ejecutivos" pasa a "Equipo", con perfil por usuario y alta con perfil. El campo "Ejecutivo asignado" pasa a "Asesor asignado".
+  - Seguridad: la API de usuarios ya no devuelve el hash de la contraseña. No se puede desactivar, cambiar de perfil ni eliminar el propio usuario. Solo un superadministrador edita a otro superadministrador.
+  - Se corrigió el error de lint "componente creado durante el render" del `AdminShell`. `.gitignore` ahora ignora `node_modules/` y `.next/` también dentro de `apps/web`.
+- **Archivos clave:** `prisma/schema.prisma`, `prisma/migrations/20261213000000_perfiles_y_permisos/`, `src/lib/permissions.ts`, `src/lib/authz.ts`, `src/hooks/usePermissions.ts`, `src/app/api/permissions/`, `src/app/api/auth/permissions/`, `src/app/admin/perfiles/`, `src/app/admin/ejecutivos/page.tsx`, `src/components/layout/AdminShell.tsx`, `src/proxy.ts`.
+- **Verificación:** `tsc --noEmit` y `next build` OK. No hay Postgres local, así que la migración y los flujos **no se probaron contra una base de datos**.
+- **Commit(s):** se sube junto con la entrada 2/n.
+
+### 2026-12-13 — Facturación exenta, cuenta bancaria y garantía respondidas
+- **Tipo:** decisión
+- **Decisión del usuario:** cada pago se cobra con **factura exenta** (sin IVA), una por cada pago de CLP 1.000.000. El usuario ya le envió al cliente la cuenta bancaria y su respuesta sobre la garantía (los términos no quedaron registrados aquí).
+- **Impacto:** el PDF 4 dice "+ IVA" en las fases, la tabla de pagos y la sección 8 (Condiciones). Hay que corregirlo a montos exentos y revisar si el soporte (4 UF + IVA) también pasa a exento.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-13 — Respuesta del cliente al PDF 4 (perfiles, fases 1–2 y pagos)
+- **Tipo:** decisión (del cliente) / docs
+- **Qué se recibió:** comentarios de MYV sobre el PDF 4. Revisó perfiles, fases y pagos; **no** revisó videos y guías, lo que necesita MYV, condiciones ni la Gantt. Puede volver a revisar el **miércoles 16-12 en la tarde** y pide avanzar rápido.
+- **Perfiles:** asesor inmobiliario con acceso a la calculadora/evaluador de crédito; **operador** a cargo de todo el CRM (valida, edita y avanza pasos; ve todo menos comisiones); cliente ve el estado de su gestión y además su **promesa, oferta** y los datos que se le carguen; **nuevo perfil Marketing** (origen de cada cliente cerrado: campaña, propio, referido, con fechas); **permisos de acceso configurables** por el administrador.
+- **Fase 1:** ingreso con Microsoft en duda: en Bitrix no les dieron permisos de administrador del tenant (esperan respuesta de Greibeth); preguntan si es compatible. Preguntan si la capacitación es 1 hora por perfil.
+- **Fase 2:** calculadora como un ejemplo que adjuntaron (no llegó a este repo); **pre-análisis por entidad** según la política de cada una y los bancos donde el cliente tiene cuentas (el dato lo carga el operador o el cliente); capacitación para operador y administrador, quizás más de 1 hora.
+- **Pagos:** preguntan si el anticipo es con factura (si es así, una factura por cada pago de 1.000.000) y piden la cuenta bancaria; preguntan cuánta garantía hay para ajustes de implementación y desarrollo.
+- **Pendiente del usuario:** decidir factura, cuenta, garantía, capacitaciones y si los agregados cambian el precio; pedir el ejemplo de calculadora.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-11 — Títulos que no quedan al final de página en el PDF 4
+- **Tipo:** docs
+- **Qué se hizo:** el título de la Fase 2 quedaba solo al final de la pág. 3; ahora empieza en la pág. 4. Regla general en `fases.html`: los títulos (h2, h3) y la línea Plazo/Pago no se separan del contenido que sigue (si no cabe, pasan a la página siguiente) + orphans/widows en párrafos. Interlineado de la Fase 2 algo más ajustado para que entre completa en una página. Sigue en 11 págs.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-11 — Se quitan las cifras del resumen del PDF 4
+- **Tipo:** docs
+- **Qué se hizo:** en `documentos/4 Fases y Entregables Plataforma MYV.pdf` se quitó el bloque de cifras al inicio de "1. Resumen" (CLP 3.000.000, 3 × CLP 1.000.000, ≈ 3 meses, 4 UF + IVA). Los montos siguen en las fases, en la tabla de pagos y en la sección 8 (Condiciones). Sigue en 11 págs.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Condiciones del proyecto y WhatsApp automático
+- **Tipo:** decisión / docs
+- **Decisiones del usuario:** pagos CLP 1.000.000 + impuestos; el código y el proyecto son **propiedad del cliente**; aceptación por correo y el proyecto parte con el primer pago; MYV paga los servidores desde la fase 2; WhatsApp con **botón** (WhatsApp del asesor con sesión iniciada) **o envío automático** desde el WhatsApp de atención al cliente de MYV; ~10 usuarios del equipo; soporte con **respuesta o solución en 6 a 12 horas**.
+- **Qué se hizo:** PDF 4 (11 págs.): nueva sección **8. Condiciones** (montos netos + IVA, aceptación e inicio, aprobación de José, propiedad de MYV con entrega de código, accesos y documentación, servidores, usuarios, soporte con tiempo de respuesta); la Gantt pasa a ser la sección 9; aprobación en F2 con las dos formas de WhatsApp; se quitó "WhatsApp por API" de fuera de alcance; costo mensual "envío automático por WhatsApp (Meta cobra por mensaje)"; en la sección 7, fila "WhatsApp de atención" (número registrado en WhatsApp Business de Meta y plantilla aprobada; mientras tanto funciona el botón).
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Lista completa de videos y guías con responsable en el PDF 4
+- **Tipo:** docs
+- **Qué se hizo:** en la sección 6 del PDF 4 se reemplazó la tabla corta (V02–V06) por la lista completa de 38 contenidos del PDF 3, agrupada como allí (generales, todos los perfiles, empleado, independiente, dueño de empresa, rentista, propiedad y codeudor), con columnas código, contenido, tipo, responsable y entrega: **OnData 5** (V02–V04 fase 1, V05–V06 fase 2) y **MYV 33** (V01, G01, V07–V15, G02–G23, "cuando MYV lo tenga"). PDF 4 queda en 10 págs. Script `lista_videos.py` (scratchpad).
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Puntos abiertos resueltos e incorporados al PDF 4
+- **Tipo:** decisión / docs
+- **Decisiones del usuario:**
+  1. El "canva final" es el tablero para ver el proceso de los clientes, como en la maqueta de la propuesta.
+  2. Existe un formato de pre-reserva de departamento (MYV debe enviarlo).
+  3. Greibeth es el gerente de ventas (encargado del equipo de ventas) → nuevo perfil "Gerente de ventas".
+  4. Las reglas de comisión se definen durante el desarrollo (reunión de trabajo en F3).
+  5. José aprueba cada fase.
+  6. El proyecto comienza con el pago 1 (S1 = semana del pago).
+  7. El soporte incluye correcciones y desarrollos adicionales.
+  8. Tras los 3 meses, el soporte sigue al mismo valor si el cliente quiere; si no, los adicionales se cobran aparte.
+  9. F1 se desarrolla en servidores de OnData; con la entrega de F2 se instala en los servidores de MYV.
+- **Qué se hizo:** PDF 4 actualizado (9 págs.): perfil Gerente de ventas, pre-reserva con aviso a ventas y gerente de ventas, "Tablero de procesos (canvas)" en F3, comisiones definidas con MYV, pagos "aprobada por José", inicio con el pago 1, soporte con alcance y continuidad, instalación en servidores de MYV en F2 (nueva fila "Servidores" en la sección 7), Gantt con filas "Contratar servidores" (MYV, S6), "Instalación en los servidores de MYV" (S8) y "Definición de reglas de comisión" (Ambos, S9).
+- **Supuesto propio (por confirmar):** desde la instalación en F2 los costos mensuales de servidor los paga MYV.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Videos del portal V02–V06 pasan a OnData
+- **Tipo:** decisión / docs
+- **Decisión del usuario:** OnData hace los videos tutoriales del portal V02–V06 (los "generales" que pidió el cliente, salvo V01). MYV hace V01, la guía de preguntas frecuentes (G01) y todos los videos y guías por documento. Ajusta la decisión "OnData no produce contenido".
+- **Qué se hizo:** en el PDF 4: entregables de F1 (V02, V03, V04) y F2 (V05, V06); sección 6 con tabla de videos de OnData (regraba si cambia una pantalla) y lista del contenido de MYV; fila de la sección 7 ajustada; dos filas nuevas en la Gantt (S4 y S8); Fase 3 empieza en página nueva. Sigue en 8 págs.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Carta Gantt con tareas y responsables
+- **Tipo:** docs
+- **Qué se hizo:** nueva sección 8 en `documentos/4 Fases y Entregables…pdf` (ahora 8 págs.): carta Gantt en página horizontal, S1–S12 + "Meses 4–6" (soporte), 31 tareas agrupadas en Inicio, Fase 1, Fase 2, Fase 3 y continuas, con responsable OnData, MYV o Ambos (colores). Revisión semanal de avance; aprobaciones y pagos en S4/S8/S12 (pago 1 al inicio); tareas de MYV marcadas como no bloqueantes. Generada con `gantt.py` (scratchpad, fuera del repo).
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Las fases avanzan aunque MYV no entregue el contenido
+- **Tipo:** decisión / docs
+- **Decisión del usuario:** el desarrollo de las fases no depende de que MYV entregue videos, guías y documentos.
+- **Qué se hizo:** en el PDF 4 se quitó el bloque "Proceso completo…" del resumen; en la sección 5 se reemplazó "los plazos corren desde que MYV entrega…" por que el contenido no condiciona las fases; en la sección 6, punto "El contenido no frena el proyecto"; en la sección 7, aclaración de que nada de la lista detiene las fases (listas y parámetros con valores de ejemplo) salvo el formato de pre-reserva, las reglas de comisión y los archivos a migrar, que se necesitan para terminar esas funciones.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Videos, guías y documentos los hace y carga MYV: plataforma autosustentable
+- **Tipo:** decisión / docs
+- **Decisión del usuario:** MYV elabora todos los videos, guías y documentos y los ingresa al flujo; OnData no produce contenido. La plataforma debe ser autosustentable para que MYV los actualice. Reemplaza "videos generales los hace OnData" y "guías con capturas las hace OnData".
+- **Qué se hizo:** en `documentos/4 Fases y Entregables…pdf` (ahora 7 págs.): sección 6 reescrita como "plataforma autosustentable" (biblioteca de contenidos, asociación a documento/etapa/correo, reemplazo con versiones, configuración editable por el administrador, documento sin guía no bloquea el flujo); la biblioteca entra en la fase 1; se quitaron los guiones y videos generales de los entregables de F1 y F3; nueva fila en "Lo que necesitamos de MYV".
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Alcance ampliado (CRM ventas + crédito) y documento de fases y entregables
+- **Tipo:** decisión / docs
+- **Decisión del usuario:** se acepta el alcance ampliado del cliente por **CLP 3.000.000 + IVA**, en **3 pagos de CLP 1.000.000 + IVA** (uno por fase); soporte **4 UF + IVA por 3 meses** desde la entrega final. Reemplaza el 50/30/20 y las 4,5 UF del 09-12. Comisiones y migración pasan a estar dentro del alcance; vuelve el perfil Operador.
+- **Qué se hizo:** nuevo `documentos/4 Fases y Entregables Plataforma MYV.pdf` (6 págs., identidad OnData): F1 Base, ventas y reserva (sem. 1–4, pago al inicio); F2 Gestión del crédito (sem. 5–8, pago contra entrega aprobada); F3 Escrituración, entrega, posfirma CBR, comisiones, informes y migración (sem. 9–12, pago contra entrega aprobada). Incluye perfiles (7), qué se entrega en cada fase, costos mensuales, fuera de alcance, videos/guías (guías por documento con capturas las hace OnData) y tabla de lo que se necesita de MYV con fecha por fase. Fuente: `fases.html` en el scratchpad de la sesión (fuera del repo).
+- **Supuestos propios (por confirmar con el usuario):** cuándo se paga cada cuota (inicio / entrega F2 / entrega F3); plazo ≈ 3 meses; guías por documento hechas por OnData con capturas.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Comentarios del cliente a la propuesta + documentos entregados por JJ
+- **Tipo:** decisión (del cliente) / docs
+- **Qué se recibió:** comentarios escritos de MYV y la carpeta `documentos/Documentos Entregados por JJ/` (Estado de Situación v1.3, formularios de solicitud por entidad: BCI, BCH, BICE, Consorcio, Evoluciona, Coopeuch, Metlife, 4Life, Renta Nacional; tabla "UF que pueden aprobar"; procedimientos de reserva entrega inmediata y futura; formato de devolución de reserva; `Libro2.xlsx` = **Relación de Ventas**; Requisitos v1.5 en docx).
+- **Propuesta del cliente:** soporte **4 UF + IVA por 3 meses**; **3 pagos de CLP 1.000.000** (uno por fase).
+- **Alcance que pide el cliente (más amplio que la propuesta actual):** CRM de **ventas + crédito hipotecario**; verificaciones CMF, cédula, AFP, SII (apostilla de títulos venezolanos dudosa); flujo: asesor inmobiliario crea al cliente → informe **pre-reserva** (requisitos fase 1, aviso a ventas y a Greibeth; puede ser link o usuario del cliente) → Aledna (operador) reserva el depto. en el CRM o por correo de la inmobiliaria → gestión de crédito (distinta en entrega inmediata y futura; carga de información en fase 1 y fase 2 de la reserva) → escrituración → entrega → posfirma hasta el CBR; **comisiones** por ejecutivo desde la relación de ventas; **migración** de operaciones actuales y relaciones de ventas anteriores; canvas final de la etapa de ventas; informes ejecutivos y operativos (estado de operaciones por fase, relación de ventas y sus resultados).
+- **Choca con decisiones previas:** el 06-12 se decidió sin comisiones; vuelve el rol "Operador" (eliminado el 09-12); soporte 4,5 UF → 4 UF; pagos 50/30/20 → 3 × 1 M.
+- **El cliente pide:** que se diseñen las fases con todo lo de la reunión grabada y estos comentarios, sin suponer; precisar bancos/mutuarias con ejecutivos y parámetros, motivos de reunión, tipos de entrega y regalos; los videos generales los hace el desarrollador y los demás deben venir con guion exacto.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-10 — Transcripción del audio de la reunión con José (crédito hipotecario)
+- **Tipo:** docs
+- **Qué se hizo:** se transcribió `documentos/audio1953634533.m4a` (29 min) con Whisper local (modelo small) → `documentos/audio1953634533_transcripcion.txt`. Es la reunión de levantamiento con José, encargado de crédito hipotecario de MYV: flujo completo (solicitud de crédito → envío a entidades → aprobación → formalización → firma → entrega), alcances y precio. La mayoría ya estaba en la entrada "Cambios acordados en la reunión" del 09-12.
+- **Puntos del audio que no aparecen explícitos en los documentos:** orden de aprobación por departamento (cada propiedad con sus entidades "pintadas", de la más alta a la más baja; al rechazo se pasa a la siguiente); al rechazo, el cliente no ve el detalle (solo estados generales); recordatorio a los 7 días de seguimiento con opción automática, manual, posponer o reprogramar; correo plantilla de revisión del borrador; correo el día de la firma (dirección de la notaría, contactos, montos a pagar); link al blog/video "qué viene después de la aprobación"; Estado de Situación y calculadora accesibles por link, independientes del flujo; ficha de ejecutivo bancario con teléfono público/privado; consentimiento de la ley de datos personales; hosting inicial en VPS del desarrollador con migración posterior a servidores de MYV.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Soporte mínimo 3 meses tras entregar todas las fases
+- **Tipo:** decisión / docs
+- **Qué se hizo:** decisión del usuario: el soporte (4,5 UF + IVA al mes) se contrata por un **mínimo de 3 meses** y comienza cuando el proyecto se entrega con **todas sus fases**; después sigue mes a mes. Se actualizó en el PDF 0 (recuadro de cifras y tabla de requerimientos), en el PDF 1 (recuadro, tabla de soporte y nota de precios) y en el Bosquejo (nota de precios).
+- **Archivos:** `documentos/0 Resumen…pdf`, `documentos/1 Detalle…pdf`, Claude Doc Bosquejo.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Objetivos completos en el resumen y el detalle
+- **Tipo:** docs
+- **Qué se hizo:** a pedido del usuario, la sección Objetivos del resumen (PDF 0) pasó de 6 a 19 objetivos en tres grupos: para el cliente (6), para la operación (7) y para la gestión (6). Incluye la agenda con Teams y la verificación con IA y conexiones externas. Se agregó la misma sección al PDF 1, en "Situación actual". Los objetivos están en un solo archivo, `objetivos.py`, que usan los dos documentos. El resumen sigue en 4 páginas.
+- **Archivos:** `documentos/0 Resumen…pdf`, `documentos/1 Detalle…pdf`.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Verificación de documentos con IA y conexiones externas
+- **Tipo:** decisión / docs
+- **Qué se hizo:** aclaración del usuario: la verificación de los documentos que ingresa el cliente puede hacerse con IA o con la plataforma, por lo que puede usar **tokens de IA y conexiones externas** (ej. código verificador de la AFP, SII, Registro Civil). Se actualizó en los PDF 0, 1 y 2 y en el Bosquejo: descripción de la función, etapa 5 del proceso, proceso P3 y la línea de costo mensual, que ahora es "tokens de IA y conexiones externas (variable según volumen), USD 10–20". Nota agregada: si una conexión externa tiene costo propio, se informa antes de activarla.
+- **Pendiente:** definir qué emisores permiten validación externa y su costo; afinar la estimación de tokens con el volumen real de documentos.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Punto clave: agenda con Teams
+- **Tipo:** decisión / docs
+- **Qué se hizo:** decisión del usuario, marcada como punto importante: el cliente agenda según la disponibilidad del asesor hipotecario (gestor de crédito); al confirmar se **bloquea su calendario principal**, se crea la **reunión de Microsoft Teams**, se **notifica a los asesores de venta asignados** y el **cliente recibe la confirmación por correo**. Se agregó como función destacada en el PDF 1, en el proceso P1 del PDF 2, como recuadro en la página 1 del resumen y en el Bosquejo. La integración con el calendario de Outlook y Teams pasa a la **fase 1**; la fase 3 queda con correo Microsoft 365 (envío y respuestas), recordatorios, UF y reportes.
+- **Archivos:** `documentos/0 Resumen…pdf`, `documentos/1 Detalle…pdf`, `documentos/2 Procesos y Maqueta…pdf`, Claude Doc Bosquejo.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Resumen para el cliente ampliado (4 páginas)
+- **Tipo:** docs
+- **Qué se hizo:** a pedido del usuario se agregó al resumen: objetivos (6), requerimientos (técnicos mensuales y lo que MYV debe entregar para comenzar), videos y guías para el cliente agrupados por tema y las 27 pantallas en miniatura con su nombre. La página 1 no cambia. Miniaturas en JPEG para que el PDF pese 1,9 MB.
+- **Archivos:** `documentos/0 Resumen Plataforma Gestion Hipotecaria MYV.pdf`.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Resumen de 1 página para el cliente + Bosquejo con cifras nuevas
+- **Tipo:** docs
+- **Qué se hizo:**
+  - Nuevo `documentos/0 Resumen Plataforma Gestion Hipotecaria MYV.pdf` (1 página, a pedido del usuario: solo lo que le interesa al cliente, texto puntual): cifras clave, qué obtiene MYV, cómo funciona (5 pasos), perfiles, fases y pagos, y lo que se necesita de MYV.
+  - Claude Doc "Bosquejo funcional" (https://claude.ai/artifact/1En2MnTc8mfb968TamfF7C): las secciones "Fases y estimación referencial" y "Costo aproximado" se reemplazaron por una sola, "Fases, plazos y costo", con CLP 3.000.000 + IVA (50/30/20), 2–3 meses, USD 55–65/mes y soporte 4,5 UF + IVA. Se quitó el gráfico del plan de 16 semanas. El resto del Bosquejo (roles con operador, 11 etapas antiguas) no se tocó.
+- **Pendiente:** volver a exportar a PDF el Bosquejo (`documentos/Bosquejo…pdf` sigue con las cifras antiguas).
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Videos y guías solo para el cliente
+- **Tipo:** decisión / docs
+- **Qué se hizo:** decisión del usuario: no se hacen videos ni guías para el equipo (asesor, administrador, gestor); solo explicaciones para el cliente. El PDF 3 quedó con **15 videos y 23 guías** (se quitaron V16–V19 y G24, la sección 4 "equipo MYV"). En la maqueta, la pantalla 10 ya no menciona una guía de uso para el equipo.
+- **Archivos:** `documentos/3 Videos y Guias…pdf`, `documentos/2 Procesos y Maqueta…pdf`, `documentos/maqueta/10-primer-ingreso-equipo.png`.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Soporte mensual sube a 4,5 UF + IVA
+- **Tipo:** decisión / docs
+- **Qué se hizo:** a pedido del usuario el soporte mensual pasa de 4 UF a **4,5 UF + IVA** (≈ CLP 176.000 + IVA, UF a $ 39.105). Se actualizó el recuadro del resumen y el cuadro "Soporte" del PDF 1.
+- **Archivos:** `documentos/1 Detalle Plataforma Gestion Hipotecaria MYV.pdf`.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-09 — Cambios acordados en la reunión con el cliente + lista de videos y guías
+- **Tipo:** docs / decisión
+- **Qué se hizo:** tras la reunión con MYV se actualizaron los PDF 1 y 2 y la maqueta, y se creó el PDF 3.
+  - **Perfiles:** 4 — Superadministrador (desarrollador), Administrador, Asesor (dos tipos: gestor de crédito/asesor hipotecario, cuyo calendario es la agenda principal, y asesor de venta) y Cliente. Desaparece el "Operador".
+  - **Alcances nuevos:** verificación de documentos con IA (autenticidad, legibilidad, vigencia, coincidencia); motivos de reunión en lista desplegable + departamento; correos dirigidos también al asesor asignado; guía o video por cada documento; bienvenida automática al ingresar el cliente, con video y botón Agendar → página de bienvenida con disponibilidad del gestor de crédito, que avisa al asesor de venta; gestión por departamento con un Estado de Situación compartido, editable por el cliente y con historial; plantillas de solicitud a entidades enviadas al ejecutivo bancario de cada entidad con historial de envío; aviso de aprobación con imagen por correo y WhatsApp; entrega con tipo, regalos, fecha y comentario; gestor de tareas con fecha límite y recordatorio; resumen por cliente; listas de documentos por perfil editables por el admin (adicionales y reenvío); asesores y admin pueden subir o solicitar documentos y adjuntar capturas; resumen de reunión (resultados, tareas, observaciones).
+  - **Decisión del usuario (precio):** **CLP 3.000.000 + IVA** el proyecto completo. Fases: F1 Núcleo y portal 50 % (CLP 1.500.000, se paga al inicio), F2 Gestión del crédito 30 % (CLP 900.000), F3 Integraciones y reportes 20 % (CLP 600.000). Plazo sigue en 2–3 meses.
+  - **Supuestos propios (por confirmar con el usuario):** WhatsApp se envía con botón (sin API de WhatsApp Business, que queda como opcional); costo de IA USD 10–20/mes agregado a requerimientos (total USD 55–65/mes); los videos y guías los produce MYV.
+  - **Maqueta:** 27 pantallas (antes 20). Nuevas: página de bienvenida y agenda, tareas, resumen de reunión, solicitud a entidades, aviso de aprobación, entrega, listas de documentos por perfil. Modificadas: correo de bienvenida, Estado de Situación, documentos, agendar, ficha del cliente, verificación, usuarios y perfiles, configuración, correos.
+  - **PDF 3 (nuevo):** 19 videos y 24 guías: generales del cliente, por documento según el instructivo v1.5 (por perfil) y para el equipo.
+- **Archivos:** `documentos/1 Detalle…pdf` (5 págs.), `documentos/2 Procesos y Maqueta…pdf`, `documentos/3 Videos y Guias Plataforma Gestion Hipotecaria MYV.pdf`, `documentos/maqueta/01..27-*.png`. Las versiones del 07-12 quedaron respaldadas fuera del repo (scratchpad de la sesión). Scripts: `maqueta.py` + `extra.py` + `extra2.py`, `docs_v4.py`, `render.py` (fuera del repo).
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-07 — Costo: CLP 3.500.000 por todo el proyecto
+- **Tipo:** decisión / docs
+- **Qué se hizo:** corrección del usuario: el valor no es USD 3.500 por fase, sino **CLP 3.500.000 + IVA por el proyecto completo**, con monto porcentual por fase: F1 50 % (CLP 1.750.000), F2 30 % (CLP 1.050.000), F3 20 % (CLP 700.000). Pago por fase según su porcentaje contra entrega aprobada. Plazo (2–3 meses mínimo) y costos mensuales (USD 45 requerimientos + 4 UF soporte) sin cambios. Reemplaza la entrada "USD 3.500 por fase" anterior.
+- **Archivos:** `documentos/1 Detalle Plataforma Gestion Hipotecaria MYV.pdf`.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-07 — Versión breve de ambos documentos
+- **Tipo:** docs
+- **Qué se hizo:** a pedido del usuario se acortaron los dos PDF.
+  - **Doc 1:** 15 → 4 páginas. Quedan 6 secciones: resumen, alcance y usuarios, proceso de una operación, funciones principales, fases/plazos/costo (con los cuadros "Requerimientos" y "Soporte") y puntos por validar. Se quitaron el índice, el detalle del Estado de Situación, la tabla de documentos por perfil, los parámetros de la calculadora, roles y permisos, mapa de vistas, notificaciones, vigencias, modelo de datos y requerimientos RF-01..19, y las horas estimadas.
+  - **Doc 2:** 34 → 25 páginas. Los 9 procesos por carriles pasan a flujos de 4 pasos (2 páginas). Se acortó la tabla de vistas por usuario y cada pantalla lleva una leyenda de una línea. Se mantienen las 20 pantallas.
+- **Archivos:** `documentos/1 Detalle…pdf`, `documentos/2 Procesos y Maqueta…pdf`. La versión larga queda solo en el script de respaldo fuera del repo.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-07 — Maqueta con identidad MYV y costo USD 3.500 por fase
+- **Tipo:** docs / decisión
+- **Qué se hizo:**
+  - Las 20 pantallas de la maqueta ahora usan la identidad de myvgestion.cl: azul marino #192D50, azul #0B55A0 (colores globales del sitio), logo oficial M&V (isotipo blanco sobre fondos oscuros y a color en el portal), tipografías DM Sans (títulos) y Open Sans (texto), botones redondeados en mayúsculas y una línea azul bajo el título, como en el sitio. Se regeneró el PDF 2.
+  - **Decisión del usuario:** costo **USD 3.500 + IVA por fase** (3 fases = USD 10.500 + IVA; las tareas transversales van incluidas) y plazo **mínimo de 2 a 3 meses** para el proyecto completo (F1 4–5 sem., F2 3–4 sem., F3 2–3 sem.). Se quitó la tarifa por hora en CLP. Las horas estimadas (240–320 h) y el costo mensual (≈ CLP 141.000) no cambian.
+- **Archivos:** `documentos/1 Detalle…pdf`, `documentos/2 Procesos y Maqueta…pdf`, `documentos/maqueta/01..20-*.png`.
+  - **Decisión del usuario (costo mensual):** soporte sube a **4 UF/mes** (≈ CLP 156.000); total mensual ≈ 4 UF + USD 25 de Supabase (≈ CLP 180.000). Servidor **VPS** USD 20/mes (2 vCPU y 4 GB RAM, Docker), agregado también como "Servidor de la aplicación" en la tabla de integraciones e infraestructura. Luego, a pedido del usuario, los costos mensuales quedaron en **dos cuadros**: "Requerimientos (infraestructura)" = VPS USD 20 + base de datos Supabase USD 25 + almacenamiento incluido → USD 45 (≈ CLP 43.000); y "Soporte" = 4 UF (≈ CLP 156.000). En el resumen el recuadro mensual dice "USD 45 + 4 UF".
+- **Pendiente:** el Claude Doc y el PDF "Bosquejo…" siguen con las cifras antiguas.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-07 — Identidad OnData Solution en los PDF de la propuesta
+- **Tipo:** docs
+- **Qué se hizo:** los dos PDF (detalle y procesos/maqueta) usan la identidad de ondatasolution.com como proveedor: azul #1636B9, lima #B9CE14, azul noche #000E2B, tipografías Sora (títulos) y Nunito Sans (texto), isotipo + "OnData Solution" en portada. Portadas sin "Documento N de 2 · Versión · fecha · Bosquejo…"; quedan con etiqueta "Propuesta" y "Preparado para M&V Gestión Inteligente SpA · ondatasolution.com". Las pantallas de la maqueta siguen con la marca MYV (es la plataforma del cliente).
+- **Archivos:** `documentos/1 Detalle Plataforma Gestion Hipotecaria MYV.pdf`, `documentos/2 Procesos y Maqueta Plataforma Gestion Hipotecaria MYV.pdf`.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-07 — Maqueta ampliada (primer ingreso y vistas por rol), horas a la mitad y costos con Supabase
+- **Tipo:** docs / decisión
+- **Qué se hizo:**
+  - 7 pantallas nuevas (20 en total): correo de bienvenida (notificación de primer ingreso), primer ingreso del cliente (crear clave), Mi perfil del cliente, primer ingreso del equipo (Microsoft 365 + autorizar correo/calendario), inicio del gestor, panel del administrador, usuarios y roles.
+  - Doc 2: proceso P9 "Primer ingreso y accesos" y tabla "Vistas por tipo de usuario" (cliente, asesor, gestor, operador, administrador).
+  - **Decisión del usuario:** horas a la mitad → 240–320 h, 6–9 semanas (F1 110–145 h, F2 65–85 h, F3 30–50 h, transversal 35–40 h), CLP 3,6–8,0 M + IVA. Se agregó nota de supuestos/riesgo.
+  - **Decisión del usuario:** costo mensual solo con base de datos y almacenamiento en Supabase (plan Pro ≈ USD 25, 100 GB incluidos) + soporte de 3 UF/mes desde la entrega. Sin dominio/certificado ni herramientas de IA. Total ≈ CLP 141.000/mes (precios Supabase referenciales).
+- **Archivos:** `documentos/1 Detalle Plataforma Gestion Hipotecaria MYV.pdf` (15 págs.), `documentos/2 Procesos y Maqueta Plataforma Gestion Hipotecaria MYV.pdf` (34 págs.), `documentos/maqueta/01..20-*.png`.
+- **Pendiente:** el Claude Doc y el PDF "Bosquejo Plataforma Gestion Hipotecaria MYV.pdf" (27 págs.) aún tienen las cifras antiguas (480–640 h).
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-07 — Documentos separados: detalle + procesos y maqueta
+- **Tipo:** docs
+- **Qué se hizo:** a partir del bosquejo del 2026-12-06 se generaron dos PDF independientes:
+  1. **Detalle** (14 págs., A4 vertical): resumen, alcance y actores, 11 etapas, Estado de Situación, checklist por perfil, calculadora, roles, vistas, notificaciones, vigencias, Microsoft 365, modelo de datos, RF-01 a RF-19, fases (480–640 h, 12–16 semanas), costo (CLP 7,2–16 M + IVA; operación 0,2–0,6 M/mes) y preguntas por validar.
+  2. **Procesos y maqueta** (25 págs., A4 horizontal): flujo general, 8 procesos por carriles (P1 alta e invitación … P8 vigencias y alertas) y 13 pantallazos de alta fidelidad con datos ficticios (portal: ingreso, mis operaciones, Estado de Situación, documentos, agendar; backoffice: inicio, pipeline, ficha cliente, verificación, calculadora, correos, reportes, configuración).
+- **Archivos:** `documentos/1 Detalle Plataforma Gestion Hipotecaria MYV.pdf`, `documentos/2 Procesos y Maqueta Plataforma Gestion Hipotecaria MYV.pdf`, `documentos/maqueta/*.png` (13 pantallas, 2880×1800).
+- **Cómo se generó:** HTML/CSS propio renderizado con Edge headless (capturas y print-to-PDF); los scripts quedaron fuera del repo.
+- **Commit(s):** — (sin cambios de código)
+
+### 2026-12-06 — Bosquejo funcional de la nueva Plataforma de Gestión Hipotecaria
+- **Tipo:** docs / decisión
+- **Qué se hizo:** se analizaron `documentos/1 Estado de Situación MyV (Versión 1.2).xlsx` y
+  `documentos/Requisitos para tramitar créditos hipotecarios (ver 1.5) 06-2024 vf.pdf` y se armó el bosquejo
+  funcional para gerencia y cotización (proceso de 11 etapas con diagrama, Estado de Situación web, checklist
+  documental por perfil, calculadora por entidad, roles, vistas, correos automáticos, vigencias, integraciones,
+  modelo de datos, fases y estimación de 940–1.280 h).
+- **Documento:** Claude Docs "Plataforma de Gestión Hipotecaria MYV — Bosquejo funcional"
+  (https://claude.ai/artifact/1En2MnTc8mfb968TamfF7C).
+- **Decisiones del usuario:** es una **plataforma nueva** (no extiende esta intranet); el único acceso externo es
+  el cliente, que al registrarse ve el avance de todas sus operaciones; las comisiones no se registran por ahora;
+  en compra externa el cliente ingresa la o las propiedades, en venta directa MYV las ingresa el asesor;
+  la calculadora la usa el asesor tras verificar los datos e incluye bancos y mutuarias con parámetros
+  editables por el administrador (valores exactos se levantan más adelante).
+- **Ampliación:** Microsoft 365 (ingreso con cuenta corporativa, envío desde la casilla de cada asesor y registro
+  de cada correo: fecha, asunto, contenido y respuestas); videollamada según la configuración de la empresa;
+  requerimientos RF-01…RF-19; 8 wireframes (portal, Estado de Situación, pipeline, ficha/historial,
+  verificación, calculadora, reportes, configuración).
+- **Costo y plazo (ajustado):** desarrollo por una sola persona con apoyo de IA: 480–640 h, 12–16 semanas
+  a jornada completa, CLP 7,2–16 M + IVA (tarifa CLP 15.000–25.000/h); operación CLP 0,2–0,6 M/mes.
+  PDF exportado en `documentos/Bosquejo Plataforma Gestion Hipotecaria MYV.pdf` (27 págs.).
+- **Commit(s):** — (sin cambios de código)
 
 ### 2026-12-06 — Creación de la bitácora
 - **Tipo:** docs
@@ -127,14 +394,35 @@ Formato de cada entrada (la más reciente arriba):
   (`IF NOT EXISTS`) por si se reaplica.
 - **Seed:** usa hash bcrypt precomputado (no bcrypt en runtime del contenedor).
 - **Commits:** en español, formato `tipo: descripción`.
+- **Permisos:** nunca comparar `session.role` en rutas nuevas; usar `requireStaff("permiso")` de `src/lib/authz.ts` y `clientScope`/`canAccessClient` para limitar clientes. Un permiso nuevo se agrega en `PERMISSION_GROUPS` y en `DEFAULT_PERMISSIONS`.
+- **Respuestas de la API:** nunca incluir `user: true` ni relaciones `User` completas; usar `select: SAFE_USER_SELECT` (`src/lib/safe-user.ts`) para no exponer el hash.
+- **Pruebas locales sin Docker:** PGlite como servidor (`@electric-sql/pglite-socket`) acepta una sola conexión; levantar la app con `DATABASE_POOL_MAX=1` y no mezclar páginas SSR con llamadas API en paralelo (cada bundle abre su propio pool).
+- **Enums de Postgres:** `ALTER TYPE ... ADD VALUE` no se puede usar en la misma migración que lo agrega; los cambios de datos con el valor nuevo van en una migración aparte.
 
 ---
 
 ## 5. Pendientes / próximos pasos
 
-- [ ] Decidir si `documentos/` y `.vscode/` se versionan o se ignoran; `apps/web/node_modules/` debe ir al `.gitignore`.
+- [ ] Decidir si `documentos/` y `.vscode/` se versionan o se ignoran.
+- [ ] Fase 1 en producción: revisar el log de `start.sh` del despliegue (3 migraciones nuevas) y entrar con cada perfil.
+- [ ] Fase 1: MYV debe cargar en Configuración los datos bancarios de la reserva y los correos del aviso de pre-reserva, y revisar el texto de las 4 plantillas nuevas en Notificaciones.
+- [ ] Fase 1: MYV carga sus videos y guías en Biblioteca (hoy los 38 están "sin cargar") y revisa los requisitos de 1.ª y 2.ª fase.
+- [ ] Fase 1: ingreso con Microsoft → registrar la app en Entra ID de MYV (redirect `https://<dominio>/api/auth/microsoft/callback`), pedir el consentimiento del administrador de TI y cargar `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` en EasyPanel.
+- [ ] Fase 1: asignar perfiles nuevos al equipo actual (hoy quedan como "Ejecutivo (perfil anterior)").
+- [ ] Fase 1 pendiente: evaluador de crédito para el asesor y capacitación por perfil.
+- [ ] Corregir los 6 errores de lint que ya estaban (set-state-in-effect y `require`) en clientes, documentos, inmobiliarias y notificaciones.
 - [ ] Reemplazar el `README.md` genérico de create-next-app por uno propio del proyecto.
 - [ ] Revisar si `jsonwebtoken` sigue siendo necesario (se migró a `jose`).
+- [ ] Plataforma hipotecaria: validar con gerencia las preguntas abiertas del bosquejo (diferencias de pasos
+  compra externa vs. interna, roles, vigencias, correo corporativo M365/Google, Zoom/Meet/Teams, volumen,
+  migración de datos) y luego hacer los wireframes de las vistas clave.
+- [ ] Plataforma hipotecaria: confirmar con MYV motivos de reunión, tipos de entrega y regalos, ejecutivos bancarios por entidad,
+  textos de plantillas (solicitud y aprobación) y quién graba los 15 videos y 23 guías para el cliente. Confirmar los supuestos de WhatsApp (botón, sin API)
+  y del costo mensual de IA.
+- [ ] Plataforma: pedir a MYV el formato de pre-reserva (no venía adjunto) y lo listado en la sección 7 del PDF 4.
+- [ ] Plataforma: PDF 4 → cambiar "+ IVA" por factura exenta; incorporar los comentarios del cliente del 13-12 (operador, Marketing, permisos configurables, pre-análisis por entidad, documentos que ve el cliente, capacitación por perfil, ingreso con Microsoft con consentimiento del administrador de TI). Falta el ejemplo de calculadora que adjuntó el cliente.
+- [ ] Plataforma: registrar en la bitácora los términos de la garantía acordados con el cliente.
+- [ ] Plataforma: actualizar los PDF 0–3 y el Bosquejo con el alcance, pagos y soporte nuevos (hoy los manda el PDF 4).
 
 ---
 

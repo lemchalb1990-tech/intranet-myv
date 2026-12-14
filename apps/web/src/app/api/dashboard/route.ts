@@ -1,20 +1,15 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 
 export async function GET() {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("dashboard.view");
+  if (!guard.ok) return guard.response;
+  const { clientScope } = guard.ctx;
 
-  const isExecutive = session.role === "EXECUTIVE";
-
-  const clientWhere = isExecutive ? { executiveId: session.userId } : undefined;
-  const projectWhere = isExecutive ? { client: { executiveId: session.userId } } : undefined;
-  const documentWhere = isExecutive
-    ? { status: "UPLOADED" as const, client: { executiveId: session.userId } }
-    : { status: "UPLOADED" as const };
+  const clientWhere = clientScope;
+  const projectWhere = { client: clientScope };
+  const documentWhere = { status: "UPLOADED" as const, client: clientScope };
 
   const [totalClients, totalProjects, pendingDocs, projectsByStatus] =
     await Promise.all([

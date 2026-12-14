@@ -1,15 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 
 export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string; stepId: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("units.manage");
+  if (!guard.ok) return guard.response;
 
   const { stepId } = await params;
   const { name, description, notifyEnabled, notifyTemplate, order } = await req.json();
@@ -36,10 +34,8 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string; stepId: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("units.manage");
+  if (!guard.ok) return guard.response;
 
   const { stepId } = await params;
   await prisma.unitStep.delete({ where: { id: stepId } });

@@ -29,9 +29,9 @@ function darkenColor(hex: string): string {
 export function DocumentStatusBadge({ status }: { status: string }) {
   const map: Record<string, { label: string; color: string }> = {
     PENDING: { label: "Pendiente", color: "#94a3b8" },
-    UPLOADED: { label: "Subido", color: "#60a5fa" },
+    UPLOADED: { label: "Recibido", color: "#60a5fa" },
     APPROVED: { label: "Aprobado", color: "#4ade80" },
-    REJECTED: { label: "Rechazado", color: "#f87171" },
+    REJECTED: { label: "Observado", color: "#fb923c" },
   };
   const { label, color } = map[status] ?? { label: status, color: "#94a3b8" };
   return <Badge color={color} label={label} />;

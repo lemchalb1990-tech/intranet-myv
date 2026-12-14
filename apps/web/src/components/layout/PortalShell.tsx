@@ -3,13 +3,28 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { CONSENT_TEXT } from "@/lib/estado-situacion";
 
 interface Props {
   children: React.ReactNode;
   user: { name: string };
+  needsConsent?: boolean;
 }
 
-export default function PortalShell({ children, user }: Props) {
+export default function PortalShell({ children, user, needsConsent = false }: Props) {
+  const [consentPending, setConsentPending] = useState(needsConsent);
+  const [accepting, setAccepting] = useState(false);
+
+  async function acceptConsent() {
+    setAccepting(true);
+    try {
+      const res = await fetch("/api/portal/consent", { method: "POST" });
+      if (res.ok) setConsentPending(false);
+    } finally {
+      setAccepting(false);
+    }
+  }
+
   const pathname = usePathname();
   const router = useRouter();
   const [platformName, setPlatformName] = useState("Portal");
@@ -43,6 +58,15 @@ export default function PortalShell({ children, user }: Props) {
       ),
     },
     {
+      label: "Estado de Situación",
+      href: "/portal/estado-situacion",
+      icon: (
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      ),
+    },
+    {
       label: "Documentos",
       href: "/portal/documentos",
       icon: (
@@ -72,7 +96,7 @@ export default function PortalShell({ children, user }: Props) {
 
           <nav className="flex items-center gap-1">
             {navItems.map((item) => {
-              const active = pathname === item.href;
+              const active = item.href === "/portal" ? pathname === "/portal" : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
@@ -104,6 +128,28 @@ export default function PortalShell({ children, user }: Props) {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-6">{children}</main>
+
+      {consentPending && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-lg max-w-lg w-full p-6 space-y-4" role="dialog" aria-modal="true">
+            <h2 className="font-semibold text-slate-800">Uso de tus datos personales</h2>
+            <p className="text-sm text-slate-600 leading-relaxed">{CONSENT_TEXT}</p>
+            <p className="text-xs text-slate-400">Registramos los accesos a tu información. Puedes pedirnos revisarla o corregirla cuando quieras.</p>
+            <div className="flex gap-2 justify-end">
+              <button onClick={handleLogout} className="px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50">
+                Salir
+              </button>
+              <button
+                onClick={acceptConsent}
+                disabled={accepting}
+                className="px-4 py-2 bg-slate-800 text-white rounded-lg text-sm hover:bg-slate-700 disabled:opacity-60"
+              >
+                {accepting ? "Guardando..." : "Acepto"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
+import { requireStaff, getStaffContext, canAccessClient } from "@/lib/authz";
+import { unidadFields } from "@/lib/reservas";
 import { prisma } from "@/lib/db";
 import { sendStatusChangeEmail } from "@/lib/email";
+import { SAFE_USER_SELECT } from "@/lib/safe-user";
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -29,8 +32,11 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(projects);
   }
 
+  const ctx = await getStaffContext();
+  if (!ctx) return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+
   const projects = await prisma.unidad.findMany({
-    where: clientId ? { clientId } : undefined,
+    where: { ...(clientId ? { clientId } : {}), client: ctx.clientScope },
     include: {
       status: true,
       proyecto: { include: { inmobiliaria: true } },
@@ -45,10 +51,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("units.manage");
+  if (!guard.ok) return guard.response;
 
   try {
     const body = await req.json();
@@ -59,6 +63,9 @@ export async function POST(req: NextRequest) {
         { error: "Proyecto o nombre y cliente son requeridos" },
         { status: 400 }
       );
+    }
+    if (!(await canAccessClient(guard.ctx, clientId))) {
+      return NextResponse.json({ error: "Cliente no encontrado" }, { status: 404 });
     }
 
     let resolvedName = name;
@@ -95,8 +102,9 @@ export async function POST(req: NextRequest) {
         parkingNumber: parkingNumber ?? null,
         deliveryDate: resolvedDeliveryDate,
         notes: notes ?? null,
+        ...unidadFields(body),
       },
-      include: { status: true, proyecto: { include: { inmobiliaria: true } }, client: { include: { user: true } } },
+      include: { status: true, proyecto: { include: { inmobiliaria: true } }, client: { include: { user: { select: SAFE_USER_SELECT } } } },
     });
 
     return NextResponse.json(project, { status: 201 });

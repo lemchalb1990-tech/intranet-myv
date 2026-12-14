@@ -1,25 +1,34 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff, canAccessClient } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { validateRut, normalizeRut } from "@/lib/rut";
+import { isBuyerProfile } from "@/lib/reservas";
+import { SAFE_USER_SELECT } from "@/lib/safe-user";
 
 export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff();
+  if (!guard.ok) return guard.response;
 
   const { id } = await params;
+  if (!(await canAccessClient(guard.ctx, id))) {
+    return NextResponse.json({ error: "Cliente no encontrado" }, { status: 404 });
+  }
 
   const client = await prisma.client.findUnique({
     where: { id },
     include: {
       user: { select: { id: true, name: true, email: true, rut: true, isActive: true } },
       executive: { select: { id: true, name: true } },
-      projects: { include: { status: true } },
+      projects: {
+        include: {
+          status: true,
+          proyecto: { include: { inmobiliaria: true } },
+          reserva: { select: { id: true, status: true } },
+        },
+      },
       documents: {
         include: {
           requestedBy: { select: { name: true } },
@@ -42,17 +51,18 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("clients.edit");
+  if (!guard.ok) return guard.response;
 
   const { id } = await params;
+  if (!(await canAccessClient(guard.ctx, id))) {
+    return NextResponse.json({ error: "Cliente no encontrado" }, { status: 404 });
+  }
   const body = await req.json();
-  const { name, email, phone, executiveId, isActive, rut } = body;
+  const { name, email, phone, executiveId, isActive, rut, buyerProfile } = body;
 
   try {
-    const client = await prisma.client.findUnique({ where: { id }, include: { user: true } });
+    const client = await prisma.client.findUnique({ where: { id }, include: { user: { select: SAFE_USER_SELECT } } });
     if (!client) {
       return NextResponse.json({ error: "Cliente no encontrado" }, { status: 404 });
     }
@@ -65,7 +75,9 @@ export async function PATCH(
       where: { id },
       data: {
         phone: phone ?? undefined,
-        executiveId: executiveId ?? undefined,
+        buyerProfile:
+          buyerProfile === undefined ? undefined : isBuyerProfile(buyerProfile) ? buyerProfile : null,
+        executiveId: guard.ctx.can("clients.view_all") ? executiveId ?? undefined : undefined,
         user: {
           update: {
             name: name ?? undefined,
@@ -99,10 +111,8 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role !== "SUPER_ADMIN") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("clients.delete");
+  if (!guard.ok) return guard.response;
 
   const { id } = await params;
 

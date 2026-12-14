@@ -8,5 +8,6 @@ export async function GET() {
     logoUrl: settings.logoUrl,
     primaryColor: settings.primaryColor,
     accentColor: settings.accentColor,
+    microsoftLogin: !!(process.env.MS_TENANT_ID && process.env.MS_CLIENT_ID && process.env.MS_CLIENT_SECRET),
   });
 }

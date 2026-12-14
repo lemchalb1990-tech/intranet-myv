@@ -1,7 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifyToken } from "@/lib/jwt";
 
-const PUBLIC_PATHS = ["/login", "/api/auth/login"];
+const PUBLIC_PATHS = [
+  "/login",
+  "/api/auth/login",
+  "/api/auth/microsoft",
+  "/api/public/",
+  "/estado-situacion/",
+];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -24,9 +30,10 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
-  const isAdmin =
-    payload.role === "SUPER_ADMIN" || payload.role === "EXECUTIVE";
+  // Todo perfil distinto de Cliente es del equipo; los permisos finos se
+  // revisan en cada página y ruta API (ver src/lib/authz.ts).
   const isClient = payload.role === "CLIENT";
+  const isAdmin = !isClient;
 
   if (pathname.startsWith("/admin") && !isAdmin) {
     return NextResponse.redirect(new URL("/portal", request.url));

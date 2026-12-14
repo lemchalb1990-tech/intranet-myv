@@ -87,7 +87,62 @@ export type Document = Prisma.DocumentModel
  */
 export type NotificationLog = Prisma.NotificationLogModel
 /**
+ * Model EmailTemplate
+ * 
+ */
+export type EmailTemplate = Prisma.EmailTemplateModel
+/**
  * Model Settings
  * 
  */
 export type Settings = Prisma.SettingsModel
+/**
+ * Model RoleConfig
+ * 
+ */
+export type RoleConfig = Prisma.RoleConfigModel
+/**
+ * Model EstadoSituacion
+ * 
+ */
+export type EstadoSituacion = Prisma.EstadoSituacionModel
+/**
+ * Model EstadoSituacionChange
+ * 
+ */
+export type EstadoSituacionChange = Prisma.EstadoSituacionChangeModel
+/**
+ * Model Reserva
+ * 
+ */
+export type Reserva = Prisma.ReservaModel
+/**
+ * Model Venta
+ * 
+ */
+export type Venta = Prisma.VentaModel
+/**
+ * Model RequirementTemplate
+ * 
+ */
+export type RequirementTemplate = Prisma.RequirementTemplateModel
+/**
+ * Model ContentItem
+ * 
+ */
+export type ContentItem = Prisma.ContentItemModel
+/**
+ * Model ContentVersion
+ * 
+ */
+export type ContentVersion = Prisma.ContentVersionModel
+/**
+ * Model EmailLog
+ * 
+ */
+export type EmailLog = Prisma.EmailLogModel
+/**
+ * Model AccessLog
+ * 
+ */
+export type AccessLog = Prisma.AccessLogModel

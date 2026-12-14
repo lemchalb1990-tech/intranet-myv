@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
+import { requireStaff, getStaffContext, canAccessClient } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { sendDocumentReviewEmail } from "@/lib/email";
+import { SAFE_USER_SELECT } from "@/lib/safe-user";
 
 export async function PATCH(
   req: NextRequest,
@@ -15,12 +17,13 @@ export async function PATCH(
 
   const doc = await prisma.document.findUnique({
     where: { id },
-    include: { client: { include: { user: true } } },
+    include: { client: { include: { user: { select: SAFE_USER_SELECT } } } },
   });
 
   if (!doc) return NextResponse.json({ error: "Documento no encontrado" }, { status: 404 });
 
-  if (session.role === "CLIENT") {
+  const ctx = await getStaffContext();
+  if (!ctx || !ctx.can("documents.review") || !(await canAccessClient(ctx, doc.clientId))) {
     return NextResponse.json({ error: "No autorizado" }, { status: 403 });
   }
 
@@ -35,7 +38,7 @@ export async function PATCH(
       reviewedAt: new Date(),
     },
     include: {
-      client: { include: { user: true } },
+      client: { include: { user: { select: SAFE_USER_SELECT } } },
       requestedBy: { select: { name: true } },
       reviewedBy: { select: { name: true } },
     },
@@ -48,7 +51,8 @@ export async function PATCH(
         doc.client.user.name,
         doc.title,
         status === "APPROVED",
-        reviewNote
+        reviewNote,
+        { clientId: doc.clientId, sentById: session.userId }
       );
     } catch (err) {
       console.error("Email error:", err);
@@ -62,10 +66,8 @@ export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("documents.request");
+  if (!guard.ok) return guard.response;
 
   const { id } = await params;
   await prisma.document.delete({ where: { id } });

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { DocumentStatusBadge } from "@/components/ui/Badge";
+import UnitCommercialCard, { type UnitCommercial } from "@/components/reservas/UnitCommercialCard";
+import { usePermissions } from "@/hooks/usePermissions";
 
 interface NotificationLog {
   id: string;
@@ -30,7 +32,7 @@ interface UnitStep {
   documents: { id: string; title: string; status: string; fileUrl: string | null; fileName: string | null }[];
 }
 
-interface Unidad {
+interface Unidad extends UnitCommercial {
   id: string;
   name: string;
   type: string;
@@ -59,6 +61,7 @@ export default function UnidadDetailPage() {
   const [showStepModal, setShowStepModal] = useState(false);
   const [editStep, setEditStep] = useState<UnitStep | null>(null);
   const [expandedLog, setExpandedLog] = useState<string | null>(null);
+  const { can } = usePermissions();
 
   function load() {
     Promise.all([
@@ -162,6 +165,13 @@ export default function UnidadDetailPage() {
           </div>
         </div>
       </div>
+
+      <UnitCommercialCard
+        unidad={unidad}
+        canEdit={can("units.manage")}
+        canRequest={can("documents.request")}
+        onSaved={load}
+      />
 
       {/* Tabs */}
       <div className="flex gap-1 bg-slate-100 rounded-lg p-1 w-fit">

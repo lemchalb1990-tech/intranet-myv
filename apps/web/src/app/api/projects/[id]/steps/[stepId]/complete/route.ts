@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSession } from "@/lib/auth";
+import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { sendStepNotificationEmail } from "@/lib/email";
+import { SAFE_USER_SELECT } from "@/lib/safe-user";
 
 export async function POST(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string; stepId: string }> }
 ) {
-  const session = await getSession();
-  if (!session || session.role === "CLIENT") {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
-  }
+  const guard = await requireStaff("steps.advance");
+  if (!guard.ok) return guard.response;
+  const { session } = guard.ctx;
 
   const { id, stepId } = await params;
 
@@ -20,7 +20,7 @@ export async function POST(
       unidad: {
         include: {
           proyecto: { include: { inmobiliaria: true } },
-          client: { include: { user: true, executive: true } },
+          client: { include: { user: { select: SAFE_USER_SELECT }, executive: { select: SAFE_USER_SELECT } } },
         },
       },
     },
@@ -63,7 +63,11 @@ export async function POST(
     const sentByUser = await prisma.user.findUnique({ where: { id: session.userId }, select: { name: true } });
 
     try {
-      await sendStepNotificationEmail(cliente.email, subject, body);
+      await sendStepNotificationEmail(cliente.email, subject, body, {
+        clientId: unidad.clientId,
+        sentById: session.userId,
+        sentByName: sentByUser?.name ?? null,
+      });
     } catch (err) {
       console.error("Email error:", err);
     }

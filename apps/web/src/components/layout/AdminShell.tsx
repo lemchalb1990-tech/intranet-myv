@@ -3,11 +3,22 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { ROLE_LABELS, type AnyRole, type Permission } from "@/lib/permissions";
 
-const navItems = [
+/** perm: el usuario ve el ítem si tiene al menos uno de estos permisos. */
+type NavItem = { label: string; href: string; icon: React.ReactNode; perm?: Permission | Permission[] };
+
+const icon = (d: string) => (
+  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d={d} />
+  </svg>
+);
+
+const navItems: NavItem[] = [
   {
     label: "Dashboard",
     href: "/admin",
+    perm: "dashboard.view",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -17,6 +28,7 @@ const navItems = [
   {
     label: "Clientes",
     href: "/admin/clientes",
+    perm: ["clients.view_all", "clients.create", "clients.edit"],
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -44,18 +56,56 @@ const navItems = [
   {
     label: "Documentos",
     href: "/admin/documentos",
+    perm: ["documents.request", "documents.review"],
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
       </svg>
     ),
   },
+  {
+    label: "Reservas",
+    href: "/admin/reservas",
+    perm: ["reservations.manage", "reservations.confirm"],
+    icon: icon("M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"),
+  },
+  {
+    label: "Relación de ventas",
+    href: "/admin/ventas",
+    perm: "sales.view",
+    icon: icon("M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"),
+  },
+  {
+    label: "Marketing",
+    href: "/admin/marketing",
+    perm: "sales.origin",
+    icon: icon("M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"),
+  },
 ];
 
-const adminOnlyItems = [
+const adminOnlyItems: NavItem[] = [
   {
-    label: "Ejecutivos",
+    label: "Biblioteca",
+    href: "/admin/biblioteca",
+    perm: "content.manage",
+    icon: icon("M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"),
+  },
+  {
+    label: "Requisitos",
+    href: "/admin/requisitos",
+    perm: "settings.manage",
+    icon: icon("M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"),
+  },
+  {
+    label: "Registro de accesos",
+    href: "/admin/accesos",
+    perm: "settings.manage",
+    icon: icon("M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"),
+  },
+  {
+    label: "Equipo",
     href: "/admin/ejecutivos",
+    perm: "users.manage",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -65,6 +115,7 @@ const adminOnlyItems = [
   {
     label: "Notificaciones",
     href: "/admin/notificaciones",
+    perm: "templates.manage",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -72,8 +123,19 @@ const adminOnlyItems = [
     ),
   },
   {
+    label: "Perfiles y permisos",
+    href: "/admin/perfiles",
+    perm: "permissions.manage",
+    icon: (
+      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+    ),
+  },
+  {
     label: "Configuración",
     href: "/admin/configuracion",
+    perm: "settings.manage",
     icon: (
       <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -86,9 +148,10 @@ const adminOnlyItems = [
 interface Props {
   children: React.ReactNode;
   user: { name: string; role: string };
+  permissions: Permission[];
 }
 
-export default function AdminShell({ children, user }: Props) {
+export default function AdminShell({ children, user, permissions }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -112,10 +175,11 @@ export default function AdminShell({ children, user }: Props) {
     router.push("/login");
   }
 
-  const isSuperAdmin = user.role === "SUPER_ADMIN";
-  const allItems = isSuperAdmin ? [...navItems, ...adminOnlyItems] : navItems;
+  const allItems = [...navItems, ...adminOnlyItems].filter(
+    (item) => !item.perm || [item.perm].flat().some((p) => permissions.includes(p))
+  );
 
-  const SidebarContent = () => (
+  const sidebarContent = (
     <div className="flex flex-col h-full">
       <div className="px-4 py-5 border-b border-slate-100 flex items-center gap-3" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
         {logoUrl ? (
@@ -159,7 +223,7 @@ export default function AdminShell({ children, user }: Props) {
           <div className="flex-1 min-w-0">
             <p className="text-white text-xs font-medium truncate">{user.name}</p>
             <p className="text-white/50 text-xs truncate">
-              {user.role === "SUPER_ADMIN" ? "Super Admin" : "Ejecutivo"}
+              {ROLE_LABELS[user.role as AnyRole] ?? user.role}
             </p>
           </div>
         </div>
@@ -177,13 +241,13 @@ export default function AdminShell({ children, user }: Props) {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50">
+    <div className="flex h-screen overflow-hidden bg-gray-50 print:block print:h-auto print:overflow-visible print:bg-white">
       {/* Sidebar desktop */}
       <aside
-        className="hidden md:flex w-56 flex-shrink-0 flex-col"
+        className="hidden md:flex w-56 flex-shrink-0 flex-col print:hidden"
         style={{ backgroundColor: primaryColor }}
       >
-        <SidebarContent />
+        {sidebarContent}
       </aside>
 
       {/* Sidebar mobile overlay */}
@@ -194,15 +258,15 @@ export default function AdminShell({ children, user }: Props) {
             className="relative w-56 h-full flex flex-col"
             style={{ backgroundColor: primaryColor }}
           >
-            <SidebarContent />
+            {sidebarContent}
           </aside>
         </div>
       )}
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden print:overflow-visible">
         {/* Top bar mobile */}
-        <header className="md:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-slate-200">
+        <header className="md:hidden print:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-slate-200">
           <button onClick={() => setSidebarOpen(true)} className="p-1 rounded-lg hover:bg-slate-100">
             <svg className="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
@@ -211,7 +275,7 @@ export default function AdminShell({ children, user }: Props) {
           <span className="font-semibold text-slate-800 text-sm">{platformName}</span>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-4 md:p-6">
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 print:overflow-visible print:p-0">
           {children}
         </main>
       </div>

@@ -29,6 +29,7 @@ export type ClientMinAggregateOutputType = {
   userId: string | null
   phone: string | null
   executiveId: string | null
+  buyerProfile: $Enums.BuyerProfile | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +39,7 @@ export type ClientMaxAggregateOutputType = {
   userId: string | null
   phone: string | null
   executiveId: string | null
+  buyerProfile: $Enums.BuyerProfile | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +49,7 @@ export type ClientCountAggregateOutputType = {
   userId: number
   phone: number
   executiveId: number
+  buyerProfile: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +61,7 @@ export type ClientMinAggregateInputType = {
   userId?: true
   phone?: true
   executiveId?: true
+  buyerProfile?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +71,7 @@ export type ClientMaxAggregateInputType = {
   userId?: true
   phone?: true
   executiveId?: true
+  buyerProfile?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +81,7 @@ export type ClientCountAggregateInputType = {
   userId?: true
   phone?: true
   executiveId?: true
+  buyerProfile?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type ClientGroupByOutputType = {
   userId: string
   phone: string | null
   executiveId: string | null
+  buyerProfile: $Enums.BuyerProfile | null
   createdAt: Date
   updatedAt: Date
   _count: ClientCountAggregateOutputType | null
@@ -188,12 +195,15 @@ export type ClientWhereInput = {
   userId?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableFilter<"Client"> | string | null
+  buyerProfile?: Prisma.EnumBuyerProfileNullableFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   executive?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   projects?: Prisma.UnidadListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
+  estadoSituacion?: Prisma.XOR<Prisma.EstadoSituacionNullableScalarRelationFilter, Prisma.EstadoSituacionWhereInput> | null
+  emailLogs?: Prisma.EmailLogListRelationFilter
 }
 
 export type ClientOrderByWithRelationInput = {
@@ -201,12 +211,15 @@ export type ClientOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   executiveId?: Prisma.SortOrderInput | Prisma.SortOrder
+  buyerProfile?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   executive?: Prisma.UserOrderByWithRelationInput
   projects?: Prisma.UnidadOrderByRelationAggregateInput
   documents?: Prisma.DocumentOrderByRelationAggregateInput
+  estadoSituacion?: Prisma.EstadoSituacionOrderByWithRelationInput
+  emailLogs?: Prisma.EmailLogOrderByRelationAggregateInput
 }
 
 export type ClientWhereUniqueInput = Prisma.AtLeast<{
@@ -217,12 +230,15 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableFilter<"Client"> | string | null
+  buyerProfile?: Prisma.EnumBuyerProfileNullableFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   executive?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   projects?: Prisma.UnidadListRelationFilter
   documents?: Prisma.DocumentListRelationFilter
+  estadoSituacion?: Prisma.XOR<Prisma.EstadoSituacionNullableScalarRelationFilter, Prisma.EstadoSituacionWhereInput> | null
+  emailLogs?: Prisma.EmailLogListRelationFilter
 }, "id" | "userId">
 
 export type ClientOrderByWithAggregationInput = {
@@ -230,6 +246,7 @@ export type ClientOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   executiveId?: Prisma.SortOrderInput | Prisma.SortOrder
+  buyerProfile?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ClientCountOrderByAggregateInput
@@ -245,6 +262,7 @@ export type ClientScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  buyerProfile?: Prisma.EnumBuyerProfileNullableWithAggregatesFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
 }
@@ -252,12 +270,15 @@ export type ClientScalarWhereWithAggregatesInput = {
 export type ClientCreateInput = {
   id?: string
   phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutClientInput
   executive?: Prisma.UserCreateNestedOneWithoutAssignedClientsInput
   projects?: Prisma.UnidadCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateInput = {
@@ -265,21 +286,27 @@ export type ClientUncheckedCreateInput = {
   userId: string
   phone?: string | null
   executiveId?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutClientNestedInput
   executive?: Prisma.UserUpdateOneWithoutAssignedClientsNestedInput
   projects?: Prisma.UnidadUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateInput = {
@@ -287,10 +314,13 @@ export type ClientUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.UnidadUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateManyInput = {
@@ -298,6 +328,7 @@ export type ClientCreateManyInput = {
   userId: string
   phone?: string | null
   executiveId?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -305,6 +336,7 @@ export type ClientCreateManyInput = {
 export type ClientUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -314,6 +346,7 @@ export type ClientUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -338,6 +371,7 @@ export type ClientCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   executiveId?: Prisma.SortOrder
+  buyerProfile?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -347,6 +381,7 @@ export type ClientMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   executiveId?: Prisma.SortOrder
+  buyerProfile?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -356,6 +391,7 @@ export type ClientMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   executiveId?: Prisma.SortOrder
+  buyerProfile?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -439,8 +475,8 @@ export type ClientUncheckedUpdateManyWithoutExecutiveNestedInput = {
   deleteMany?: Prisma.ClientScalarWhereInput | Prisma.ClientScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type NullableEnumBuyerProfileFieldUpdateOperationsInput = {
+  set?: $Enums.BuyerProfile | null
 }
 
 export type ClientCreateNestedOneWithoutProjectsInput = {
@@ -471,24 +507,62 @@ export type ClientUpdateOneRequiredWithoutDocumentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutDocumentsInput, Prisma.ClientUpdateWithoutDocumentsInput>, Prisma.ClientUncheckedUpdateWithoutDocumentsInput>
 }
 
+export type ClientCreateNestedOneWithoutEstadoSituacionInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutEstadoSituacionInput, Prisma.ClientUncheckedCreateWithoutEstadoSituacionInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutEstadoSituacionInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneWithoutEstadoSituacionNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutEstadoSituacionInput, Prisma.ClientUncheckedCreateWithoutEstadoSituacionInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutEstadoSituacionInput
+  upsert?: Prisma.ClientUpsertWithoutEstadoSituacionInput
+  disconnect?: Prisma.ClientWhereInput | boolean
+  delete?: Prisma.ClientWhereInput | boolean
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutEstadoSituacionInput, Prisma.ClientUpdateWithoutEstadoSituacionInput>, Prisma.ClientUncheckedUpdateWithoutEstadoSituacionInput>
+}
+
+export type ClientCreateNestedOneWithoutEmailLogsInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutEmailLogsInput, Prisma.ClientUncheckedCreateWithoutEmailLogsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutEmailLogsInput
+  connect?: Prisma.ClientWhereUniqueInput
+}
+
+export type ClientUpdateOneWithoutEmailLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.ClientCreateWithoutEmailLogsInput, Prisma.ClientUncheckedCreateWithoutEmailLogsInput>
+  connectOrCreate?: Prisma.ClientCreateOrConnectWithoutEmailLogsInput
+  upsert?: Prisma.ClientUpsertWithoutEmailLogsInput
+  disconnect?: Prisma.ClientWhereInput | boolean
+  delete?: Prisma.ClientWhereInput | boolean
+  connect?: Prisma.ClientWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ClientUpdateToOneWithWhereWithoutEmailLogsInput, Prisma.ClientUpdateWithoutEmailLogsInput>, Prisma.ClientUncheckedUpdateWithoutEmailLogsInput>
+}
+
 export type ClientCreateWithoutUserInput = {
   id?: string
   phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   executive?: Prisma.UserCreateNestedOneWithoutAssignedClientsInput
   projects?: Prisma.UnidadCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutUserInput = {
   id?: string
   phone?: string | null
   executiveId?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutUserInput = {
@@ -499,21 +573,27 @@ export type ClientCreateOrConnectWithoutUserInput = {
 export type ClientCreateWithoutExecutiveInput = {
   id?: string
   phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutClientInput
   projects?: Prisma.UnidadCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutExecutiveInput = {
   id?: string
   userId: string
   phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutClientInput
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutExecutiveInput = {
@@ -540,21 +620,27 @@ export type ClientUpdateToOneWithWhereWithoutUserInput = {
 export type ClientUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   executive?: Prisma.UserUpdateOneWithoutAssignedClientsNestedInput
   projects?: Prisma.UnidadUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.UnidadUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUpsertWithWhereUniqueWithoutExecutiveInput = {
@@ -581,6 +667,7 @@ export type ClientScalarWhereInput = {
   userId?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableFilter<"Client"> | string | null
+  buyerProfile?: Prisma.EnumBuyerProfileNullableFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Client"> | Date | string
 }
@@ -588,11 +675,14 @@ export type ClientScalarWhereInput = {
 export type ClientCreateWithoutProjectsInput = {
   id?: string
   phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutClientInput
   executive?: Prisma.UserCreateNestedOneWithoutAssignedClientsInput
   documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutProjectsInput = {
@@ -600,9 +690,12 @@ export type ClientUncheckedCreateWithoutProjectsInput = {
   userId: string
   phone?: string | null
   executiveId?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutProjectsInput = {
@@ -624,11 +717,14 @@ export type ClientUpdateToOneWithWhereWithoutProjectsInput = {
 export type ClientUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutClientNestedInput
   executive?: Prisma.UserUpdateOneWithoutAssignedClientsNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutProjectsInput = {
@@ -636,19 +732,25 @@ export type ClientUncheckedUpdateWithoutProjectsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientCreateWithoutDocumentsInput = {
   id?: string
   phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutClientInput
   executive?: Prisma.UserCreateNestedOneWithoutAssignedClientsInput
   projects?: Prisma.UnidadCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogCreateNestedManyWithoutClientInput
 }
 
 export type ClientUncheckedCreateWithoutDocumentsInput = {
@@ -656,9 +758,12 @@ export type ClientUncheckedCreateWithoutDocumentsInput = {
   userId: string
   phone?: string | null
   executiveId?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedCreateNestedOneWithoutClientInput
+  emailLogs?: Prisma.EmailLogUncheckedCreateNestedManyWithoutClientInput
 }
 
 export type ClientCreateOrConnectWithoutDocumentsInput = {
@@ -680,11 +785,14 @@ export type ClientUpdateToOneWithWhereWithoutDocumentsInput = {
 export type ClientUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutClientNestedInput
   executive?: Prisma.UserUpdateOneWithoutAssignedClientsNestedInput
   projects?: Prisma.UnidadUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutDocumentsInput = {
@@ -692,15 +800,155 @@ export type ClientUncheckedUpdateWithoutDocumentsInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.UnidadUncheckedUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutEstadoSituacionInput = {
+  id?: string
+  phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutClientInput
+  executive?: Prisma.UserCreateNestedOneWithoutAssignedClientsInput
+  projects?: Prisma.UnidadCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  emailLogs?: Prisma.EmailLogCreateNestedManyWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutEstadoSituacionInput = {
+  id?: string
+  userId: string
+  phone?: string | null
+  executiveId?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  emailLogs?: Prisma.EmailLogUncheckedCreateNestedManyWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutEstadoSituacionInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutEstadoSituacionInput, Prisma.ClientUncheckedCreateWithoutEstadoSituacionInput>
+}
+
+export type ClientUpsertWithoutEstadoSituacionInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutEstadoSituacionInput, Prisma.ClientUncheckedUpdateWithoutEstadoSituacionInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutEstadoSituacionInput, Prisma.ClientUncheckedCreateWithoutEstadoSituacionInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutEstadoSituacionInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutEstadoSituacionInput, Prisma.ClientUncheckedUpdateWithoutEstadoSituacionInput>
+}
+
+export type ClientUpdateWithoutEstadoSituacionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutClientNestedInput
+  executive?: Prisma.UserUpdateOneWithoutAssignedClientsNestedInput
+  projects?: Prisma.UnidadUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUpdateManyWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutEstadoSituacionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.UnidadUncheckedUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUncheckedUpdateManyWithoutClientNestedInput
+}
+
+export type ClientCreateWithoutEmailLogsInput = {
+  id?: string
+  phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutClientInput
+  executive?: Prisma.UserCreateNestedOneWithoutAssignedClientsInput
+  projects?: Prisma.UnidadCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionCreateNestedOneWithoutClientInput
+}
+
+export type ClientUncheckedCreateWithoutEmailLogsInput = {
+  id?: string
+  userId: string
+  phone?: string | null
+  executiveId?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  projects?: Prisma.UnidadUncheckedCreateNestedManyWithoutClientInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutClientInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedCreateNestedOneWithoutClientInput
+}
+
+export type ClientCreateOrConnectWithoutEmailLogsInput = {
+  where: Prisma.ClientWhereUniqueInput
+  create: Prisma.XOR<Prisma.ClientCreateWithoutEmailLogsInput, Prisma.ClientUncheckedCreateWithoutEmailLogsInput>
+}
+
+export type ClientUpsertWithoutEmailLogsInput = {
+  update: Prisma.XOR<Prisma.ClientUpdateWithoutEmailLogsInput, Prisma.ClientUncheckedUpdateWithoutEmailLogsInput>
+  create: Prisma.XOR<Prisma.ClientCreateWithoutEmailLogsInput, Prisma.ClientUncheckedCreateWithoutEmailLogsInput>
+  where?: Prisma.ClientWhereInput
+}
+
+export type ClientUpdateToOneWithWhereWithoutEmailLogsInput = {
+  where?: Prisma.ClientWhereInput
+  data: Prisma.XOR<Prisma.ClientUpdateWithoutEmailLogsInput, Prisma.ClientUncheckedUpdateWithoutEmailLogsInput>
+}
+
+export type ClientUpdateWithoutEmailLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutClientNestedInput
+  executive?: Prisma.UserUpdateOneWithoutAssignedClientsNestedInput
+  projects?: Prisma.UnidadUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUpdateOneWithoutClientNestedInput
+}
+
+export type ClientUncheckedUpdateWithoutEmailLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  projects?: Prisma.UnidadUncheckedUpdateManyWithoutClientNestedInput
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedUpdateOneWithoutClientNestedInput
 }
 
 export type ClientCreateManyExecutiveInput = {
   id?: string
   userId: string
   phone?: string | null
+  buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -708,27 +956,34 @@ export type ClientCreateManyExecutiveInput = {
 export type ClientUpdateWithoutExecutiveInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutClientNestedInput
   projects?: Prisma.UnidadUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateWithoutExecutiveInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.UnidadUncheckedUpdateManyWithoutClientNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutClientNestedInput
+  estadoSituacion?: Prisma.EstadoSituacionUncheckedUpdateOneWithoutClientNestedInput
+  emailLogs?: Prisma.EmailLogUncheckedUpdateManyWithoutClientNestedInput
 }
 
 export type ClientUncheckedUpdateManyWithoutExecutiveInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -741,11 +996,13 @@ export type ClientUncheckedUpdateManyWithoutExecutiveInput = {
 export type ClientCountOutputType = {
   projects: number
   documents: number
+  emailLogs: number
 }
 
 export type ClientCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   projects?: boolean | ClientCountOutputTypeCountProjectsArgs
   documents?: boolean | ClientCountOutputTypeCountDocumentsArgs
+  emailLogs?: boolean | ClientCountOutputTypeCountEmailLogsArgs
 }
 
 /**
@@ -772,18 +1029,28 @@ export type ClientCountOutputTypeCountDocumentsArgs<ExtArgs extends runtime.Type
   where?: Prisma.DocumentWhereInput
 }
 
+/**
+ * ClientCountOutputType without action
+ */
+export type ClientCountOutputTypeCountEmailLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.EmailLogWhereInput
+}
+
 
 export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   phone?: boolean
   executiveId?: boolean
+  buyerProfile?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   executive?: boolean | Prisma.Client$executiveArgs<ExtArgs>
   projects?: boolean | Prisma.Client$projectsArgs<ExtArgs>
   documents?: boolean | Prisma.Client$documentsArgs<ExtArgs>
+  estadoSituacion?: boolean | Prisma.Client$estadoSituacionArgs<ExtArgs>
+  emailLogs?: boolean | Prisma.Client$emailLogsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["client"]>
 
@@ -792,6 +1059,7 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   userId?: boolean
   phone?: boolean
   executiveId?: boolean
+  buyerProfile?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -803,6 +1071,7 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   userId?: boolean
   phone?: boolean
   executiveId?: boolean
+  buyerProfile?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -814,16 +1083,19 @@ export type ClientSelectScalar = {
   userId?: boolean
   phone?: boolean
   executiveId?: boolean
+  buyerProfile?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phone" | "executiveId" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phone" | "executiveId" | "buyerProfile" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   executive?: boolean | Prisma.Client$executiveArgs<ExtArgs>
   projects?: boolean | Prisma.Client$projectsArgs<ExtArgs>
   documents?: boolean | Prisma.Client$documentsArgs<ExtArgs>
+  estadoSituacion?: boolean | Prisma.Client$estadoSituacionArgs<ExtArgs>
+  emailLogs?: boolean | Prisma.Client$emailLogsArgs<ExtArgs>
   _count?: boolean | Prisma.ClientCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ClientIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -842,12 +1114,15 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     executive: Prisma.$UserPayload<ExtArgs> | null
     projects: Prisma.$UnidadPayload<ExtArgs>[]
     documents: Prisma.$DocumentPayload<ExtArgs>[]
+    estadoSituacion: Prisma.$EstadoSituacionPayload<ExtArgs> | null
+    emailLogs: Prisma.$EmailLogPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     phone: string | null
     executiveId: string | null
+    buyerProfile: $Enums.BuyerProfile | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["client"]>
@@ -1248,6 +1523,8 @@ export interface Prisma__ClientClient<T, Null = never, ExtArgs extends runtime.T
   executive<T extends Prisma.Client$executiveArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$executiveArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   projects<T extends Prisma.Client$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnidadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   documents<T extends Prisma.Client$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  estadoSituacion<T extends Prisma.Client$estadoSituacionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$estadoSituacionArgs<ExtArgs>>): Prisma.Prisma__EstadoSituacionClient<runtime.Types.Result.GetResult<Prisma.$EstadoSituacionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  emailLogs<T extends Prisma.Client$emailLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Client$emailLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1281,6 +1558,7 @@ export interface ClientFieldRefs {
   readonly userId: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
   readonly executiveId: Prisma.FieldRef<"Client", 'String'>
+  readonly buyerProfile: Prisma.FieldRef<"Client", 'BuyerProfile'>
   readonly createdAt: Prisma.FieldRef<"Client", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Client", 'DateTime'>
 }
@@ -1748,6 +2026,49 @@ export type Client$documentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.DocumentScalarFieldEnum | Prisma.DocumentScalarFieldEnum[]
+}
+
+/**
+ * Client.estadoSituacion
+ */
+export type Client$estadoSituacionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EstadoSituacion
+   */
+  select?: Prisma.EstadoSituacionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EstadoSituacion
+   */
+  omit?: Prisma.EstadoSituacionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EstadoSituacionInclude<ExtArgs> | null
+  where?: Prisma.EstadoSituacionWhereInput
+}
+
+/**
+ * Client.emailLogs
+ */
+export type Client$emailLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the EmailLog
+   */
+  select?: Prisma.EmailLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the EmailLog
+   */
+  omit?: Prisma.EmailLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.EmailLogInclude<ExtArgs> | null
+  where?: Prisma.EmailLogWhereInput
+  orderBy?: Prisma.EmailLogOrderByWithRelationInput | Prisma.EmailLogOrderByWithRelationInput[]
+  cursor?: Prisma.EmailLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.EmailLogScalarFieldEnum | Prisma.EmailLogScalarFieldEnum[]
 }
 
 /**

@@ -17,6 +17,8 @@ interface Settings {
   smtpFrom: string | null;
   resendApiKey: string | null;
   resendFrom: string | null;
+  preReservaNotifyEmails: string | null;
+  reservaBankInfo: string | null;
 }
 
 interface Status { id: string; name: string; color: string; order: number }
@@ -253,6 +255,32 @@ export default function ConfiguracionPage() {
               </div>
             </div>
           )}
+        </section>
+
+        <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-slate-700">Reservas</h2>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Correos que reciben el aviso de pre-reserva</label>
+            <input
+              type="text"
+              value={form.preReservaNotifyEmails ?? ""}
+              onChange={(e) => setForm((f) => ({ ...f, preReservaNotifyEmails: e.target.value }))}
+              placeholder="jefatura@myv.cl, operaciones@myv.cl"
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <p className="text-xs text-slate-400 mt-1">Separados por coma. También se avisa a los usuarios con perfil Jefe(a) de ventas.</p>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Datos bancarios para la transferencia de la reserva</label>
+            <textarea
+              rows={5}
+              value={form.reservaBankInfo ?? ""}
+              onChange={(e) => setForm((f) => ({ ...f, reservaBankInfo: e.target.value }))}
+              placeholder={"Banco:\nTipo de cuenta:\nN° de cuenta:\nTitular:\nRUT:\nCorreo:"}
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <p className="text-xs text-slate-400 mt-1">Se insertan en el correo del procedimiento de reserva (variable {"{{datos_bancarios}}"}).</p>
+          </div>
         </section>
 
         <div className="flex items-center gap-3">
