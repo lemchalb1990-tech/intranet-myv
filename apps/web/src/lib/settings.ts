@@ -5,9 +5,9 @@ export async function getSettings() {
   if (!settings) {
     settings = await prisma.settings.create({
       data: {
-        platformName: "Intranet MYV",
-        primaryColor: "#475569",
-        accentColor: "#0f172a",
+        platformName: "M&V Gestión Inteligente",
+        primaryColor: "#0B55A0",
+        accentColor: "#192D50",
         emailProvider: "smtp",
       },
     });

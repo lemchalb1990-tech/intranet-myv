@@ -68,6 +68,27 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-17 — Diseño de la plataforma igual a la maqueta de la propuesta (identidad M&V)
+- **Tipo:** feature (diseño) / fix / incidente
+- **Incidente:** el VPS (`appmyv-app.0xr8dd.easypanel.host`) seguía con la versión de junio (`c7c03f8`): EasyPanel no volvió a desplegar después de los push de la fase 1, aunque GitHub Actions publicó las imágenes. Se nota porque `/api/public/settings` responde "No autorizado". Hay que hacer **Deploy** en EasyPanel y activar "Auto Deploy on Push".
+- **Qué se hizo:** la app toma el diseño de `documentos/maqueta` (resumen y PDF 2 de la propuesta):
+  - Identidad: logo M&V (de myvgestion.cl, en `public/brand/`), azul marino `#192D50`, azul `#0B55A0`, fondo `#F4F6FA`, DM Sans en títulos y Open Sans en el texto, botones redondeados en mayúsculas, línea azul bajo el título, pestañas con subrayado, chips de estado sin punto, tablas sin mayúsculas. Casi todo con estilos globales (`globals.css`, clases `app-main` / `portal-main`, `btn-brand`, `btn-outline`), así que aplica a todas las pantallas.
+  - **Login** (pantalla 01): dos columnas, marca a la izquierda, "Ingresar" con RUT o correo, clave, botón Microsoft 365 cuando está configurado.
+  - **Backoffice:** menú lateral azul marino "Gestión Hipotecaria · Backoffice" con el usuario abajo; barra superior con ruta, buscador de clientes (RUT, nombre o correo) y avisos; pantallas a todo el ancho.
+  - **Panel del administrador** (pantalla 13): indicadores (operaciones activas, clientes con portal activo, usuarios internos, documentos por revisar, correos de hoy), carga por usuario con atrasos, estado de integraciones (Microsoft 365, correo, UF diaria), pendientes de administración y últimos accesos. Los perfiles sin administración ven sus indicadores. Corrección: "Unidades por estado" contaba todas las unidades aunque el asesor solo ve las suyas.
+  - **Ficha del cliente** (pantalla 15): cabecera con iniciales, "Cliente desde", datos, acciones y fila de indicadores (departamentos, documentos aprobados, por revisar, observados, reserva).
+  - **Portal del cliente** (pantallas 05 y 07): barra "Portal del cliente" con línea azul; "Mis operaciones" con línea de avance por departamento (pasos hechos, actual y siguientes), próximo paso, fecha y % de avance, y aviso de documentos por corregir; "Mis documentos" en tabla (estado, detalle, cómo obtenerlo) con panel lateral de la guía o video y carga del archivo.
+  - Correos con cabecera azul marino; nombre por defecto de la plataforma "M&V Gestión Inteligente" (migración `20261217000000_identidad_myv`, solo si seguía el valor de fábrica).
+  - Fix: el proxy bloqueaba las imágenes de `public/` sin sesión (se agregó `/brand/` a las rutas públicas).
+- **Pendiente de la maqueta (son funciones de las fases 2 y 3):** pipeline, tareas, agenda, resumen de reunión, verificación con IA, solicitud a entidades, aprobación, entrega, reportes y auditoría; se hacen con este mismo diseño. "¿Olvidaste tu clave?" solo indica pedirla al asesor (no hay recuperación por correo).
+- **Verificación:** `tsc` sin errores; lint de `src` sin errores (los 3 errores son los `require` de `prisma/seed.js` y `create-tables.js`, que ya estaban); `next build` OK; 15 migraciones sobre PGlite; capturas de login, panel, ficha del cliente, equipo, evaluador, reservas, perfiles, portal, documentos y Estado de Situación comparadas con la maqueta.
+- **Pruebas locales:** PGlite con `--max-connections=20` evita el error "Server has closed the connection" al mezclar páginas y API. En Windows `next dev` devolvió 404 en todas las rutas API; usar `next build` + `next start`.
+
+### 2026-12-17 — Avance de la fase 1 según el PDF de fases y entregables
+- **Tipo:** docs / estado
+- **Qué se hizo:** se comparó el alcance de la fase 1 de `documentos/Fases y Entregables Plataforma MYV.pdf` con lo desarrollado. Estimación: **~85 % de la fase completa** (**~97 % del desarrollo**). Las 11 funciones de "Incluye" están programadas y en producción. Lo que falta: configurar el ingreso con Microsoft en el tenant de MYV, ajustar la pre-reserva cuando llegue el formato de MYV, operar con datos reales, grabar los videos V02–V04, dar la capacitación grabada de 1 hora y obtener la aprobación de José. Se adelantó el evaluador de crédito, que el PDF asigna a la fase 2.
+- **Commit(s):** — (sin cambios de código)
+
 ### 2026-12-14 — Evaluador de crédito con las reglas del evaluador hipotecario HTML
 - **Tipo:** feature
 - **Qué se hizo:** `/admin/evaluador` incorpora las reglas de `documentos/evaluador-hipotecario.html` manteniendo la fórmula de la planilla de MYV: tres topes de carga hipotecaria (25 % bancos conservadores, 30 % estándar, 33 % tope del mercado) con APTO / NO APTO y renta que falta; dividendos vigentes de otras propiedades; endeudamiento global 50 % con deudas de consumo (si exige más renta, manda el global); DICOM (vigente = no es sujeto de crédito; en el complemento, su renta y deudas no se consideran; aclaradas = alerta); edad + plazo ≤ 80 con plazo máximo (alerta amarilla a menos de 5 años); antigüedad laboral (dependiente 1 año, independiente/socio 2 años de boletas o balances) y bancarización < 12 meses; complemento de rentas con su propio perfil; destino Vivir/Invertir con arriendo, desembolso mensual y rentabilidad bruta; pie con bono pie, contado/upfront, cuotas y cuotón (al inicio/al final), ahorro vs contado y costo mensual mientras paga el pie; notas de la reunión; reporte imprimible con tablas (datos, complemento, operación, escenarios, alertas, notas). El modo "cuánto puede comprar con su renta" calcula el precio máximo por tope considerando consumo y dividendos vigentes. Los montos aceptan puntos de miles. Precarga desde el Estado de Situación: renta, edad, tipo de trabajador, profesional, antigüedades, consumo e hipotecarios por titular y codeudor (el codeudor se carga como complemento; los arriendos pagados no cuentan como deuda); DICOM se indica a mano. Nuevos parámetros por defecto editables por el admin: topes, endeudamiento global y edad límite (se quitó "capacidad", reemplazada por los topes). Guía de capacitación del evaluador actualizada.
@@ -440,9 +461,10 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 5. Pendientes / próximos pasos
 
+- [ ] Fase 2: retomar el desarrollo (entidades y ejecutivos, gestión del crédito por departamento, solicitud a entidades, aprobación, formalización, tareas y recordatorios, Teams, verificación con IA) con el diseño de la maqueta.
 - [ ] Decidir si `documentos/` y `.vscode/` se versionan o se ignoran.
 - [ ] Fase 1 — código completo (14-12). Para cerrarla falta: formato de pre-reserva de MYV para ajustar el informe; grabar los videos V02, V03 y V04 (OnData) y la capacitación de 1 hora; configuración de Microsoft en el tenant de MYV; datos reales (bancos, correos, contenido) y aprobación de José.
-- [ ] Fase 1 en producción: revisar el log de `start.sh` del despliegue (3 migraciones nuevas) y entrar con cada perfil.
+- [ ] **VPS desactualizado (17-12):** EasyPanel sigue con la versión de junio. Hacer Deploy en EasyPanel, activar "Auto Deploy on Push", revisar el log de `start.sh` (migraciones hasta `20261217000000_identidad_myv`) y entrar con cada perfil. Cambiar la clave `admin123` del superadministrador.
 - [ ] Fase 1: MYV debe cargar en Configuración los datos bancarios de la reserva y los correos del aviso de pre-reserva, y revisar el texto de las 4 plantillas nuevas en Notificaciones.
 - [ ] Fase 1: MYV carga sus videos y guías en Biblioteca (hoy los 38 están "sin cargar") y revisa los requisitos de 1.ª y 2.ª fase.
 - [ ] Fase 1: ingreso con Microsoft → registrar la app en Entra ID de MYV (redirect `https://<dominio>/api/auth/microsoft/callback`), pedir el consentimiento del administrador de TI y cargar `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` en EasyPanel.

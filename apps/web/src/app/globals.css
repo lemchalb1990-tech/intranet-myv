@@ -1,17 +1,179 @@
 @import "tailwindcss";
 
+/*
+ * Identidad M&V Gestión Inteligente (maqueta de la propuesta):
+ * azul marino #192D50, azul #0B55A0, fondo #F4F6FA, DM Sans en títulos y Open Sans en el texto,
+ * botones redondeados en mayúsculas y una línea azul bajo el título de cada pantalla.
+ */
+@theme {
+  --font-sans: var(--font-open-sans), "Open Sans", system-ui, sans-serif;
+  --font-heading: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --color-navy: #192d50;
+  --color-navy-700: #22385f;
+  --color-brand: #0b55a0;
+  --color-brand-600: #0a4c8f;
+  --color-brand-50: #e8f0fa;
+  --color-brand-100: #d4e3f5;
+  --color-canvas: #f4f6fa;
+  /* Los textos oscuros del sistema toman el azul marino de la marca */
+  --color-slate-800: #192d50;
+  --color-slate-900: #13233f;
+  --color-gray-50: #f4f6fa;
+}
+
 :root {
-  --background: #f8fafc;
-  --foreground: #1e293b;
+  --background: #f4f6fa;
+  --foreground: #1f2a3d;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  font-family: var(--font-sans);
 }
 
 * {
   box-sizing: border-box;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+/* Título de cada pantalla: azul marino con la línea azul de la marca debajo */
+.app-main h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+.app-main h1::after {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--color-brand);
+}
+.app-main h2 {
+  color: var(--color-navy);
+}
+.portal-main h1 {
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-navy);
+}
+
+/* Botón principal: azul de la marca, redondeado y en mayúsculas */
+.app-main button.bg-slate-800,
+.app-main a.bg-slate-800,
+.portal-main button.bg-slate-800,
+.portal-main a.bg-slate-800,
+.btn-brand {
+  background-color: var(--color-brand) !important;
+  color: #fff !important;
+  border-radius: 9999px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.app-main button.bg-slate-800:hover,
+.app-main a.bg-slate-800:hover,
+.portal-main button.bg-slate-800:hover,
+.portal-main a.bg-slate-800:hover,
+.btn-brand:hover {
+  background-color: var(--color-brand-600) !important;
+}
+
+/* Botón secundario: blanco con borde, redondeado */
+.app-main button.border-slate-200:not([role="tab"]),
+.app-main a.border-slate-200,
+.portal-main button.border-slate-200,
+.portal-main a.border-slate-200,
+.btn-outline {
+  border-radius: 9999px !important;
+  border-color: #cfd6e2 !important;
+  color: var(--color-navy) !important;
+  font-weight: 500;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Tarjetas: blancas, borde suave y esquinas redondeadas */
+.app-main .rounded-xl.border,
+.portal-main .rounded-xl.border {
+  border-color: #e3e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(25, 45, 80, 0.04);
+}
+
+/* Tablas como en la maqueta: encabezado sin mayúsculas, gris azulado */
+.app-main thead tr,
+.portal-main thead tr {
+  background: #fff !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.app-main thead th,
+.portal-main thead th {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: #5b6478;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+/* Las pantallas del backoffice usan todo el ancho, como en la maqueta */
+.app-main > div[class*="max-w-"] {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Pestañas: texto con subrayado azul en la activa (maqueta "Historial de gestiones / Correos / ...") */
+.app-main div.bg-slate-100.rounded-lg.p-1,
+.portal-main div.bg-slate-100.rounded-lg.p-1 {
+  background: transparent;
+  border-bottom: 1px solid #dfe4ec;
+  border-radius: 0;
+  padding: 0;
+  gap: 1.25rem;
+}
+.app-main div.bg-slate-100.rounded-lg.p-1 > button,
+.portal-main div.bg-slate-100.rounded-lg.p-1 > button {
+  border-radius: 0;
+  padding: 0.6rem 0.25rem;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  font-size: 0.9rem;
+  color: #5b6478;
+  box-shadow: none;
+  background: transparent;
+}
+.app-main div.bg-slate-100.rounded-lg.p-1 > button.bg-white,
+.portal-main div.bg-slate-100.rounded-lg.p-1 > button.bg-white {
+  color: var(--color-brand);
+  font-weight: 600;
+  border-bottom-color: var(--color-brand);
+}
+
+/* Campos de formulario con foco azul */
+.app-main input:focus,
+.app-main select:focus,
+.app-main textarea:focus,
+.portal-main input:focus,
+.portal-main select:focus,
+.portal-main textarea:focus {
+  --tw-ring-color: rgba(11, 85, 160, 0.25);
+  border-color: var(--color-brand);
+}
+
+@media print {
+  .app-main h1::after { display: none; }
 }
 
 /* Tiptap / ProseMirror editor styles */

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { formatRut } from "@/lib/rut";
 
 interface Client {
@@ -13,9 +14,24 @@ interface Client {
 }
 
 export default function ClientesPage() {
+  return (
+    <Suspense>
+      <ClientesList />
+    </Suspense>
+  );
+}
+
+function ClientesList() {
+  // El buscador de la barra superior llega como ?search=
+  const urlSearch = useSearchParams().get("search") ?? "";
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(urlSearch);
+  const [prevUrlSearch, setPrevUrlSearch] = useState(urlSearch);
+  if (urlSearch !== prevUrlSearch) {
+    setPrevUrlSearch(urlSearch);
+    setSearch(urlSearch);
+  }
   const [showModal, setShowModal] = useState(false);
 
   function load(q = "") {
@@ -24,10 +40,6 @@ export default function ClientesPage() {
       .then(setClients)
       .finally(() => setLoading(false));
   }
-
-  useEffect(() => {
-    load();
-  }, []);
 
   useEffect(() => {
     const t = setTimeout(() => load(search), 300);

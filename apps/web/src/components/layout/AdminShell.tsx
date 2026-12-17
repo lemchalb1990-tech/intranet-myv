@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ROLE_LABELS, type AnyRole, type Permission } from "@/lib/permissions";
@@ -16,7 +16,7 @@ const icon = (d: string) => (
 
 const navItems: NavItem[] = [
   {
-    label: "Dashboard",
+    label: "Inicio",
     href: "/admin",
     perm: "dashboard.view",
     icon: (
@@ -166,20 +166,7 @@ export default function AdminShell({ children, user, permissions }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [platformName, setPlatformName] = useState("Intranet MYV");
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [primaryColor, setPrimaryColor] = useState("#475569");
-
-  useEffect(() => {
-    fetch("/api/public/settings")
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.platformName) setPlatformName(d.platformName);
-        if (d.logoUrl) setLogoUrl(d.logoUrl);
-        if (d.primaryColor) setPrimaryColor(d.primaryColor);
-      })
-      .catch(() => {});
-  }, []);
+  const [search, setSearch] = useState("");
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -190,22 +177,36 @@ export default function AdminShell({ children, user, permissions }: Props) {
     (item) => !item.perm || [item.perm].flat().some((p) => permissions.includes(p))
   );
 
+  const initials = user.name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
+
+  const section = [...allItems]
+    .sort((x, y) => y.href.length - x.href.length)
+    .find((i) => pathname === i.href || (i.href !== "/admin" && pathname.startsWith(i.href)));
+
+  function submitSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const q = search.trim();
+    router.push(`/admin/clientes${q ? `?search=${encodeURIComponent(q)}` : ""}`);
+  }
+
   const sidebarContent = (
     <div className="flex flex-col h-full">
-      <div className="px-4 py-5 border-b border-slate-100 flex items-center gap-3" style={{ borderColor: "rgba(255,255,255,0.1)" }}>
-        {logoUrl ? (
-          <img src={logoUrl} alt={platformName} className="h-7 object-contain" />
-        ) : (
-          <div className="w-7 h-7 rounded-md bg-white/20 flex items-center justify-center flex-shrink-0">
-            <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-            </svg>
-          </div>
-        )}
-        <span className="text-white font-semibold text-sm truncate">{platformName}</span>
+      {/* Marca, como en la maqueta: isotipo M&V + Gestión Hipotecaria / Backoffice */}
+      <div className="px-5 pt-6 pb-7 flex items-center gap-3">
+        <img src="/brand/mv-isotipo-blanco.png" alt="M&V" className="h-[26px] w-auto flex-shrink-0" />
+        <div className="leading-tight">
+          <p className="font-heading font-semibold text-white text-[17px]">Gestión</p>
+          <p className="font-heading font-semibold text-white text-[17px] -mt-0.5">Hipotecaria</p>
+          <p className="text-white/60 text-[11px] mt-0.5">Backoffice</p>
+        </div>
       </div>
 
-      <nav className="flex-1 py-4 px-3 flex flex-col gap-0.5">
+      <nav className="flex-1 px-3.5 flex flex-col gap-1 overflow-y-auto">
         {allItems.map((item) => {
           const active = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
           return (
@@ -213,80 +214,88 @@ export default function AdminShell({ children, user, permissions }: Props) {
               key={item.href}
               href={item.href}
               onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
+              className={`flex items-center gap-3 pl-4 pr-3 py-2 rounded-lg text-[14px] transition-colors border-l-[3px] ${
                 active
-                  ? "bg-white/15 text-white font-medium"
-                  : "text-white/60 hover:text-white hover:bg-white/10"
+                  ? "bg-brand text-white font-semibold border-[#5aa2ec]"
+                  : "text-white/80 border-transparent hover:text-white hover:bg-white/10"
               }`}
             >
-              {item.icon}
-              {item.label}
+              <span className={active ? "text-white" : "text-white/60"}>{item.icon}</span>
+              <span className="truncate">{item.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="px-3 pb-4 border-t border-white/10 pt-3">
-        <div className="flex items-center gap-3 px-3 py-2 mb-1">
-          <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-            <span className="text-white text-xs font-medium">{user.name.charAt(0).toUpperCase()}</span>
+      <div className="mx-3.5 mt-3 border-t border-white/10 pt-4 pb-5">
+        <div className="flex items-center gap-3 px-2">
+          <div className="w-9 h-9 rounded-full bg-brand flex items-center justify-center flex-shrink-0">
+            <span className="text-white text-xs font-semibold">{initials || "?"}</span>
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-white text-xs font-medium truncate">{user.name}</p>
-            <p className="text-white/50 text-xs truncate">
-              {ROLE_LABELS[user.role as AnyRole] ?? user.role}
-            </p>
+            <p className="text-white text-[14px] font-semibold truncate">{user.name}</p>
+            <p className="text-white/60 text-xs truncate">{ROLE_LABELS[user.role as AnyRole] ?? user.role}</p>
           </div>
+          <button
+            onClick={handleLogout}
+            title="Cerrar sesión"
+            aria-label="Cerrar sesión"
+            className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+            </svg>
+          </button>
         </div>
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-white/60 hover:text-white hover:bg-white/10 transition-colors"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          Cerrar sesión
-        </button>
       </div>
     </div>
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50 print:block print:h-auto print:overflow-visible print:bg-white">
-      {/* Sidebar desktop */}
-      <aside
-        className="hidden md:flex w-56 flex-shrink-0 flex-col print:hidden"
-        style={{ backgroundColor: primaryColor }}
-      >
-        {sidebarContent}
-      </aside>
+    <div className="flex h-screen overflow-hidden bg-canvas print:block print:h-auto print:overflow-visible print:bg-white">
+      {/* Menú lateral */}
+      <aside className="hidden md:flex w-56 flex-shrink-0 flex-col bg-navy print:hidden">{sidebarContent}</aside>
 
-      {/* Sidebar mobile overlay */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-40 md:hidden">
           <div className="absolute inset-0 bg-black/40" onClick={() => setSidebarOpen(false)} />
-          <aside
-            className="relative w-56 h-full flex flex-col"
-            style={{ backgroundColor: primaryColor }}
-          >
-            {sidebarContent}
-          </aside>
+          <aside className="relative w-60 h-full flex flex-col bg-navy">{sidebarContent}</aside>
         </div>
       )}
 
-      {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden print:overflow-visible">
-        {/* Top bar mobile */}
-        <header className="md:hidden print:hidden flex items-center gap-3 px-4 py-3 bg-white border-b border-slate-200">
-          <button onClick={() => setSidebarOpen(true)} className="p-1 rounded-lg hover:bg-slate-100">
+        {/* Barra superior: buscador de clientes y avisos */}
+        <header className="print:hidden flex items-center gap-3 px-4 md:px-7 h-16 bg-white border-b border-[#e3e8f0] flex-shrink-0">
+          <button onClick={() => setSidebarOpen(true)} className="md:hidden p-1 rounded-lg hover:bg-slate-100" aria-label="Abrir menú">
             <svg className="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <span className="font-semibold text-slate-800 text-sm">{platformName}</span>
+          <img src="/brand/mv-isotipo.png" alt="M&V" className="md:hidden h-6 w-auto" />
+          <p className="hidden md:block text-[13px] text-slate-500 truncate">
+            Backoffice{section ? <> / <span className="text-navy font-medium">{section.label}</span></> : null}
+          </p>
+          <div className="flex-1" />
+          <form onSubmit={submitSearch} className="hidden sm:block w-full max-w-[300px]">
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Buscar por RUT, nombre o correo..."
+              className="w-full h-9 px-3.5 rounded-lg border border-[#dfe4ec] bg-[#f6f8fb] text-sm text-[#1f2a3d] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
+            />
+          </form>
+          <Link
+            href="/admin"
+            title="Inicio"
+            className="w-8 h-8 rounded-full bg-brand flex items-center justify-center text-white flex-shrink-0"
+          >
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm6-6V11a6 6 0 00-5-5.91V4a1 1 0 10-2 0v1.09A6 6 0 006 11v5l-2 2v1h16v-1l-2-2z" />
+            </svg>
+          </Link>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-4 md:p-6 print:overflow-visible print:p-0">
+        <main className="app-main flex-1 overflow-y-auto px-4 py-6 md:px-7 md:py-7 print:overflow-visible print:p-0">
           {children}
         </main>
       </div>

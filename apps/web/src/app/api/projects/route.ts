@@ -26,6 +26,7 @@ export async function GET(req: NextRequest) {
           orderBy: { order: "asc" },
           select: { id: true, name: true, order: true, completedAt: true },
         },
+        client: { select: { executive: { select: { name: true } } } },
       },
       orderBy: { createdAt: "desc" },
     });

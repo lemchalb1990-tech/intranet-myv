@@ -40,7 +40,7 @@ async function main() {
   await pool.query(
     `INSERT INTO "Settings" (id, "platformName", "primaryColor", "accentColor", "emailProvider", "smtpPort", "smtpSecure", "createdAt", "updatedAt")
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
-    [randomUUID(), "Intranet MYV", "#475569", "#0f172a", "smtp", 587, false, now, now]
+    [randomUUID(), "M&V Gestión Inteligente", "#0B55A0", "#192D50", "smtp", 587, false, now, now]
   );
 
   console.log("✓ Seed completado");

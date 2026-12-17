@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { DM_Sans, Open_Sans } from "next/font/google";
 import "./globals.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+// Identidad de M&V Gestión Inteligente (myvgestion.cl), igual que la maqueta de la propuesta:
+// DM Sans para títulos y Open Sans para el texto.
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans", weight: ["400", "500", "600", "700"] });
+const openSans = Open_Sans({ subsets: ["latin"], variable: "--font-open-sans" });
 
 export const metadata: Metadata = {
-  title: "Intranet MYV",
-  description: "Portal de gestión de proyectos",
+  title: "M&V Gestión Inteligente",
+  description: "Plataforma de gestión de ventas y crédito hipotecario",
+  icons: { icon: "/brand/mv-isotipo.png" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${geist.variable} h-full`}>
-      <body className="min-h-full bg-gray-50 antialiased font-[family-name:var(--font-geist)]">
-        {children}
-      </body>
+    <html lang="es" className={`${dmSans.variable} ${openSans.variable} h-full`}>
+      <body className="min-h-full antialiased">{children}</body>
     </html>
   );
 }

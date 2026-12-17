@@ -268,10 +268,10 @@ model EmailTemplate {
 
 model Settings {
   id             String   @id @default(cuid())
-  platformName   String   @default("Intranet MYV")
+  platformName   String   @default("M&V Gestión Inteligente")
   logoUrl        String?
-  primaryColor   String   @default("#475569")
-  accentColor    String   @default("#0f172a")
+  primaryColor   String   @default("#0B55A0")
+  accentColor    String   @default("#192D50")
   emailProvider  String   @default("smtp")
   smtpHost       String?
   smtpPort       Int?     @default(587)

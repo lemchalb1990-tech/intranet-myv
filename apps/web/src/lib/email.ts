@@ -90,11 +90,11 @@ export function baseTemplate(platformName: string, content: string): string {
 <head>
   <meta charset="utf-8"/>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f8fafc; margin: 0; padding: 0; }
-    .container { max-width: 560px; margin: 40px auto; background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; overflow: hidden; }
-    .header { background: #0f172a; padding: 24px 32px; }
+    body { font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6fa; margin: 0; padding: 0; }
+    .container { max-width: 560px; margin: 40px auto; background: #fff; border-radius: 14px; border: 1px solid #e3e8f0; overflow: hidden; }
+    .header { background: #192d50; padding: 24px 32px; border-bottom: 3px solid #0b55a0; }
     .header h1 { color: #fff; margin: 0; font-size: 18px; font-weight: 600; }
-    .body { padding: 32px; color: #334155; font-size: 15px; line-height: 1.6; }
+    .body { padding: 32px; color: #1f2a3d; font-size: 15px; line-height: 1.6; }
     .footer { padding: 16px 32px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #94a3b8; }
   </style>
 </head>
@@ -110,7 +110,7 @@ export function baseTemplate(platformName: string, content: string): string {
 
 async function platformName() {
   const config = await getEmailConfig();
-  return config?.platformName ?? "Intranet MYV";
+  return config?.platformName ?? "M&V Gestión Inteligente";
 }
 
 function appUrl() {

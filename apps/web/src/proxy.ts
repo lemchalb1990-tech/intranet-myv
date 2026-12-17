@@ -7,6 +7,8 @@ const PUBLIC_PATHS = [
   "/api/auth/microsoft",
   "/api/public/",
   "/estado-situacion/",
+  // Logo e imágenes de la marca (se ven en el login, antes de ingresar)
+  "/brand/",
 ];
 
 export async function proxy(request: NextRequest) {

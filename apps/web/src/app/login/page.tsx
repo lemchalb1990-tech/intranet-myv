@@ -18,9 +18,6 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [platformName, setPlatformName] = useState("Intranet MYV");
-  const [logoUrl, setLogoUrl] = useState<string | null>(null);
-  const [primaryColor, setPrimaryColor] = useState("#475569");
   const [microsoftLogin, setMicrosoftLogin] = useState(false);
 
   useEffect(() => {
@@ -36,9 +33,6 @@ export default function LoginPage() {
     fetch("/api/public/settings")
       .then((r) => r.json())
       .then((d) => {
-        if (d.platformName) setPlatformName(d.platformName);
-        if (d.logoUrl) setLogoUrl(d.logoUrl);
-        if (d.primaryColor) setPrimaryColor(d.primaryColor);
         setMicrosoftLogin(!!d.microsoftLogin);
         const code = new URLSearchParams(window.location.search).get("error");
         if (code) setError(MS_ERRORS[code] ?? "No se pudo ingresar con Microsoft.");
@@ -92,101 +86,112 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm">
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-          <div
-            className="px-8 py-6 flex flex-col items-center gap-3"
-            style={{ backgroundColor: primaryColor }}
-          >
-            {logoUrl ? (
-              <img src={logoUrl} alt={platformName} className="h-10 object-contain" />
-            ) : (
-              <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                </svg>
-              </div>
-            )}
-            <h1 className="text-white font-semibold text-lg tracking-tight">{platformName}</h1>
-          </div>
-
-          <form onSubmit={handleSubmit} className="px-8 py-6 flex flex-col gap-4">
-            <div>
-              <p className="text-slate-500 text-sm text-center mb-5">Ingresa tus credenciales para continuar</p>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-slate-700" htmlFor="identifier">
-                RUT o Email
-              </label>
-              <input
-                id="identifier"
-                type="text"
-                placeholder="12.345.678-9 o correo@ejemplo.com"
-                value={identifier}
-                onChange={handleIdentifierChange}
-                autoComplete="username"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent transition bg-white"
-                required
-              />
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-slate-700" htmlFor="password">
-                Contraseña
-              </label>
-              <input
-                id="password"
-                type="password"
-                placeholder="••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="current-password"
-                className="w-full px-3 py-2 rounded-lg border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent transition bg-white"
-                required
-              />
-            </div>
-
-            {error && (
-              <div className="bg-red-50 border border-red-100 rounded-lg px-3 py-2 text-sm text-red-600">
-                {error}
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              style={{ backgroundColor: primaryColor }}
-              className="w-full py-2.5 rounded-lg text-white text-sm font-medium transition hover:opacity-90 disabled:opacity-60 mt-1"
-            >
-              {loading ? "Iniciando sesión..." : "Ingresar"}
-            </button>
-            {microsoftLogin && (
-              <>
-                <div className="flex items-center gap-3 text-xs text-slate-400">
-                  <span className="h-px flex-1 bg-slate-200" /> o <span className="h-px flex-1 bg-slate-200" />
-                </div>
-                <a
-                  href="/api/auth/microsoft"
-                  className="w-full py-2.5 rounded-lg border border-slate-200 text-slate-700 text-sm font-medium flex items-center justify-center gap-2 hover:bg-slate-50 transition"
-                >
-                  <svg className="w-4 h-4" viewBox="0 0 21 21" aria-hidden="true">
-                    <rect x="1" y="1" width="9" height="9" fill="#f25022" />
-                    <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
-                    <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
-                    <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
-                  </svg>
-                  Ingresar con Microsoft (equipo M&amp;V)
-                </a>
-              </>
-            )}
-          </form>
+    <div className="min-h-screen grid md:grid-cols-[57%_43%] bg-white">
+      {/* Columna de marca, como en la maqueta de la propuesta */}
+      <section className="relative hidden md:flex flex-col justify-between px-20 py-16 text-white bg-[linear-gradient(160deg,#192d50_0%,#123f78_55%,#0b55a0_100%)]">
+        <div className="flex items-center gap-4">
+          <img src="/brand/mv-isotipo-blanco.png" alt="M&V" className="h-9 w-auto" />
+          <span className="font-heading font-semibold text-xl tracking-tight">M&amp;V Gestión Inteligente</span>
         </div>
-        <p className="text-center text-xs text-slate-400 mt-4">
-          ¿Problemas para ingresar? Contacta al administrador.
-        </p>
-      </div>
+        <div className="max-w-[640px] -mt-24">
+          <h1 className="font-heading font-semibold text-[2.45rem] leading-[1.18] tracking-tight">
+            Tu crédito hipotecario,
+            <br />
+            paso a paso y en un solo lugar.
+          </h1>
+          <p className="mt-6 text-lg leading-relaxed text-white/85">
+            Revisa el avance de tus operaciones, completa tu Estado de Situación, sube tus documentos y agenda
+            reuniones con tu asesor.
+          </p>
+        </div>
+        <div />
+      </section>
+
+      {/* Formulario */}
+      <section className="flex flex-col justify-center px-6 sm:px-16 lg:px-28 py-12">
+        <div className="md:hidden flex items-center gap-3 mb-10">
+          <img src="/brand/mv-isotipo.png" alt="M&V" className="h-8 w-auto" />
+          <span className="font-heading font-semibold text-navy text-lg">M&amp;V Gestión Inteligente</span>
+        </div>
+        <form onSubmit={handleSubmit} className="w-full max-w-[400px] flex flex-col">
+          <h2 className="font-heading font-semibold text-navy text-[1.65rem]">Ingresar</h2>
+          <p className="text-sm text-slate-500 mt-1 mb-7">Clientes: usa tu RUT o correo y tu clave.</p>
+
+          <label className="text-[13px] font-medium text-[#1f2a3d] mb-1.5" htmlFor="identifier">
+            RUT o correo
+          </label>
+          <input
+            id="identifier"
+            type="text"
+            placeholder="12.345.678-5"
+            value={identifier}
+            onChange={handleIdentifierChange}
+            autoComplete="username"
+            className="w-full h-[38px] px-3 rounded-lg border border-[#cfd6e2] text-[15px] text-[#1f2a3d] focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand transition bg-white"
+            required
+          />
+
+          <label className="text-[13px] font-medium text-[#1f2a3d] mb-1.5 mt-5" htmlFor="password">
+            Clave
+          </label>
+          <input
+            id="password"
+            type="password"
+            placeholder="••••••••••"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="current-password"
+            className="w-full h-[38px] px-3 rounded-lg border border-[#cfd6e2] text-[15px] text-[#1f2a3d] focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand transition bg-white"
+            required
+          />
+          <p className="text-right mt-2.5">
+            <button
+              type="button"
+              onClick={() => setError("Pide a tu asesor o al administrador que te asigne una clave nueva.")}
+              className="text-[13px] font-semibold text-brand hover:underline"
+            >
+              ¿Olvidaste tu clave?
+            </button>
+          </p>
+
+          {error && (
+            <div className="mt-4 bg-red-50 border border-red-100 rounded-lg px-3 py-2 text-sm text-red-600">{error}</div>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="btn-brand mt-6 w-full h-[42px] rounded-full text-[13px] font-semibold uppercase tracking-wide transition disabled:opacity-60"
+          >
+            {loading ? "Ingresando..." : "Ingresar"}
+          </button>
+
+          <div className="flex items-center gap-3 text-xs text-slate-400 my-7">
+            <span className="h-px flex-1 bg-slate-200" /> Equipo MYV <span className="h-px flex-1 bg-slate-200" />
+          </div>
+          {microsoftLogin ? (
+            <a
+              href="/api/auth/microsoft"
+              className="w-full h-[42px] rounded-full border border-[#cfd6e2] text-navy text-sm font-medium flex items-center justify-center gap-2 hover:bg-slate-50 transition"
+            >
+              <svg className="w-3.5 h-3.5" viewBox="0 0 21 21" aria-hidden="true">
+                <rect x="1" y="1" width="9" height="9" fill="#f25022" />
+                <rect x="11" y="1" width="9" height="9" fill="#7fba00" />
+                <rect x="1" y="11" width="9" height="9" fill="#00a4ef" />
+                <rect x="11" y="11" width="9" height="9" fill="#ffb900" />
+              </svg>
+              Ingresar con Microsoft 365
+            </a>
+          ) : (
+            <p className="text-center text-[13px] text-slate-500">
+              El equipo ingresa con su correo y clave. El ingreso con Microsoft 365 se habilita al configurarlo.
+            </p>
+          )}
+          <p className="text-center text-xs text-slate-500 mt-6 leading-relaxed">
+            ¿Es tu primera vez? Usa el link de bienvenida que te enviamos por correo para crear tu clave.
+          </p>
+        </form>
+      </section>
     </div>
   );
 }

@@ -6,14 +6,9 @@ interface BadgeProps {
 export default function Badge({ color, label }: BadgeProps) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border"
-      style={{
-        backgroundColor: color + "22",
-        borderColor: color + "44",
-        color: darkenColor(color),
-      }}
+      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap"
+      style={{ backgroundColor: color + "26", color: darkenColor(color) }}
     >
-      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
       {label}
     </span>
   );
@@ -29,9 +24,9 @@ function darkenColor(hex: string): string {
 export function DocumentStatusBadge({ status }: { status: string }) {
   const map: Record<string, { label: string; color: string }> = {
     PENDING: { label: "Pendiente", color: "#94a3b8" },
-    UPLOADED: { label: "Recibido", color: "#60a5fa" },
-    APPROVED: { label: "Aprobado", color: "#4ade80" },
-    REJECTED: { label: "Observado", color: "#fb923c" },
+    UPLOADED: { label: "Recibido", color: "#3b82f6" },
+    APPROVED: { label: "Aprobado", color: "#22c55e" },
+    REJECTED: { label: "Observado", color: "#f59e0b" },
   };
   const { label, color } = map[status] ?? { label: status, color: "#94a3b8" };
   return <Badge color={color} label={label} />;

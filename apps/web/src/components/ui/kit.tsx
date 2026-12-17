@@ -4,12 +4,12 @@
 import { useEffect } from "react";
 
 export const inputCls =
-  "w-full px-3 py-2 border border-slate-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-300 disabled:bg-slate-50 disabled:text-slate-500";
+  "w-full px-3 py-2 border border-[#cfd6e2] rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand disabled:bg-slate-50 disabled:text-slate-500";
 
 export function Spinner({ className = "h-32" }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center ${className}`}>
-      <div className="w-5 h-5 border-2 border-slate-300 border-t-slate-600 rounded-full animate-spin" />
+      <div className="w-5 h-5 border-2 border-brand-100 border-t-brand rounded-full animate-spin" />
     </div>
   );
 }
@@ -54,12 +54,12 @@ export function Card({ title, actions, children, className = "" }: {
   return (
     <section className={`bg-white rounded-xl border border-slate-200 ${className}`}>
       {(title || actions) && (
-        <div className="flex items-center justify-between gap-2 px-5 py-3 border-b border-slate-100">
-          {title && <h2 className="font-semibold text-slate-800 text-sm">{title}</h2>}
+        <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-3">
+          {title && <h2 className="font-heading font-semibold text-navy text-base">{title}</h2>}
           {actions}
         </div>
       )}
-      <div className="p-5">{children}</div>
+      <div className={title || actions ? "px-5 pb-5 pt-1" : "p-5"}>{children}</div>
     </section>
   );
 }
@@ -85,16 +85,16 @@ export function Btn({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "secondary" | "danger" | "ghost" }) {
   const styles = {
-    primary: "bg-slate-800 text-white hover:bg-slate-700",
-    secondary: "border border-slate-200 text-slate-700 bg-white hover:bg-slate-50",
-    danger: "border border-red-200 text-red-600 bg-white hover:bg-red-50",
+    primary: "btn-brand",
+    secondary: "btn-outline border border-slate-200 bg-white hover:bg-slate-50",
+    danger: "rounded-full border border-red-200 text-red-600 bg-white hover:bg-red-50 px-4",
     ghost: "text-slate-600 hover:bg-slate-100",
   }[variant];
   return (
     <button
       type="button"
       {...props}
-      className={`inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm transition disabled:opacity-60 ${styles} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm transition disabled:opacity-60 whitespace-nowrap ${styles} ${className}`}
     />
   );
 }
@@ -105,10 +105,10 @@ export function LinkBtn({ href, children, variant = "secondary" }: {
   variant?: "primary" | "secondary";
 }) {
   const styles = variant === "primary"
-    ? "bg-slate-800 text-white hover:bg-slate-700"
-    : "border border-slate-200 text-slate-700 bg-white hover:bg-slate-50";
+    ? "btn-brand"
+    : "btn-outline border border-slate-200 bg-white hover:bg-slate-50";
   return (
-    <a href={href} className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition ${styles}`}>
+    <a href={href} className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition whitespace-nowrap ${styles}`}>
       {children}
     </a>
   );
@@ -126,10 +126,9 @@ export function Alert({ kind = "error", children }: { kind?: "error" | "ok" | "i
 export function Pill({ color, children }: { color: string; children: React.ReactNode }) {
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium whitespace-nowrap"
-      style={{ backgroundColor: `${color}22`, color }}
+      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap"
+      style={{ backgroundColor: `${color}1f`, color: `color-mix(in srgb, ${color} 70%, #192d50)` }}
     >
-      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: color }} />
       {children}
     </span>
   );
@@ -151,7 +150,7 @@ export function Modal({ title, onClose, children, wide = false }: {
       <div className="absolute inset-0 bg-black/30" onClick={onClose} />
       <div className={`relative bg-white rounded-xl border border-slate-200 shadow-lg w-full ${wide ? "max-w-3xl" : "max-w-md"} max-h-[90vh] flex flex-col`}>
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-          <h2 className="font-semibold text-slate-800">{title}</h2>
+          <h2 className="font-heading font-semibold text-navy text-lg">{title}</h2>
           <button onClick={onClose} className="p-1 rounded-lg hover:bg-slate-100 text-slate-400" aria-label="Cerrar">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

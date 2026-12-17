@@ -25,6 +25,7 @@ interface ClientDetail {
     reserva: { id: string; status: keyof typeof RESERVATION_STATUS } | null;
   }[];
   buyerProfile: keyof typeof BUYER_PROFILE_LABELS | null;
+  createdAt?: string;
   documents: {
     id: string; title: string; status: string; requestNote: string | null;
     reviewNote: string | null; fileName: string | null; fileUrl: string | null;
@@ -120,82 +121,92 @@ export default function ClientDetailPage() {
 
   if (!client) return <p className="text-slate-500">Cliente no encontrado.</p>;
 
+  const requested = client.documents.filter((d) => d.kind !== "SHARED");
+  const aprobados = requested.filter((d) => d.status === "APPROVED").length;
+  const porRevisar = requested.filter((d) => d.status === "UPLOADED").length;
+  const observados = requested.filter((d) => d.status === "REJECTED").length;
+  const reservadas = client.projects.filter((p) => p.reserva?.status === "RESERVADA").length;
+  const initials = client.user.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
+  const desde = client.createdAt ? new Date(client.createdAt) : null;
+  const tiles: { label: string; value: string; tone?: "alert" | "ok" }[] = [
+    { label: "Departamentos", value: `${client.projects.length} en proceso` },
+    { label: "Documentos", value: `${aprobados} de ${requested.length} aprobados` },
+    { label: "Por revisar", value: `${porRevisar}`, tone: porRevisar > 0 ? "alert" : undefined },
+    { label: "Observados", value: `${observados}`, tone: observados > 0 ? "alert" : undefined },
+    { label: "Reserva", value: reservadas > 0 ? `${reservadas} reservada${reservadas > 1 ? "s" : ""}` : "Sin reservar", tone: reservadas > 0 ? "ok" : undefined },
+  ];
+
   return (
     <div className="max-w-4xl mx-auto space-y-5">
-      <div className="flex items-center gap-2">
-        <Link href="/admin/clientes" className="text-slate-400 hover:text-slate-600 transition">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 19l-7-7 7-7" />
-          </svg>
-        </Link>
-        <h1 className="text-xl font-semibold text-slate-800">{client.user.name}</h1>
-        {!client.user.isActive && <span className="text-xs text-red-500 bg-red-50 px-2 py-0.5 rounded-full">Inactivo</span>}
+      <div>
+        <p className="text-[13px] text-slate-500">
+          <Link href="/admin/clientes" className="hover:text-brand">Clientes</Link> / {formatRut(client.user.rut)}
+        </p>
+        <h1>{client.user.name}</h1>
       </div>
 
-      {/* Ficha cliente */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
-          <div>
-            <p className="text-xs text-slate-400 mb-1">RUT</p>
-            <p className="font-medium text-slate-800">{formatRut(client.user.rut)}</p>
-          </div>
-          <div>
-            <p className="text-xs text-slate-400 mb-1">Email</p>
-            <p className="font-medium text-slate-800">{client.user.email}</p>
-          </div>
-          <div>
-            <p className="text-xs text-slate-400 mb-1">Teléfono</p>
-            <p className="font-medium text-slate-800">{client.phone ?? "—"}</p>
-          </div>
-          <div>
-            <p className="text-xs text-slate-400 mb-1">Asesor asignado</p>
-            <p className="font-medium text-slate-800">{client.executive?.name ?? "—"}</p>
-          </div>
-          <div>
-            <p className="text-xs text-slate-400 mb-1">Perfil del comprador</p>
-            <p className="font-medium text-slate-800">{client.buyerProfile ? BUYER_PROFILE_LABELS[client.buyerProfile] : "Sin definir"}</p>
-          </div>
+      {/* Ficha del cliente, como en la maqueta */}
+      <div className="bg-white rounded-xl border px-5 py-5 flex flex-wrap items-center gap-5">
+        <div className="w-12 h-12 rounded-full bg-brand flex items-center justify-center flex-shrink-0">
+          <span className="text-white text-sm font-semibold">{initials}</span>
         </div>
-        <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-slate-100">
-          <Link
-            href={`/admin/clientes/${id}/estado-situacion`}
-            className="text-xs text-white bg-slate-800 hover:bg-slate-700 transition px-3 py-1.5 rounded-lg"
-          >
-            Estado de Situación
-          </Link>
-          {can("reservations.manage") && (
-            <Link
-              href={`/admin/reservas/nueva?clientId=${id}`}
-              className="text-xs text-slate-700 border border-slate-200 hover:bg-slate-50 transition px-3 py-1.5 rounded-lg"
-            >
-              Nueva pre-reserva
-            </Link>
-          )}
+        <div className="flex-1 min-w-[260px]">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-heading font-semibold text-navy text-lg">{client.user.name}</p>
+            {desde && (
+              <span className="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand text-xs font-semibold">
+                Cliente desde {String(desde.getMonth() + 1).padStart(2, "0")}-{desde.getFullYear()}
+              </span>
+            )}
+            {!client.user.isActive && <span className="text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full font-semibold">Inactivo</span>}
+          </div>
+          <p className="text-[13px] text-slate-500 mt-0.5">
+            RUT {formatRut(client.user.rut)} · {client.user.email}{client.phone ? ` · ${client.phone}` : ""}
+          </p>
+          <p className="text-[13px] text-slate-500">
+            {client.buyerProfile ? BUYER_PROFILE_LABELS[client.buyerProfile] : "Perfil del comprador sin definir"}
+            {" · "}Asesor: <span className="text-navy font-medium">{client.executive?.name ?? "sin asignar"}</span>
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
           {can("documents.request") && (
-            <button
-              onClick={() => setShowShareModal(true)}
-              className="text-xs text-slate-700 border border-slate-200 hover:bg-slate-50 transition px-3 py-1.5 rounded-lg"
-            >
+            <button onClick={() => setShowShareModal(true)} className="btn-outline border bg-white h-9 text-[13px] hover:bg-slate-50">
               Compartir promesa / oferta
             </button>
           )}
+          {can("reservations.manage") && (
+            <Link href={`/admin/reservas/nueva?clientId=${id}`} className="btn-outline inline-flex items-center border bg-white h-9 text-[13px] hover:bg-slate-50">
+              Nueva pre-reserva
+            </Link>
+          )}
           {can("clients.edit") && (
-            <button
-              onClick={() => setShowEditModal(true)}
-              className="text-xs text-slate-600 hover:text-slate-800 transition px-3 py-1.5 rounded-lg hover:bg-slate-100"
-            >
-              Editar cliente
+            <button onClick={() => setShowEditModal(true)} className="btn-outline border bg-white h-9 text-[13px] hover:bg-slate-50">
+              Editar
             </button>
           )}
+          <Link href={`/admin/clientes/${id}/estado-situacion`} className="btn-brand inline-flex items-center h-9">
+            Estado de Situación
+          </Link>
           {can("clients.delete") && (
             <button
               onClick={() => setShowDeleteModal(true)}
-              className="text-xs text-red-500 hover:text-red-700 transition px-3 py-1.5 rounded-lg hover:bg-red-50"
+              className="text-[13px] text-red-600 hover:text-red-700 px-2 py-1.5 rounded-lg hover:bg-red-50"
             >
-              Eliminar cliente
+              Eliminar
             </button>
           )}
         </div>
+      </div>
+
+      <div className="grid gap-3 grid-cols-2 md:grid-cols-5">
+        {tiles.map((t) => (
+          <div key={t.label} className="bg-white rounded-xl border px-4 py-3">
+            <p className="text-xs text-slate-500">{t.label}</p>
+            <p className={`font-heading font-semibold text-[16px] ${t.tone === "alert" ? "text-red-700" : t.tone === "ok" ? "text-emerald-700" : "text-navy"}`}>
+              {t.value}
+            </p>
+          </div>
+        ))}
       </div>
 
       {/* Tabs */}
