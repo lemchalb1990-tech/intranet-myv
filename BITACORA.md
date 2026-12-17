@@ -490,6 +490,7 @@ Formato de cada entrada (la más reciente arriba):
 
 | Fecha | Versión / commit | Entorno | Resultado | Notas |
 |---|---|---|---|---|
+| 2026-12-17 | `dee7f40` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m19s) | Diseño de la maqueta; 1 migración nueva. **El VPS seguía con `c7c03f8` (junio): hacer Deploy en EasyPanel** |
 | 2026-12-14 | `e5e7737` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m33s) | Evaluador con reglas del HTML (topes, DICOM, edad, complemento, inversión, pie en cuotas); sin migraciones |
 | 2026-12-14 | `b2e56a0` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m40s) | Plantillas de solicitud de documentos y reserva a la inmobiliaria; 1 migración nueva |
 | 2026-12-13 | `fee06e0` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m5s) | Evaluador de crédito y capacitación; 1 migración nueva. Confirmar en EasyPanel |
