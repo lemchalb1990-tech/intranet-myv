@@ -68,6 +68,11 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Inicio: título igual a las demás vistas y fecha de la UF
+- **Tipo:** diseño
+- Se quitó la línea "Inicio · nombre del usuario" sobre "Panel del administrador"; el título queda a la misma altura y con el mismo estilo que el resto de las vistas.
+- Estado de integraciones: la UF diaria indica la fecha del valor (ej.: "$ 41.566,06 · 17-12-2026").
+
 ### 2026-12-18 — Firma: "Desarrollado por ondatasolution.com"
 - **Tipo:** texto
 - La firma de todas las pantallas (login, backoffice y portal) dice ahora "Desarrollado por" en vez de "Elaborado por" (`src/components/ui/Credit.tsx`).

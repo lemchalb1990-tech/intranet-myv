@@ -147,7 +147,9 @@ export async function GET() {
       integraciones: [
         { name: "Microsoft 365", ok: microsoftOk, detail: microsoftOk ? "Ingreso del equipo activo" : "Pendiente de configurar" },
         { name: "Correo", ok: correoOk, detail: correoOk ? (settings?.emailProvider === "resend" ? "Resend" : "SMTP") : "Sin proveedor" },
-        { name: "UF diaria", ok: !!uf, detail: uf ? `$ ${uf.valor.toLocaleString("es-CL", { minimumFractionDigits: 2 })}` : "Sin conexión con mindicador.cl" },
+        { name: "UF diaria", ok: !!uf, detail: uf
+          ? `$ ${uf.valor.toLocaleString("es-CL", { minimumFractionDigits: 2 })} · ${new Date(uf.fecha).toLocaleDateString("es-CL", { timeZone: "America/Santiago", day: "2-digit", month: "2-digit", year: "numeric" })}`
+          : "Sin conexión con mindicador.cl" },
       ],
       pendientes,
       accesos: accesos.map((a) => ({

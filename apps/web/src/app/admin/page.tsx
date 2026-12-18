@@ -66,11 +66,9 @@ function when(iso: string) {
 
 export default function AdminDashboard() {
   const [data, setData] = useState<DashboardData | null>(null);
-  const [userName, setUserName] = useState("");
 
   useEffect(() => {
     fetch("/api/dashboard").then((r) => r.json()).then(setData).catch(() => {});
-    fetch("/api/auth/me").then((r) => r.json()).then((u) => setUserName(u.name ?? "")).catch(() => {});
   }, []);
 
   if (!data) {
@@ -87,7 +85,6 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-5">
       <div>
-        <p className="text-[13px] text-slate-500">Inicio{userName ? ` · ${userName}` : ""}</p>
         <h1>{a ? "Panel del administrador" : "Mi panel"}</h1>
       </div>
 
