@@ -112,6 +112,8 @@ model User {
   activatedAt         DateTime?
   // Avisos por correo: "ALL" (todos) o "IMPORTANT" (solo lo importante).
   notifyPreference    String    @default("ALL")
+  /// Avisos que eligió el cliente en "Mi perfil" ({ avance, documentos, reuniones, novedades }).
+  notifyPrefs         Json?
 
   client             Client?
   accessLogs         AccessLog[]
@@ -129,6 +131,7 @@ model Client {
   userId      String     @unique
   user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   phone       String?
+  address     String?
   executiveId String?
   executive   User?      @relation("ExecutiveClients", fields: [executiveId], references: [id])
   buyerProfile BuyerProfile?

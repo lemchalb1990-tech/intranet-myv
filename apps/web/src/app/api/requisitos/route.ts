@@ -7,7 +7,7 @@ export async function GET() {
   const guard = await requireStaff();
   if (!guard.ok) return guard.response;
   const reqs = await prisma.requirementTemplate.findMany({
-    include: { content: { select: { id: true, code: true, title: true } } },
+    include: { content: { select: { id: true, code: true, title: true, type: true } } },
     orderBy: [{ phase: "asc" }, { order: "asc" }],
   });
   return NextResponse.json(reqs);

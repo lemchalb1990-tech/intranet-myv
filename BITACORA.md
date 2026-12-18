@@ -68,6 +68,15 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 · feat · Vistas faltantes de la propuesta (maquetas 08, 09, 23, 24, 26, 27)
+- **Mi perfil del cliente** (`/portal/perfil`, maqueta 09): datos de contacto (nombre y RUT bloqueados; correo, celular y dirección editables), avisos con interruptores (guardados en `User.notifyPrefs`), cambio de clave pidiendo la actual (cierra las otras sesiones), "Cerrar todas" las sesiones, Mi equipo MYV, consentimiento Ley 19.628 y "Descargar mis datos" (JSON). APIs `api/portal/{perfil,clave,sesiones,mis-datos}`; helper `lib/portal-client.ts`. Migración `20261218050000_perfil_cliente` (`Client.address`, `User.notifyPrefs`).
+- **Agendar reunión** (`/portal/reunion`, maqueta 08): semana lun–vie con bloques de 30 min (9–12 y 15–17 h, hora de Chile), ocupados según las tareas abiertas del asesor, sin feriados fijos ni horarios pasados. Al solicitar se crea una tarea "Reunión con …" para el asesor con recordatorio 1 h antes y se le envía correo (`MEETING_REQUEST`). `lib/reuniones.ts`, `api/portal/reuniones`.
+- **Bandeja de correos** (`/admin/correos`, maqueta 23): enviados con búsqueda, filtros por origen y estado, pills de colores y vista previa del correo (iframe aislado). Recibidos/Programados quedan para la conexión con Microsoft 365. APIs `api/correos` y `api/correos/[id]` (respetan el alcance de clientes).
+- **Reportes e indicadores** (`/admin/reportes`, maqueta 24): por mes, KPIs (operaciones nuevas vs mes anterior, escrituras, tiempo promedio, SLA vencidos, correos automáticos), días promedio por etapa con cuello de botella en rojo, embudo, documentos del mes y productividad por usuario; exportación CSV para Excel. `api/reportes`.
+- **Listas de documentos por perfil** (`/admin/requisitos`, maqueta 26): perfiles a la izquierda, tabla con fase/entrega, pill de guía o video e interruptor Activo; panel "Solicitar documentos a un cliente" (unidad, fase, documentos adicionales, aviso por correo, "Reenviar pendientes"). `api/projects/[id]/requisitos` acepta `extra` y `resend`.
+- **Configuración** (maqueta 27): menú de secciones a la izquierda (enlaces a usuarios, perfiles, plantillas, listas y anclas internas), motivos de reunión y tarjetas de integraciones con su estado real.
+- Menú: grupo "Seguimiento" (Bandeja de correos, Reportes); "Requisitos" pasa a "Listas de documentos"; portal con "Agendar reunión" y "Mi perfil".
+
 ### 2026-12-18 — Inicio del asesor/gestor y SLA vencidos (maquetas 11 y 13)
 - **Tipo:** funcionalidad / diseño
 - **Inicio del asesor o gestor (maqueta 11):** título "Inicio del asesor · Buenos días, Nombre" (saludo según la hora de Chile); indicadores Mis operaciones activas, Tareas atrasadas (de N abiertas), Documentos por revisar y Correos enviados hoy (automáticos · manuales); "Mis tareas" con borde y etiqueta Atrasada (rojo) / Hoy (ámbar) / Mañana / fecha; "Actividad reciente" con cambios del Estado de Situación, documentos subidos y correos de sus clientes. `GET /api/dashboard` devuelve `mine` para el equipo que no es administrador.

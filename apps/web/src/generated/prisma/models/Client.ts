@@ -28,6 +28,7 @@ export type ClientMinAggregateOutputType = {
   id: string | null
   userId: string | null
   phone: string | null
+  address: string | null
   executiveId: string | null
   buyerProfile: $Enums.BuyerProfile | null
   createdAt: Date | null
@@ -38,6 +39,7 @@ export type ClientMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   phone: string | null
+  address: string | null
   executiveId: string | null
   buyerProfile: $Enums.BuyerProfile | null
   createdAt: Date | null
@@ -48,6 +50,7 @@ export type ClientCountAggregateOutputType = {
   id: number
   userId: number
   phone: number
+  address: number
   executiveId: number
   buyerProfile: number
   createdAt: number
@@ -60,6 +63,7 @@ export type ClientMinAggregateInputType = {
   id?: true
   userId?: true
   phone?: true
+  address?: true
   executiveId?: true
   buyerProfile?: true
   createdAt?: true
@@ -70,6 +74,7 @@ export type ClientMaxAggregateInputType = {
   id?: true
   userId?: true
   phone?: true
+  address?: true
   executiveId?: true
   buyerProfile?: true
   createdAt?: true
@@ -80,6 +85,7 @@ export type ClientCountAggregateInputType = {
   id?: true
   userId?: true
   phone?: true
+  address?: true
   executiveId?: true
   buyerProfile?: true
   createdAt?: true
@@ -163,6 +169,7 @@ export type ClientGroupByOutputType = {
   id: string
   userId: string
   phone: string | null
+  address: string | null
   executiveId: string | null
   buyerProfile: $Enums.BuyerProfile | null
   createdAt: Date
@@ -194,6 +201,7 @@ export type ClientWhereInput = {
   id?: Prisma.StringFilter<"Client"> | string
   userId?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  address?: Prisma.StringNullableFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableFilter<"Client"> | string | null
   buyerProfile?: Prisma.EnumBuyerProfileNullableFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -211,6 +219,7 @@ export type ClientOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
   executiveId?: Prisma.SortOrderInput | Prisma.SortOrder
   buyerProfile?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -231,6 +240,7 @@ export type ClientWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ClientWhereInput[]
   NOT?: Prisma.ClientWhereInput | Prisma.ClientWhereInput[]
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  address?: Prisma.StringNullableFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableFilter<"Client"> | string | null
   buyerProfile?: Prisma.EnumBuyerProfileNullableFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -248,6 +258,7 @@ export type ClientOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
   executiveId?: Prisma.SortOrderInput | Prisma.SortOrder
   buyerProfile?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -264,6 +275,7 @@ export type ClientScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Client"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Client"> | string
   phone?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
+  address?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableWithAggregatesFilter<"Client"> | string | null
   buyerProfile?: Prisma.EnumBuyerProfileNullableWithAggregatesFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Client"> | Date | string
@@ -273,6 +285,7 @@ export type ClientScalarWhereWithAggregatesInput = {
 export type ClientCreateInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -289,6 +302,7 @@ export type ClientUncheckedCreateInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -303,6 +317,7 @@ export type ClientUncheckedCreateInput = {
 export type ClientUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -319,6 +334,7 @@ export type ClientUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -334,6 +350,7 @@ export type ClientCreateManyInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -343,6 +360,7 @@ export type ClientCreateManyInput = {
 export type ClientUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,6 +370,7 @@ export type ClientUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -377,6 +396,7 @@ export type ClientCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   executiveId?: Prisma.SortOrder
   buyerProfile?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -387,6 +407,7 @@ export type ClientMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   executiveId?: Prisma.SortOrder
   buyerProfile?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -397,6 +418,7 @@ export type ClientMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   phone?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   executiveId?: Prisma.SortOrder
   buyerProfile?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -565,6 +587,7 @@ export type ClientUpdateOneWithoutTasksNestedInput = {
 export type ClientCreateWithoutUserInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -579,6 +602,7 @@ export type ClientCreateWithoutUserInput = {
 export type ClientUncheckedCreateWithoutUserInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -598,6 +622,7 @@ export type ClientCreateOrConnectWithoutUserInput = {
 export type ClientCreateWithoutExecutiveInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -613,6 +638,7 @@ export type ClientUncheckedCreateWithoutExecutiveInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -647,6 +673,7 @@ export type ClientUpdateToOneWithWhereWithoutUserInput = {
 export type ClientUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -661,6 +688,7 @@ export type ClientUpdateWithoutUserInput = {
 export type ClientUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -695,6 +723,7 @@ export type ClientScalarWhereInput = {
   id?: Prisma.StringFilter<"Client"> | string
   userId?: Prisma.StringFilter<"Client"> | string
   phone?: Prisma.StringNullableFilter<"Client"> | string | null
+  address?: Prisma.StringNullableFilter<"Client"> | string | null
   executiveId?: Prisma.StringNullableFilter<"Client"> | string | null
   buyerProfile?: Prisma.EnumBuyerProfileNullableFilter<"Client"> | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFilter<"Client"> | Date | string
@@ -704,6 +733,7 @@ export type ClientScalarWhereInput = {
 export type ClientCreateWithoutProjectsInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -719,6 +749,7 @@ export type ClientUncheckedCreateWithoutProjectsInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -748,6 +779,7 @@ export type ClientUpdateToOneWithWhereWithoutProjectsInput = {
 export type ClientUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -763,6 +795,7 @@ export type ClientUncheckedUpdateWithoutProjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -776,6 +809,7 @@ export type ClientUncheckedUpdateWithoutProjectsInput = {
 export type ClientCreateWithoutDocumentsInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -791,6 +825,7 @@ export type ClientUncheckedCreateWithoutDocumentsInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -820,6 +855,7 @@ export type ClientUpdateToOneWithWhereWithoutDocumentsInput = {
 export type ClientUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -835,6 +871,7 @@ export type ClientUncheckedUpdateWithoutDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -848,6 +885,7 @@ export type ClientUncheckedUpdateWithoutDocumentsInput = {
 export type ClientCreateWithoutEstadoSituacionInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -863,6 +901,7 @@ export type ClientUncheckedCreateWithoutEstadoSituacionInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -892,6 +931,7 @@ export type ClientUpdateToOneWithWhereWithoutEstadoSituacionInput = {
 export type ClientUpdateWithoutEstadoSituacionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -907,6 +947,7 @@ export type ClientUncheckedUpdateWithoutEstadoSituacionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -920,6 +961,7 @@ export type ClientUncheckedUpdateWithoutEstadoSituacionInput = {
 export type ClientCreateWithoutEmailLogsInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -935,6 +977,7 @@ export type ClientUncheckedCreateWithoutEmailLogsInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -964,6 +1007,7 @@ export type ClientUpdateToOneWithWhereWithoutEmailLogsInput = {
 export type ClientUpdateWithoutEmailLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -979,6 +1023,7 @@ export type ClientUncheckedUpdateWithoutEmailLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -992,6 +1037,7 @@ export type ClientUncheckedUpdateWithoutEmailLogsInput = {
 export type ClientCreateWithoutTasksInput = {
   id?: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1007,6 +1053,7 @@ export type ClientUncheckedCreateWithoutTasksInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   executiveId?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
@@ -1036,6 +1083,7 @@ export type ClientUpdateToOneWithWhereWithoutTasksInput = {
 export type ClientUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1051,6 +1099,7 @@ export type ClientUncheckedUpdateWithoutTasksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   executiveId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1065,6 +1114,7 @@ export type ClientCreateManyExecutiveInput = {
   id?: string
   userId: string
   phone?: string | null
+  address?: string | null
   buyerProfile?: $Enums.BuyerProfile | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1073,6 +1123,7 @@ export type ClientCreateManyExecutiveInput = {
 export type ClientUpdateWithoutExecutiveInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1088,6 +1139,7 @@ export type ClientUncheckedUpdateWithoutExecutiveInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1102,6 +1154,7 @@ export type ClientUncheckedUpdateManyWithoutExecutiveInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   buyerProfile?: Prisma.NullableEnumBuyerProfileFieldUpdateOperationsInput | $Enums.BuyerProfile | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1169,6 +1222,7 @@ export type ClientSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   userId?: boolean
   phone?: boolean
+  address?: boolean
   executiveId?: boolean
   buyerProfile?: boolean
   createdAt?: boolean
@@ -1187,6 +1241,7 @@ export type ClientSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   userId?: boolean
   phone?: boolean
+  address?: boolean
   executiveId?: boolean
   buyerProfile?: boolean
   createdAt?: boolean
@@ -1199,6 +1254,7 @@ export type ClientSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   userId?: boolean
   phone?: boolean
+  address?: boolean
   executiveId?: boolean
   buyerProfile?: boolean
   createdAt?: boolean
@@ -1211,13 +1267,14 @@ export type ClientSelectScalar = {
   id?: boolean
   userId?: boolean
   phone?: boolean
+  address?: boolean
   executiveId?: boolean
   buyerProfile?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phone" | "executiveId" | "buyerProfile" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
+export type ClientOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "phone" | "address" | "executiveId" | "buyerProfile" | "createdAt" | "updatedAt", ExtArgs["result"]["client"]>
 export type ClientInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   executive?: boolean | Prisma.Client$executiveArgs<ExtArgs>
@@ -1252,6 +1309,7 @@ export type $ClientPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: string
     userId: string
     phone: string | null
+    address: string | null
     executiveId: string | null
     buyerProfile: $Enums.BuyerProfile | null
     createdAt: Date
@@ -1689,6 +1747,7 @@ export interface ClientFieldRefs {
   readonly id: Prisma.FieldRef<"Client", 'String'>
   readonly userId: Prisma.FieldRef<"Client", 'String'>
   readonly phone: Prisma.FieldRef<"Client", 'String'>
+  readonly address: Prisma.FieldRef<"Client", 'String'>
   readonly executiveId: Prisma.FieldRef<"Client", 'String'>
   readonly buyerProfile: Prisma.FieldRef<"Client", 'BuyerProfile'>
   readonly createdAt: Prisma.FieldRef<"Client", 'DateTime'>

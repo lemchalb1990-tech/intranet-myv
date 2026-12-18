@@ -445,3 +445,23 @@ export async function sendEstadoInvitationEmail(
 ${data.asesor ? `<p style="margin-top:22px">Saludos,<br/><strong>${escapeHtml(data.asesor)}</strong><br/>${escapeHtml(platform)}</p>` : `<p style="margin-top:22px">Saludos,<br/><strong>Equipo ${escapeHtml(platform)}</strong></p>`}`;
   await sendEmail(to, `Completa tu Estado de Situación — ${platform}`, baseTemplate(platform, body), { kind: "ESTADO_INVITACION", ...meta });
 }
+
+/** Aviso al asesor: un cliente pidió una reunión desde el portal. */
+export async function sendMeetingRequestEmail(
+  to: string,
+  data: { asesor: string; cliente: string; motivo: string; cuando: string; unidad?: string | null; clientId: string },
+  meta: EmailMeta = {}
+) {
+  const platform = await platformName();
+  const url = `${appUrl()}/admin/clientes/${data.clientId}`;
+  const body = `<p style="font-size:17px;color:#192d50;margin:0 0 12px">Hola <strong>${escapeHtml(data.asesor.split(/\s+/)[0])}</strong>,</p>
+<p><strong>${escapeHtml(data.cliente)}</strong> solicitó una reunión desde su portal.</p>
+<table style="border-collapse:collapse;margin:14px 0;font-size:14px">
+<tr><td style="padding:4px 14px 4px 0;color:#5b6478">Motivo</td><td style="padding:4px 0"><strong>${escapeHtml(data.motivo)}</strong></td></tr>
+<tr><td style="padding:4px 14px 4px 0;color:#5b6478">Fecha y hora</td><td style="padding:4px 0"><strong>${escapeHtml(data.cuando)}</strong> (30 min)</td></tr>
+${data.unidad ? `<tr><td style="padding:4px 14px 4px 0;color:#5b6478">Propiedad</td><td style="padding:4px 0">${escapeHtml(data.unidad)}</td></tr>` : ""}
+</table>
+<p>Quedó como tarea en tu lista, con recordatorio una hora antes. Envíale al cliente el link de la videollamada.</p>
+<p style="text-align:center;margin:24px 0 8px"><a href="${escapeHtml(url)}" style="display:inline-block;background:#0b55a0;color:#ffffff;text-decoration:none;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:13px 30px;border-radius:999px">Ver ficha del cliente</a></p>`;
+  await sendEmail(to, `Reunión solicitada por ${data.cliente} — ${platform}`, baseTemplate(platform, body), { kind: "MEETING_REQUEST", ...meta });
+}

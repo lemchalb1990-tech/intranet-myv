@@ -37,6 +37,8 @@ export default function PortalShell({ children, user, needsConsent = false }: Pr
     { label: "Mis operaciones", href: "/portal" },
     { label: "Estado de Situación", href: "/portal/estado-situacion" },
     { label: "Documentos", href: "/portal/documentos" },
+    { label: "Agendar reunión", href: "/portal/reunion" },
+    { label: "Mi perfil", href: "/portal/perfil" },
   ];
   const initials = user.name
     .split(/\s+/)

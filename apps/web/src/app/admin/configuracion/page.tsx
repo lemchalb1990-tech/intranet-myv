@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Link from "next/link";
+import { MOTIVOS } from "@/lib/reuniones";
 
 interface Settings {
   id: string;
@@ -34,6 +36,10 @@ export default function ConfiguracionPage() {
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string | null>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
+  const [integraciones, setIntegraciones] = useState<{ name: string; ok: boolean; detail: string }[]>([]);
+  useEffect(() => {
+    fetch("/api/dashboard").then((r) => (r.ok ? r.json() : null)).then((d) => d?.integraciones && setIntegraciones(d.integraciones)).catch(() => {});
+  }, []);
 
   function load() {
     Promise.all([
@@ -123,15 +129,39 @@ export default function ConfiguracionPage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      <div>
+    <div className="grid gap-4 items-start lg:grid-cols-[230px_minmax(0,1fr)]">
+      <div className="lg:col-span-2">
         <h1 className="text-xl font-semibold text-slate-800">Configuración</h1>
-        <p className="text-sm text-slate-500 mt-0.5">Personalización de la plataforma y ajustes de email</p>
       </div>
 
+      <nav className="bg-white rounded-xl border p-3 lg:sticky lg:top-2" aria-label="Secciones de configuración">
+        {[
+          ["Usuarios y roles", "/admin/ejecutivos"],
+          ["Perfiles y permisos", "/admin/perfiles"],
+          ["Plantillas de correo", "/admin/notificaciones"],
+          ["Listas de documentos y guías", "/admin/requisitos"],
+          ["Biblioteca de guías", "/admin/biblioteca"],
+        ].map(([l, h]) => (
+          <Link key={h} href={h} className="block px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-slate-50">{l}</Link>
+        ))}
+        <div className="my-2 border-t border-slate-100" />
+        {[
+          ["Empresa", "#empresa"],
+          ["Correo saliente", "#correo"],
+          ["Reservas", "#reservas"],
+          ["Bienvenida al cliente", "#bienvenida"],
+          ["Motivos de reunión", "#reuniones"],
+          ["Estados de unidades", "#estados"],
+          ["Integraciones", "#integraciones"],
+        ].map(([l, h]) => (
+          <a key={h} href={h} className="block px-3 py-2 rounded-lg text-sm text-slate-700 hover:bg-brand/10 hover:text-brand">{l}</a>
+        ))}
+      </nav>
+
+      <div className="space-y-4 min-w-0">
       <form onSubmit={handleSave} className="grid gap-4 lg:grid-cols-2 items-start">
         {/* Branding */}
-        <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <section id="empresa" className="scroll-mt-4 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-700">Identidad de la plataforma</h2>
 
           <div>
@@ -170,7 +200,7 @@ export default function ConfiguracionPage() {
                   type="color"
                   value={form.primaryColor ?? "#475569"}
                   onChange={(e) => setForm((f) => ({ ...f, primaryColor: e.target.value }))}
-                  className="w-10 h-9 rounded border border-slate-200 cursor-pointer p-0.5"
+                  className="w-10 h-9 flex-shrink-0 rounded border border-slate-200 cursor-pointer p-0.5"
                 />
                 <input
                   type="text"
@@ -188,7 +218,7 @@ export default function ConfiguracionPage() {
                   type="color"
                   value={form.accentColor ?? "#0f172a"}
                   onChange={(e) => setForm((f) => ({ ...f, accentColor: e.target.value }))}
-                  className="w-10 h-9 rounded border border-slate-200 cursor-pointer p-0.5"
+                  className="w-10 h-9 flex-shrink-0 rounded border border-slate-200 cursor-pointer p-0.5"
                 />
                 <input
                   type="text"
@@ -203,7 +233,7 @@ export default function ConfiguracionPage() {
         </section>
 
         {/* Email */}
-        <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <section id="correo" className="scroll-mt-4 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-700">Configuración de email</h2>
 
           <div>
@@ -259,7 +289,7 @@ export default function ConfiguracionPage() {
           )}
         </section>
 
-        <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <section id="reservas" className="scroll-mt-4 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-700">Reservas</h2>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Correos que reciben el aviso de pre-reserva</label>
@@ -285,7 +315,7 @@ export default function ConfiguracionPage() {
           </div>
         </section>
 
-        <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <section id="bienvenida" className="scroll-mt-4 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-700">Correo de bienvenida al cliente</h2>
           <p className="text-xs text-slate-500 -mt-2">Se envía al crear el cliente, con su link personal para activar la cuenta (vence en 72 horas).</p>
           <div>
@@ -316,9 +346,9 @@ export default function ConfiguracionPage() {
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2.5 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-700 disabled:opacity-60 transition"
+            className="btn-brand h-10 px-6 rounded-full text-sm font-semibold uppercase tracking-wide disabled:opacity-60"
           >
-            {saving ? "Guardando..." : "Guardar cambios"}
+            {saving ? "Guardando…" : "Guardar cambios"}
           </button>
           {saved && <span className="text-sm text-green-600 flex items-center gap-1.5">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
@@ -327,9 +357,18 @@ export default function ConfiguracionPage() {
         </div>
       </form>
 
-      {/* Estados de proyectos */}
-      <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
-        <h2 className="text-sm font-semibold text-slate-700">Estados de proyectos</h2>
+      {/* Motivos de reunión */}
+      <section id="reuniones" className="scroll-mt-4 bg-white rounded-xl border border-slate-200 p-5">
+        <h2 className="text-sm font-semibold text-slate-700">Motivos de reunión</h2>
+        <p className="text-xs text-slate-500 mt-1 mb-3">El cliente elige uno al solicitar una reunión desde su portal (bloques de 30 min, lunes a viernes 9:00–12:00 y 15:00–17:00, sin feriados).</p>
+        <div className="flex flex-wrap gap-2">
+          {MOTIVOS.map((m) => <span key={m} className="px-3 py-1 rounded-full bg-slate-100 text-xs font-medium text-slate-700">{m}</span>)}
+        </div>
+      </section>
+
+      {/* Estados de unidades */}
+      <section id="estados" className="scroll-mt-4 bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+        <h2 className="text-sm font-semibold text-slate-700">Estados de unidades</h2>
         <div className="space-y-2">
           {statuses.map((s) => (
             <StatusRow key={s.id} status={s} onDelete={() => handleDeleteStatus(s.id)} onEdit={handleEditStatus} />
@@ -340,7 +379,7 @@ export default function ConfiguracionPage() {
             type="color"
             value={newStatus.color}
             onChange={(e) => setNewStatus((f) => ({ ...f, color: e.target.value }))}
-            className="w-10 h-9 rounded border border-slate-200 cursor-pointer p-0.5"
+            className="w-10 h-9 flex-shrink-0 rounded border border-slate-200 cursor-pointer p-0.5"
           />
           <input
             type="text"
@@ -352,12 +391,36 @@ export default function ConfiguracionPage() {
           <button
             onClick={handleAddStatus}
             disabled={addingStatus || !newStatus.name}
-            className="px-4 py-2 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-700 disabled:opacity-60 transition"
+            className="btn-brand h-9 px-5 rounded-full text-sm font-semibold disabled:opacity-60"
           >
             Agregar
           </button>
         </div>
       </section>
+
+      {/* Integraciones */}
+      <section id="integraciones" className="scroll-mt-4 bg-white rounded-xl border border-slate-200 p-5">
+        <h2 className="text-sm font-semibold text-slate-700 mb-3">Integraciones</h2>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {(integraciones.length ? integraciones : [{ name: "Cargando…", ok: false, detail: "" }]).map((i) => (
+            <div key={i.name} className="rounded-xl border border-slate-200 p-4">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-heading font-semibold text-navy text-sm">{i.name}</p>
+                {i.detail && <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold whitespace-nowrap ${i.ok ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"}`}>{i.ok ? "Conectado" : "Pendiente"}</span>}
+              </div>
+              <p className="text-xs text-slate-500 mt-2">{i.detail}</p>
+            </div>
+          ))}
+          <div className="rounded-xl border border-slate-200 p-4">
+            <div className="flex items-start justify-between gap-2">
+              <p className="font-heading font-semibold text-navy text-sm">Videollamada</p>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brand/10 text-brand">Teams</span>
+            </div>
+            <p className="text-xs text-slate-500 mt-2">El asesor envía el link de la reunión al confirmar la solicitud del cliente.</p>
+          </div>
+        </div>
+      </section>
+      </div>
     </div>
   );
 }

@@ -109,7 +109,8 @@ export const UserScalarFieldEnum = {
   activationExpiresAt: 'activationExpiresAt',
   passwordChangedAt: 'passwordChangedAt',
   activatedAt: 'activatedAt',
-  notifyPreference: 'notifyPreference'
+  notifyPreference: 'notifyPreference',
+  notifyPrefs: 'notifyPrefs'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -119,6 +120,7 @@ export const ClientScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   phone: 'phone',
+  address: 'address',
   executiveId: 'executiveId',
   buyerProfile: 'buyerProfile',
   createdAt: 'createdAt',
@@ -534,14 +536,6 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -549,4 +543,12 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
