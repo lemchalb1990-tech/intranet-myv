@@ -88,12 +88,19 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid md:grid-cols-[57%_43%] bg-white">
       {/* Columna de marca, como en la maqueta de la propuesta */}
-      <section className="relative hidden md:flex flex-col justify-between px-20 py-16 text-white bg-[linear-gradient(160deg,#192d50_0%,#123f78_55%,#0b55a0_100%)]">
-        <div className="flex items-center gap-4">
+      <section className="relative overflow-hidden hidden md:flex flex-col justify-between px-20 py-16 text-white bg-navy">
+        {/* Fotos de proyectos de myvgestion.cl, con cambio suave y el degradado de la marca encima */}
+        <div className="absolute inset-0" aria-hidden="true">
+          {[1, 2, 3].map((n) => (
+            <div key={n} className="login-photo" style={{ backgroundImage: `url(/brand/login-${n}.webp)`, animationDelay: `${(n - 1) * 8}s` }} />
+          ))}
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(25,45,80,.90)_0%,rgba(18,63,120,.72)_50%,rgba(11,85,160,.55)_100%)]" />
+        </div>
+        <div className="relative flex items-center gap-4 login-rise">
           <img src="/brand/mv-isotipo-blanco.png" alt="M&V" className="h-9 w-auto" />
           <span className="font-heading font-semibold text-xl tracking-tight">M&amp;V Gestión Inteligente</span>
         </div>
-        <div className="max-w-[640px] -mt-24">
+        <div className="relative max-w-[640px] -mt-24 login-rise" style={{ animationDelay: ".12s" }}>
           <h1 className="font-heading font-semibold text-[2.45rem] leading-[1.18] tracking-tight">
             Tu crédito hipotecario,
             <br />
@@ -104,7 +111,9 @@ export default function LoginPage() {
             reuniones con tu asesor.
           </p>
         </div>
-        <div />
+        <p className="relative text-sm text-white/70 login-rise" style={{ animationDelay: ".24s" }}>
+          Gestión de crédito hipotecario · myvgestion.cl
+        </p>
       </section>
 
       {/* Formulario */}
@@ -113,9 +122,9 @@ export default function LoginPage() {
           <img src="/brand/mv-isotipo.png" alt="M&V" className="h-8 w-auto" />
           <span className="font-heading font-semibold text-navy text-lg">M&amp;V Gestión Inteligente</span>
         </div>
-        <form onSubmit={handleSubmit} className="w-full max-w-[400px] flex flex-col">
-          <h2 className="font-heading font-semibold text-navy text-[1.65rem]">Ingresar</h2>
-          <p className="text-sm text-slate-500 mt-1 mb-7">Clientes: usa tu RUT o correo y tu clave.</p>
+        <form onSubmit={handleSubmit} className="w-full max-w-[400px] flex flex-col login-rise" style={{ animationDelay: ".08s" }}>
+          <h2 className="font-heading font-semibold text-navy text-[1.65rem] text-center">Ingresar</h2>
+          <p className="text-sm text-slate-500 mt-1 mb-7 text-center">Clientes: usa tu RUT o correo y tu clave.</p>
 
           <label className="text-[13px] font-medium text-[#1f2a3d] mb-1.5" htmlFor="identifier">
             RUT o correo
@@ -163,16 +172,14 @@ export default function LoginPage() {
             disabled={loading}
             className="btn-brand mt-6 w-full h-[42px] rounded-full text-[13px] font-semibold uppercase tracking-wide transition disabled:opacity-60"
           >
-            {loading ? "Ingresando..." : "Ingresar"}
+            {loading ? "Ingresando..." : <>Ingresar <span className="btn-arrow">→</span></>}
           </button>
 
-          <div className="flex items-center gap-3 text-xs text-slate-400 my-7">
-            <span className="h-px flex-1 bg-slate-200" /> Equipo MYV <span className="h-px flex-1 bg-slate-200" />
-          </div>
-          {microsoftLogin ? (
+          {/* Ingreso del equipo con Microsoft 365: aparece solo cuando está configurado */}
+          {microsoftLogin && (
             <a
               href="/api/auth/microsoft"
-              className="w-full h-[42px] rounded-full border border-[#cfd6e2] text-navy text-sm font-medium flex items-center justify-center gap-2 hover:bg-slate-50 transition"
+              className="mt-4 w-full h-[42px] rounded-full border border-[#cfd6e2] text-navy text-sm font-medium flex items-center justify-center gap-2 hover:bg-slate-50 transition"
             >
               <svg className="w-3.5 h-3.5" viewBox="0 0 21 21" aria-hidden="true">
                 <rect x="1" y="1" width="9" height="9" fill="#f25022" />
@@ -182,14 +189,7 @@ export default function LoginPage() {
               </svg>
               Ingresar con Microsoft 365
             </a>
-          ) : (
-            <p className="text-center text-[13px] text-slate-500">
-              El equipo ingresa con su correo y clave. El ingreso con Microsoft 365 se habilita al configurarlo.
-            </p>
           )}
-          <p className="text-center text-xs text-slate-500 mt-6 leading-relaxed">
-            ¿Es tu primera vez? Usa el link de bienvenida que te enviamos por correo para crear tu clave.
-          </p>
         </form>
       </section>
     </div>

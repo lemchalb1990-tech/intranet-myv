@@ -103,6 +103,76 @@ h1, h2, h3, .font-heading {
   padding-right: 1rem;
 }
 
+/* Movimiento de los botones: se elevan al pasar el mouse y se hunden al hacer clic */
+.app-main button.bg-slate-800,
+.app-main a.bg-slate-800,
+.portal-main button.bg-slate-800,
+.portal-main a.bg-slate-800,
+.btn-brand,
+.btn-outline,
+.app-main button.border-slate-200:not([role="tab"]),
+.app-main a.border-slate-200,
+.portal-main button.border-slate-200,
+.portal-main a.border-slate-200 {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.app-main button.bg-slate-800:not(:disabled):hover,
+.app-main a.bg-slate-800:hover,
+.portal-main button.bg-slate-800:not(:disabled):hover,
+.portal-main a.bg-slate-800:hover,
+.btn-brand:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -6px rgba(11, 85, 160, 0.55);
+}
+.btn-outline:not(:disabled):hover,
+.app-main button.border-slate-200:not([role="tab"]):not(:disabled):hover,
+.app-main a.border-slate-200:hover,
+.portal-main button.border-slate-200:not(:disabled):hover,
+.portal-main a.border-slate-200:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-brand) !important;
+  box-shadow: 0 6px 14px -8px rgba(25, 45, 80, 0.35);
+}
+.btn-brand:not(:disabled):active,
+.btn-outline:not(:disabled):active,
+.app-main button.bg-slate-800:not(:disabled):active,
+.portal-main button.bg-slate-800:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+/* Flecha que avanza en el botón principal al pasar el mouse */
+.btn-brand .btn-arrow { display: inline-block; transition: transform 0.18s ease; }
+.btn-brand:hover .btn-arrow { transform: translateX(4px); }
+
+/* Login: fotos de proyectos que cambian suavemente y entrada escalonada */
+.login-photo {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: login-photo 24s infinite;
+}
+@keyframes login-photo {
+  0% { opacity: 0; transform: scale(1.08); }
+  6% { opacity: 1; }
+  33% { opacity: 1; }
+  40% { opacity: 0; transform: scale(1); }
+  100% { opacity: 0; }
+}
+.login-rise { animation: login-rise 0.6s ease both; }
+@keyframes login-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-photo { animation: none; }
+  .login-photo:first-child { opacity: 1; }
+  .login-rise { animation: none; }
+  .btn-brand, .btn-outline { transition: none; }
+  .btn-brand:hover, .btn-outline:hover { transform: none; }
+}
+
 /* Tarjetas: blancas, borde suave y esquinas redondeadas */
 .app-main .rounded-xl.border,
 .portal-main .rounded-xl.border {

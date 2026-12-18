@@ -68,6 +68,14 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Login con fotos de MYV, botones con movimiento
+- **Tipo:** diseño
+- **Qué se hizo:**
+  - Login: se quitaron el separador "Equipo MYV", la nota sobre Microsoft 365 y el texto "¿Es tu primera vez?…"; el título "Ingresar" y "Clientes: usa tu RUT o correo y tu clave." quedan centrados. El botón de Microsoft 365 aparece solo cuando está configurado.
+  - Panel izquierdo del login con 3 fotos de proyectos publicadas en myvgestion.cl (`public/brand/login-1..3.webp`, optimizadas a ~50–80 KB) que cambian suavemente cada 8 s bajo el degradado de la marca; entrada escalonada del texto y del formulario.
+  - Botones de toda la plataforma: se elevan con sombra al pasar el mouse y se hunden al hacer clic; el botón "Ingresar" tiene una flecha que avanza. Se respeta "reducir movimiento" del sistema.
+- **Despliegue:** con la implementación automática activa, el push de `051d029` se desplegó solo en el VPS (`/activar/...` responde 200 y un token inventado 410).
+
 ### 2026-12-18 — Link de activación para el cliente (correo de bienvenida) y despliegue en el VPS
 - **Tipo:** feature / seguridad / despliegue
 - **Despliegue:** se hizo Deploy en EasyPanel (`b33284e`, build OK 01:48 UTC) y se activó la **implementación automática** del servicio `app` (fuente GitHub `master`, ruta `/apps/web`). Producción ya muestra "M&V Gestión Inteligente"; las 15 migraciones estaban aplicadas.
