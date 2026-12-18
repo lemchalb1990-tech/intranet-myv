@@ -157,6 +157,14 @@ const adminOnlyItems: NavItem[] = [
   },
 ];
 
+// Menú agrupado en listas desplegables (módulos parecidos juntos) para que no haga falta desplazarse.
+const NAV_GROUPS: { label: string; hrefs: string[] }[] = [
+  { label: "Crédito", hrefs: ["/admin/proyectos", "/admin/documentos", "/admin/evaluador"] },
+  { label: "Comercial", hrefs: ["/admin/reservas", "/admin/ventas", "/admin/marketing", "/admin/inmobiliarias"] },
+  { label: "Contenidos", hrefs: ["/admin/biblioteca", "/admin/capacitacion", "/admin/requisitos"] },
+  { label: "Administración", hrefs: ["/admin/ejecutivos", "/admin/perfiles", "/admin/notificaciones", "/admin/accesos", "/admin/configuracion"] },
+];
+
 interface Props {
   children: React.ReactNode;
   user: { name: string; role: string };
@@ -168,6 +176,8 @@ export default function AdminShell({ children, user, permissions }: Props) {
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [search, setSearch] = useState("");
+  // Grupo abierto: por defecto el de la página actual; se abre uno a la vez.
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -184,10 +194,6 @@ export default function AdminShell({ children, user, permissions }: Props) {
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase())
     .join("");
-
-  const section = [...allItems]
-    .sort((x, y) => y.href.length - x.href.length)
-    .find((i) => pathname === i.href || (i.href !== "/admin" && pathname.startsWith(i.href)));
 
   function submitSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -208,24 +214,62 @@ export default function AdminShell({ children, user, permissions }: Props) {
       </div>
 
       <nav className="flex-1 px-3.5 flex flex-col gap-1 overflow-y-auto">
-        {allItems.map((item) => {
-          const active = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
+        {(() => {
+          const isActive = (href: string) => pathname === href || (href !== "/admin" && pathname.startsWith(href));
+          const renderLink = (item: NavItem, nested = false) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setSidebarOpen(false)}
+                className={`flex items-center gap-3 ${nested ? "pl-9" : "pl-4"} pr-3 py-2 rounded-lg text-[14px] transition-colors border-l-[3px] ${
+                  active
+                    ? "bg-brand text-white font-semibold border-[#5aa2ec]"
+                    : "text-white/80 border-transparent hover:text-white hover:bg-white/10"
+                }`}
+              >
+                {!nested && <span className={active ? "text-white" : "text-white/60"}>{item.icon}</span>}
+                <span className="truncate">{item.label}</span>
+              </Link>
+            );
+          };
+          const grouped = new Set(NAV_GROUPS.flatMap((g) => g.hrefs));
+          const currentGroup = NAV_GROUPS.find((g) => g.hrefs.some(isActive))?.label ?? null;
+          const shown = openGroup ?? currentGroup;
           return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 pl-4 pr-3 py-2 rounded-lg text-[14px] transition-colors border-l-[3px] ${
-                active
-                  ? "bg-brand text-white font-semibold border-[#5aa2ec]"
-                  : "text-white/80 border-transparent hover:text-white hover:bg-white/10"
-              }`}
-            >
-              <span className={active ? "text-white" : "text-white/60"}>{item.icon}</span>
-              <span className="truncate">{item.label}</span>
-            </Link>
+            <>
+              {allItems.filter((i) => !grouped.has(i.href)).map((i) => renderLink(i))}
+              {NAV_GROUPS.map((g) => {
+                const items = g.hrefs.map((h) => allItems.find((i) => i.href === h)).filter((i): i is NavItem => !!i);
+                if (items.length === 0) return null;
+                const open = shown === g.label;
+                const hasActive = g.label === currentGroup;
+                return (
+                  <div key={g.label}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenGroup(open ? "" : g.label)}
+                      aria-expanded={open}
+                      className={`w-full flex items-center gap-3 pl-4 pr-3 py-2 rounded-lg text-[14px] border-l-[3px] border-transparent transition-colors ${
+                        hasActive && !open ? "text-white font-semibold bg-white/10" : "text-white/80 hover:text-white hover:bg-white/10"
+                      }`}
+                    >
+                      <span className="text-white/60">{items[0].icon}</span>
+                      <span className="flex-1 text-left truncate">{g.label}</span>
+                      <svg className={`w-3.5 h-3.5 text-white/50 transition-transform duration-200 ${open ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </button>
+                    <div className={`grid transition-[grid-template-rows] duration-200 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                      <div className="overflow-hidden flex flex-col gap-0.5 pt-0.5">{items.map((i) => renderLink(i, true))}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </>
           );
-        })}
+        })()}
       </nav>
 
       <div className="mx-3.5 mt-3 border-t border-white/10 pt-4 pb-5">
@@ -248,7 +292,6 @@ export default function AdminShell({ children, user, permissions }: Props) {
             </svg>
           </button>
         </div>
-        <Credit className="px-2 mt-3 text-white/40" />
       </div>
     </div>
   );
@@ -274,9 +317,6 @@ export default function AdminShell({ children, user, permissions }: Props) {
             </svg>
           </button>
           <img src="/brand/mv-isotipo.png" alt="M&V" className="md:hidden h-6 w-auto" />
-          <p className="hidden md:block text-[13px] text-slate-500 truncate">
-            Backoffice{section ? <> / <span className="text-navy font-medium">{section.label}</span></> : null}
-          </p>
           <div className="flex-1" />
           <form onSubmit={submitSearch} className="hidden sm:block w-full max-w-[300px]">
             <input
@@ -297,8 +337,11 @@ export default function AdminShell({ children, user, permissions }: Props) {
           </Link>
         </header>
 
-        <main className="app-main flex-1 overflow-y-auto px-4 py-6 md:px-7 md:py-7 print:overflow-visible print:p-0">
-          {children}
+        <main className="app-main flex-1 overflow-y-auto px-4 py-6 md:px-7 md:py-7 print:overflow-visible print:p-0 flex flex-col">
+          <div className="flex-1">{children}</div>
+          <footer className="pt-10 print:hidden">
+            <Credit className="text-center text-slate-400" />
+          </footer>
         </main>
       </div>
     </div>

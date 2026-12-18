@@ -129,7 +129,7 @@ export default function ConfiguracionPage() {
         <p className="text-sm text-slate-500 mt-0.5">Personalización de la plataforma y ajustes de email</p>
       </div>
 
-      <form onSubmit={handleSave} className="space-y-4">
+      <form onSubmit={handleSave} className="grid gap-4 lg:grid-cols-2 items-start">
         {/* Branding */}
         <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <h2 className="text-sm font-semibold text-slate-700">Identidad de la plataforma</h2>
@@ -312,7 +312,7 @@ export default function ConfiguracionPage() {
           </div>
         </section>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 lg:col-span-2">
           <button
             type="submit"
             disabled={saving}

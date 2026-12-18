@@ -95,9 +95,9 @@ export default function PortalShell({ children, user, needsConsent = false }: Pr
 
       <main className="portal-main max-w-[1180px] mx-auto px-4 md:px-6 py-8">{children}</main>
       <footer className="max-w-[1180px] mx-auto px-4 md:px-6 pb-8 print:hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <a href="/privacidad" className="text-[11px] text-slate-400 hover:underline">Privacidad y cookies</a>
+        <div className="flex flex-col items-center gap-1 text-center">
           <Credit className="text-slate-400" />
+          <a href="/privacidad" className="text-[11px] text-slate-400 hover:underline">Privacidad y cookies</a>
         </div>
       </footer>
 

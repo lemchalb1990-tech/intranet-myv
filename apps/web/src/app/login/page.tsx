@@ -89,7 +89,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen grid md:grid-cols-[57%_43%] bg-white">
+    <div className="min-h-screen md:h-screen md:overflow-hidden grid md:grid-cols-[57%_43%] bg-white">
       {/* Columna de marca, como en la maqueta de la propuesta */}
       <section className="relative overflow-hidden hidden md:flex flex-col justify-between px-20 py-16 text-white bg-navy">
         {/* Fotos de proyectos de myvgestion.cl, con cambio suave y el degradado de la marca encima */}
@@ -109,18 +109,14 @@ export default function LoginPage() {
             <br />
             paso a paso y en un solo lugar.
           </h1>
-          <p className="mt-6 text-lg leading-relaxed text-white/85">
-            Revisa el avance de tus operaciones, completa tu Estado de Situación, sube tus documentos y agenda
-            reuniones con tu asesor.
-          </p>
         </div>
-        <p className="relative text-sm text-white/70 login-rise" style={{ animationDelay: ".24s" }}>
-          Gestión de crédito hipotecario · myvgestion.cl
-        </p>
+        <div className="relative login-rise" style={{ animationDelay: ".24s" }}>
+          <Credit className="text-center !text-[13px] text-white/75" />
+        </div>
       </section>
 
       {/* Formulario */}
-      <section className="flex flex-col justify-center px-6 sm:px-16 lg:px-28 py-12">
+      <section className="relative flex flex-col justify-center items-center px-6 sm:px-16 lg:px-28 py-12 md:overflow-y-auto">
         <div className="md:hidden flex items-center gap-3 mb-10">
           <img src="/brand/mv-isotipo.png" alt="M&V" className="h-8 w-auto" />
           <span className="font-heading font-semibold text-navy text-lg">M&amp;V Gestión Inteligente</span>
@@ -194,8 +190,11 @@ export default function LoginPage() {
             </a>
           )}
         </form>
-        <p className="mt-10 text-center text-[11px] text-slate-400"><a href="/privacidad" className="hover:underline">Privacidad y cookies</a></p>
-        <Credit className="mt-1 text-center text-slate-400" />
+        <p className="mt-10 md:mt-0 md:absolute md:bottom-6 md:inset-x-0 text-center text-[11px] text-slate-400">
+          <a href="/privacidad" className="hover:underline">Privacidad y cookies</a>
+        </p>
+        {/* En móvil no se ve la columna azul: la firma va al final del formulario */}
+        <Credit className="md:hidden mt-1 text-center text-slate-400" />
       </section>
     </div>
   );

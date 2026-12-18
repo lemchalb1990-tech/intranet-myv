@@ -68,6 +68,15 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Menú en grupos desplegables, un solo título por vista, firma centrada y pantallas adaptables
+- **Tipo:** diseño / responsive
+- **Menú:** grupos desplegables (Crédito, Comercial, Contenidos, Administración); se abre el de la página actual y uno a la vez. El menú ya no necesita desplazarse (verificado a 1366×768).
+- **Título doble:** se quitó "Backoffice / Sección" de la barra superior; cada vista muestra solo su título.
+- **Firma:** "Elaborado por ondatasolution.com" al pie y al centro del contenido del backoffice y del portal (ya no en el menú); en el login, al pie de la columna azul (reemplaza "Gestión de crédito hipotecario · myvgestion.cl"). Se quitó el texto "Revisa el avance de tus operaciones…" del login, que ya no se desplaza.
+- **Desplazamiento:** barras de desplazamiento finas en los tonos de la marca; tablas más compactas; Configuración en dos columnas (de 2,8 a 1,9 pantallas).
+- **Celular:** las tablas anchas se desplazan dentro de su tarjeta y las filas de botones bajan de línea; ya no se sale nada hacia el lado en Inicio, ficha del cliente, Inmobiliarias, Notificaciones ni Configuración.
+- **Pendiente:** Requisitos y Biblioteca siguen siendo listas largas (4–5 pantallas); se pueden agrupar o paginar.
+
 ### 2026-12-18 — Plantillas de notificación, política de privacidad y cookies, refuerzos de seguridad
 - **Tipo:** feature / seguridad / legal
 - **Plantillas** (editables en Notificaciones, migración `20261218010000_plantillas_notificacion`, no pisa las existentes): `BIENVENIDA_CLIENTE`, `NUEVA_CLAVE`, `DOCUMENTO_APROBADO`, `DOCUMENTO_OBSERVADO`, `CAMBIO_ESTADO_UNIDAD`, `RECORDATORIO_DOCUMENTOS`, y para la fase 2 `RECORDATORIO_TAREA`, `CONFIRMACION_REUNION`, `CREDITO_APROBADO`, `FIRMA_ESCRITURA`, `ENTREGA_UNIDAD`. La bienvenida, la revisión de documentos y el cambio de estado ya usan su plantilla (si se borra, se usa el texto anterior). Si el cliente ya activó su cuenta, "Enviar link" manda `NUEVA_CLAVE` en vez de la bienvenida. Las variables de cada una se ven en `lib/template-vars.ts` y en la pantalla de Notificaciones.
