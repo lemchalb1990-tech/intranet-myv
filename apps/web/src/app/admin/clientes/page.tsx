@@ -26,12 +26,8 @@ function ClientesList() {
   const urlSearch = useSearchParams().get("search") ?? "";
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState(urlSearch);
-  const [prevUrlSearch, setPrevUrlSearch] = useState(urlSearch);
-  if (urlSearch !== prevUrlSearch) {
-    setPrevUrlSearch(urlSearch);
-    setSearch(urlSearch);
-  }
+  // Un solo buscador: el de la barra superior, que en esta vista filtra mientras se escribe.
+  const search = urlSearch;
   const [showModal, setShowModal] = useState(false);
 
   function load(q = "") {
@@ -62,19 +58,6 @@ function ClientesList() {
           </svg>
           Nuevo cliente
         </button>
-      </div>
-
-      <div className="relative">
-        <svg className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-        <input
-          type="text"
-          placeholder="Buscar por nombre, RUT o email..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-slate-300"
-        />
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { comparePassword, signToken } from "@/lib/auth";
 import { normalizeRut, validateRut } from "@/lib/rut";
-import { logAccess } from "@/lib/access-log";
+import { logAccess, clientIp } from "@/lib/access-log";
 
 export async function POST(req: NextRequest) {
   try {
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
 
     // Límite de intentos: frena a quien prueba claves al azar (por cuenta y por IP, 15 minutos).
     const h = req.headers;
-    const ip = (h.get("x-forwarded-for") ?? h.get("x-real-ip") ?? "").split(",")[0].trim();
+    const ip = clientIp(h) ?? "";
     const desde = new Date(Date.now() - 15 * 60 * 1000);
     const ident = String(identifier).trim().toLowerCase().slice(0, 200);
     const [porCuenta, porIp] = await Promise.all([

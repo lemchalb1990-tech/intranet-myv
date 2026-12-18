@@ -41,18 +41,44 @@ h1, h2, h3, .font-heading {
   letter-spacing: -0.01em;
 }
 
-/* Título de cada pantalla: azul marino con la línea azul de la marca debajo */
+/* Título de cada pantalla: se muestra en la franja blanca superior (AdminShell lo copia
+   del primer h1 de la vista). El h1 queda solo para lectores de pantalla y para imprimir. */
+.app-main h1:first-of-type {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Si el bloque del título solo tenía el h1, no debe dejar un espacio vacío arriba. */
+.app-main div:has(> h1:only-child:first-of-type) {
+  position: absolute;
+}
+@media print {
+  .app-main div:has(> h1:only-child:first-of-type) { position: static; }
+}
 .app-main h1 {
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--color-navy);
 }
-.app-main h1::after {
+.page-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-navy);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.page-title::after {
   content: "";
   display: block;
   width: 42px;
   height: 3px;
-  margin-top: 8px;
+  margin-top: 6px;
   border-radius: 2px;
   background: var(--color-brand);
 }
@@ -261,7 +287,7 @@ h1, h2, h3, .font-heading {
 }
 
 @media print {
-  .app-main h1::after { display: none; }
+  .app-main h1:first-of-type { position: static; width: auto; height: auto; margin: 0 0 12px; clip: auto; overflow: visible; white-space: normal; }
 }
 
 /* Tiptap / ProseMirror editor styles */
@@ -333,6 +359,31 @@ h1, h2, h3, .font-heading {
   .app-main { overflow-x: hidden; }
 }
 
-/* Tablas más compactas: menos alto por fila, así entra más en pantalla sin desplazarse */
-.app-main tbody td { padding-top: 0.55rem !important; padding-bottom: 0.55rem !important; }
-.app-main thead th { padding-top: 0.6rem !important; padding-bottom: 0.6rem !important; }
+/* Espacios compactos (la mitad de lo habitual): entre filas y columnas de tablas,
+   tarjetas y bloques, para que entre más en pantalla sin desplazarse. */
+.app-main tbody td { padding-top: 0.3rem !important; padding-bottom: 0.3rem !important; }
+.app-main thead th { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+.app-main td, .app-main th { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+.app-main td:first-child, .app-main th:first-child { padding-left: 1rem !important; }
+.app-main td:last-child, .app-main th:last-child { padding-right: 1rem !important; }
+.app-main .gap-3 { gap: calc(var(--spacing) * 1.5); }
+.app-main .gap-x-3 { column-gap: calc(var(--spacing) * 1.5); }
+.app-main .gap-y-3 { row-gap: calc(var(--spacing) * 1.5); }
+.app-main .space-y-3 > :not(:last-child) { margin-block-end: calc(var(--spacing) * 1.5); margin-block-start: 0; }
+.app-main .gap-4 { gap: calc(var(--spacing) * 2); }
+.app-main .gap-x-4 { column-gap: calc(var(--spacing) * 2); }
+.app-main .gap-y-4 { row-gap: calc(var(--spacing) * 2); }
+.app-main .space-y-4 > :not(:last-child) { margin-block-end: calc(var(--spacing) * 2); margin-block-start: 0; }
+.app-main .gap-5 { gap: calc(var(--spacing) * 2.5); }
+.app-main .gap-x-5 { column-gap: calc(var(--spacing) * 2.5); }
+.app-main .gap-y-5 { row-gap: calc(var(--spacing) * 2.5); }
+.app-main .space-y-5 > :not(:last-child) { margin-block-end: calc(var(--spacing) * 2.5); margin-block-start: 0; }
+.app-main .gap-6 { gap: calc(var(--spacing) * 3); }
+.app-main .gap-x-6 { column-gap: calc(var(--spacing) * 3); }
+.app-main .gap-y-6 { row-gap: calc(var(--spacing) * 3); }
+.app-main .space-y-6 > :not(:last-child) { margin-block-end: calc(var(--spacing) * 3); margin-block-start: 0; }
+.app-main .gap-8 { gap: calc(var(--spacing) * 4); }
+.app-main .gap-x-8 { column-gap: calc(var(--spacing) * 4); }
+.app-main .gap-y-8 { row-gap: calc(var(--spacing) * 4); }
+.app-main .space-y-8 > :not(:last-child) { margin-block-end: calc(var(--spacing) * 4); margin-block-start: 0; }
+

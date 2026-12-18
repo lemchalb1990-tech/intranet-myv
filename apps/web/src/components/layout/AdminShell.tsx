@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Credit from "@/components/ui/Credit";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -45,6 +45,11 @@ const navItems: NavItem[] = [
     label: "Pipeline",
     href: "/admin/pipeline",
     icon: icon("M4 6h4v12H4zM10 6h4v8h-4zM16 6h4v5h-4z"),
+  },
+  {
+    label: "Estados de Situación",
+    href: "/admin/estados-situacion",
+    icon: icon("M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"),
   },
   {
     label: "Inmobiliarias",
@@ -169,7 +174,7 @@ const adminOnlyItems: NavItem[] = [
 
 // Menú agrupado en listas desplegables (módulos parecidos juntos) para que no haga falta desplazarse.
 const NAV_GROUPS: { label: string; hrefs: string[] }[] = [
-  { label: "Crédito", hrefs: ["/admin/pipeline", "/admin/proyectos", "/admin/documentos", "/admin/evaluador"] },
+  { label: "Crédito", hrefs: ["/admin/pipeline", "/admin/estados-situacion", "/admin/proyectos", "/admin/documentos", "/admin/evaluador"] },
   { label: "Comercial", hrefs: ["/admin/reservas", "/admin/ventas", "/admin/marketing", "/admin/inmobiliarias"] },
   { label: "Contenidos", hrefs: ["/admin/biblioteca", "/admin/capacitacion", "/admin/requisitos"] },
   { label: "Administración", hrefs: ["/admin/ejecutivos", "/admin/perfiles", "/admin/notificaciones", "/admin/accesos", "/admin/configuracion"] },
@@ -188,6 +193,20 @@ export default function AdminShell({ children, user, permissions }: Props) {
   const [search, setSearch] = useState("");
   // Grupo abierto: por defecto el de la página actual; se abre uno a la vez.
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  // Título de la vista en la franja superior: se toma del primer h1 de la página
+  // (se observa el contenido porque muchas vistas cargan sus datos después).
+  const mainRef = useRef<HTMLElement>(null);
+  const [pageTitle, setPageTitle] = useState("");
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main) return;
+    const read = () => setPageTitle(main.querySelector("h1")?.textContent?.trim() ?? "");
+    read();
+    const obs = new MutationObserver(read);
+    obs.observe(main, { childList: true, subtree: true, characterData: true });
+    return () => obs.disconnect();
+  }, [pathname]);
+
   // Aviso en la campana: tareas propias vencidas o con recordatorio activo.
   const [alertas, setAlertas] = useState(0);
   useEffect(() => {
@@ -336,12 +355,25 @@ export default function AdminShell({ children, user, permissions }: Props) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <img src="/brand/mv-isotipo.png" alt="M&V" className="md:hidden h-6 w-auto" />
-          <div className="flex-1" />
+          {pageTitle ? (
+            <p className="page-title flex-1 min-w-0 truncate text-lg md:text-[22px] pb-0.5" aria-hidden="true">{pageTitle}</p>
+          ) : (
+            <>
+              <img src="/brand/mv-isotipo.png" alt="M&V" className="md:hidden h-6 w-auto" />
+              <div className="flex-1" />
+            </>
+          )}
           <form onSubmit={submitSearch} className="hidden sm:block w-full max-w-[300px]">
             <input
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                // En Clientes, la lista se filtra mientras se escribe.
+                if (pathname === "/admin/clientes") {
+                  const q = e.target.value.trim();
+                  router.replace(`/admin/clientes${q ? `?search=${encodeURIComponent(q)}` : ""}`, { scroll: false });
+                }
+              }}
               placeholder="Buscar por RUT, nombre o correo..."
               className="w-full h-9 px-3.5 rounded-lg border border-[#dfe4ec] bg-[#f6f8fb] text-sm text-[#1f2a3d] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
             />
@@ -362,7 +394,7 @@ export default function AdminShell({ children, user, permissions }: Props) {
           </Link>
         </header>
 
-        <main className="app-main flex-1 overflow-y-auto px-4 py-6 md:px-7 md:py-7 print:overflow-visible print:p-0 flex flex-col">
+        <main ref={mainRef} className="app-main flex-1 overflow-y-auto px-4 py-6 md:px-7 md:py-7 print:overflow-visible print:p-0 flex flex-col">
           <div className="flex-1">{children}</div>
           <footer className="pt-10 print:hidden">
             <Credit className="text-center text-slate-400" />

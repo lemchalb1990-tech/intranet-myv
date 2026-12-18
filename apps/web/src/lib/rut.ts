@@ -1,5 +1,5 @@
 export function validateRut(rut: string): boolean {
-  const clean = rut.replace(/[.\-]/g, "").toUpperCase();
+  const clean = normalizeRut(rut);
   if (clean.length < 2) return false;
 
   const dv = clean.at(-1)!;
@@ -21,7 +21,7 @@ export function validateRut(rut: string): boolean {
 }
 
 export function formatRut(rut: string): string {
-  const clean = rut.replace(/[.\-]/g, "").toUpperCase();
+  const clean = normalizeRut(rut);
   if (clean.length < 2) return rut;
   const dv = clean.at(-1)!;
   const digits = clean.slice(0, -1);
@@ -29,8 +29,12 @@ export function formatRut(rut: string): string {
   return `${formatted}-${dv}`;
 }
 
+/**
+ * Forma única en que se guarda un RUT: solo dígitos y dígito verificador, sin puntos,
+ * guion, espacios ni ceros a la izquierda ("12.345.678-k" → "12345678K").
+ */
 export function normalizeRut(rut: string): string {
-  return rut.replace(/[.\-]/g, "").toUpperCase();
+  return rut.toUpperCase().replace(/[^0-9K]/g, "").replace(/^0+/, "");
 }
 
 export function getDefaultPassword(rut: string): string {

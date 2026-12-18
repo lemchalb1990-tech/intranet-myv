@@ -68,6 +68,15 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Estado de Situación público por RUT, historial, títulos en la franja superior y espacios compactos
+- **Tipo:** funcionalidad / seguridad / diseño
+- **Link público** `/estado-situacion` (antes daba 404/pedía ingresar): cualquier persona lo inicia con RUT (validado), nombre, correo y consentimiento, y pasa a su link personal (`/estado-situacion/<código>`) para completarlo por partes. Si el RUT es de un cliente, se asocia a él; si el cliente se crea después con ese RUT, también. **Nunca muestra datos ya guardados:** si el RUT ya tiene un Estado de Situación responde que use su portal o su link personal (no lo abre ni lo sobrescribe). Límite de 10 inicios por hora por IP.
+- **RUT estandarizado:** `normalizeRut` deja solo dígitos y dígito verificador, sin puntos, guion, espacios ni ceros a la izquierda; la migración `20261218040000_rut_estandar` normaliza los RUT guardados (usuarios y Estados de Situación) sin tocar los que chocarían.
+- **Historial:** nueva vista **Crédito → Estados de Situación** con todos los recibidos (de clientes y del link público), búsqueda por RUT o nombre, estado (en curso/completado), "Sin cuenta" cuando aún no es cliente y detalle con el formulario y el historial campo por campo (quién, cuándo, valor anterior y nuevo).
+- **Seguridad:** los límites por IP (ingreso y link público) usaban el primer valor de `X-Forwarded-For`, que el visitante puede inventar; ahora se usa `X-Real-Ip`/el último valor que agrega el proxy (`clientIp` en `lib/access-log.ts`).
+- **Diseño:** el título de cada vista va en la franja blanca superior, a la altura del buscador y la campana (se toma del h1 de la vista; el h1 queda para lectores de pantalla y para imprimir). Clientes tenía doble buscador: queda solo el de la franja superior, que en esa vista filtra mientras se escribe. Inicio: sin la línea "Inicio · usuario" y la UF muestra su fecha. Espacios entre filas, columnas, tarjetas y bloques reducidos a la mitad en el backoffice.
+- **Pruebas:** 12 verificaciones del link público (RUT inválido, sin consentimiento, mismo RUT con otro formato, RUT de cliente existente, historial, sesión, límite por IP).
+
 ### 2026-12-18 — Inicio: título igual a las demás vistas y fecha de la UF
 - **Tipo:** diseño
 - Se quitó la línea "Inicio · nombre del usuario" sobre "Panel del administrador"; el título queda a la misma altura y con el mismo estilo que el resto de las vistas.

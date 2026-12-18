@@ -6,7 +6,8 @@ const PUBLIC_PATHS = [
   "/api/auth/login",
   "/api/auth/microsoft",
   "/api/public/",
-  "/estado-situacion/",
+  // Estado de Situación: link público (/estado-situacion) y link personal (/estado-situacion/<código>)
+  "/estado-situacion",
   // Link de activación del cliente (correo de bienvenida)
   "/activar/",
   // Política de privacidad y cookies

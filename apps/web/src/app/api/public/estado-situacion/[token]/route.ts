@@ -35,7 +35,8 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
   if (!body.consent) {
     return NextResponse.json({ error: "Debes aceptar el uso de tus datos para continuar" }, { status: 400 });
   }
-  const name = estado.client?.user.name ?? "Cliente";
+  const titular = (estado.data as { titular?: { nombre?: string } } | null)?.titular;
+  const name = estado.client?.user.name ?? titular?.nombre ?? "Cliente";
   const { estado: saved, changes } = await saveEstado(
     estado.id,
     body.data,

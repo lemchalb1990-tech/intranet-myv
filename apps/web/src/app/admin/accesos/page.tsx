@@ -23,6 +23,8 @@ const ACTIONS: Record<string, string> = {
   ACTIVATION_LINK: "Envió link de activación",
   PASSWORD_RESET_LINK: "Envió link para nueva clave",
   PIPELINE_MOVE: "Movió operación en el pipeline",
+  ESTADO_PUBLIC_START: "Inició Estado de Situación (link público)",
+  ESTADO_PUBLIC_DUPLICATE: "Intentó iniciar Estado de Situación con RUT ya registrado",
   USER_CREATED: "Creó usuario del equipo",
   USER_UPDATED: "Modificó usuario del equipo",
   USER_DELETED: "Eliminó usuario del equipo",
