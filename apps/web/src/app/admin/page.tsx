@@ -137,7 +137,7 @@ export default function AdminDashboard() {
           <section className="bg-white rounded-xl border self-start">
             <div className="flex items-center justify-between px-5 pt-5 pb-3">
               <h2 className="font-heading font-semibold text-[17px]">Carga por usuario</h2>
-              <Link href="/admin/clientes" className="text-[13px] text-brand hover:underline">Reasignar →</Link>
+              <Link href="/admin/clientes" className="text-[13px] text-brand hover:underline">Reasignar</Link>
             </div>
             {a.carga.length === 0 ? (
               <p className="px-5 pb-6 text-sm text-slate-400">Aún no hay usuarios del equipo.</p>
@@ -238,7 +238,7 @@ export default function AdminDashboard() {
             <section className="bg-white rounded-xl border px-5 py-5">
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-heading font-semibold text-[17px]">Últimos accesos (auditoría)</h2>
-                <Link href="/admin/accesos" className="text-[13px] text-brand hover:underline">Ver todo →</Link>
+                <Link href="/admin/accesos" className="text-[13px] text-brand hover:underline">Ver todo</Link>
               </div>
               <ol className="relative border-l-2 border-brand-100 ml-2 space-y-3">
                 {a.accesos.map((l) => (

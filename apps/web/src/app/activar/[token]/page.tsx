@@ -233,7 +233,7 @@ export default function ActivarCuentaPage() {
               <div className="mt-7 flex items-center justify-between">
                 {step > 0 ? (
                   <button type="button" onClick={() => { setError(""); setStep((s) => s - 1); }} className="btn-outline border bg-white h-10 px-5 hover:bg-slate-50">
-                    ← Volver
+                    Volver
                   </button>
                 ) : <span />}
                 {step < 2 ? (

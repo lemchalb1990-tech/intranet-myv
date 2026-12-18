@@ -709,7 +709,7 @@ function NewProjectModal({
               <p className="text-xs text-slate-400 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
                 No hay proyectos registrados.{" "}
                 <a href="/admin/inmobiliarias" className="text-slate-600 underline hover:text-slate-800">
-                  Crear en Inmobiliarias →
+                  Crear en Inmobiliarias
                 </a>
               </p>
             ) : (

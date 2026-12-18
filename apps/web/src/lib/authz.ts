@@ -73,3 +73,13 @@ export async function canAccessClient(ctx: StaffContext, clientId: string): Prom
   });
   return !!c;
 }
+
+/** ¿Puede este usuario ver la unidad indicada? (según el cliente dueño de la unidad) */
+export async function canAccessUnidad(ctx: StaffContext, unidadId: string): Promise<boolean> {
+  if (ctx.can("clients.view_all")) return true;
+  const u = await prisma.unidad.findFirst({
+    where: { id: unidadId, client: ctx.clientScope },
+    select: { id: true },
+  });
+  return !!u;
+}

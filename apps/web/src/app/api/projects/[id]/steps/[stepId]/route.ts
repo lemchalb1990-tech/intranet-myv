@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireStaff } from "@/lib/authz";
+import { requireStaff, canAccessUnidad } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 
 export async function PATCH(
@@ -9,7 +9,11 @@ export async function PATCH(
   const guard = await requireStaff("units.manage");
   if (!guard.ok) return guard.response;
 
-  const { stepId } = await params;
+  const { id, stepId } = await params;
+  const step = await prisma.unitStep.findFirst({ where: { id: stepId, unidadId: id }, select: { id: true } });
+  if (!step || !(await canAccessUnidad(guard.ctx, id))) {
+    return NextResponse.json({ error: "Paso no encontrado" }, { status: 404 });
+  }
   const { name, description, notifyEnabled, notifyTemplate, order } = await req.json();
 
   const updated = await prisma.unitStep.update({
@@ -37,7 +41,11 @@ export async function DELETE(
   const guard = await requireStaff("units.manage");
   if (!guard.ok) return guard.response;
 
-  const { stepId } = await params;
+  const { id, stepId } = await params;
+  const step = await prisma.unitStep.findFirst({ where: { id: stepId, unidadId: id }, select: { id: true } });
+  if (!step || !(await canAccessUnidad(guard.ctx, id))) {
+    return NextResponse.json({ error: "Paso no encontrado" }, { status: 404 });
+  }
   await prisma.unitStep.delete({ where: { id: stepId } });
   return NextResponse.json({ ok: true });
 }

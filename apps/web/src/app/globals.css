@@ -140,9 +140,25 @@ h1, h2, h3, .font-heading {
   transform: translateY(0) scale(0.97);
   box-shadow: none;
 }
-/* Flecha que avanza en el botón principal al pasar el mouse */
-.btn-brand .btn-arrow { display: inline-block; transition: transform 0.18s ease; }
-.btn-brand:hover .btn-arrow { transform: translateX(4px); }
+/* Brillo que cruza el botón principal al pasar el mouse (sin íconos ni flechas) */
+.btn-brand { position: relative; overflow: hidden; isolation: isolate; }
+.btn-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.btn-brand:not(:disabled):hover::after { transform: translateX(120%); }
+/* Enfoque con teclado: anillo suave de la marca */
+.btn-brand:focus-visible,
+.btn-outline:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(11, 85, 160, 0.25);
+}
 
 /* Login: fotos de proyectos que cambian suavemente y entrada escalonada */
 .login-photo {
@@ -170,6 +186,7 @@ h1, h2, h3, .font-heading {
   .login-photo:first-child { opacity: 1; }
   .login-rise { animation: none; }
   .btn-brand, .btn-outline { transition: none; }
+  .btn-brand::after { display: none; }
   .btn-brand:hover, .btn-outline:hover { transform: none; }
 }
 

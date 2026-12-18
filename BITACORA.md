@@ -68,6 +68,16 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Fix del login (correo), firma ondatasolution.com, botones sin flechas y permisos por cliente
+- **Tipo:** fix / seguridad / diseño
+- **Bug del login:** el campo "RUT o correo" borraba toda letra que no fuera K hasta escribir la "@", así que no se podía ingresar con correo. Ahora solo se da formato de RUT si lo escrito parece un RUT. Verificado escribiendo en escritorio y móvil.
+- **Firma:** "Elaborado por ondatasolution.com" (link) al pie del login, del menú del backoffice y del portal (`components/ui/Credit.tsx`).
+- **Botones:** sin flechas (→ / ←); el principal muestra un brillo que lo cruza al pasar el mouse, además de elevarse; anillo de enfoque para teclado.
+- **Seguridad (revisión de datos):**
+  - Descarga de archivos: un asesor sin "ver todos los clientes" ya no puede bajar documentos de clientes que no tiene asignados (antes bastaba con tener el link; los nombres de archivo son aleatorios, por lo que el riesgo era bajo).
+  - Pasos y notificaciones de una unidad (`/api/projects/[id]/steps`, `/steps/[stepId]`, `/notifications`): ahora validan que la unidad sea de un cliente visible para el usuario y que el paso pertenezca a esa unidad.
+  - Eliminar cliente valida el alcance del usuario.
+
 ### 2026-12-18 — Historial de git reescrito para quitar la firma de Claude
 - **Tipo:** mantenimiento del repositorio
 - **Qué se hizo:** a pedido del usuario se quitaron las líneas "Co-Authored-By: Claude…" de los 16 commits que las tenían (`git filter-branch --msg-filter`) y se hizo push forzado a `master`. El código no cambió (árbol idéntico al anterior); cambian los hashes de todos los commits, y los de esta bitácora ya se actualizaron a los nuevos.

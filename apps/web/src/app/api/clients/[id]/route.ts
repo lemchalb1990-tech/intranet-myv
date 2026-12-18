@@ -120,6 +120,9 @@ export async function DELETE(
   if (!guard.ok) return guard.response;
 
   const { id } = await params;
+  if (!(await canAccessClient(guard.ctx, id))) {
+    return NextResponse.json({ error: "Cliente no encontrado" }, { status: 404 });
+  }
 
   await prisma.client.delete({ where: { id } });
   return NextResponse.json({ ok: true });

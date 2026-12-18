@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Credit from "@/components/ui/Credit";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { CONSENT_TEXT } from "@/lib/estado-situacion";
@@ -93,6 +94,9 @@ export default function PortalShell({ children, user, needsConsent = false }: Pr
       </header>
 
       <main className="portal-main max-w-[1180px] mx-auto px-4 md:px-6 py-8">{children}</main>
+      <footer className="max-w-[1180px] mx-auto px-4 md:px-6 pb-8 print:hidden">
+        <Credit className="text-slate-400" />
+      </footer>
 
       {consentPending && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">

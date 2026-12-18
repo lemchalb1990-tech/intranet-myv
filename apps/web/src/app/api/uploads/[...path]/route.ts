@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
+import { getStaffContext } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { getFilePath } from "@/lib/storage";
 import fs from "fs";
@@ -38,6 +39,17 @@ export async function GET(
         select: { id: true },
       });
       if (!owns) return NextResponse.json({ error: "Archivo no encontrado" }, { status: 404 });
+    } else if (session.role !== "CLIENT" && !SHARED_FOLDERS.has(folder) && folder !== "capacitacion") {
+      // Documentos de clientes: un asesor solo descarga los de sus clientes asignados.
+      const ctx = await getStaffContext();
+      if (!ctx) return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+      if (!ctx.can("clients.view_all")) {
+        const fileUrl = `/api/uploads/${relative}`;
+        const doc = await prisma.document.findFirst({ where: { fileUrl }, select: { client: { select: { executiveId: true } } } });
+        if (doc && doc.client.executiveId !== ctx.session.userId) {
+          return NextResponse.json({ error: "Archivo no encontrado" }, { status: 404 });
+        }
+      }
     }
   }
 

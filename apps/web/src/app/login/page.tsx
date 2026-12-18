@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Credit from "@/components/ui/Credit";
 import { useRouter } from "next/navigation";
 import { formatRut, validateRut } from "@/lib/rut";
 
@@ -42,8 +43,10 @@ export default function LoginPage() {
 
   function handleIdentifierChange(e: React.ChangeEvent<HTMLInputElement>) {
     const value = e.target.value;
-    if (value.includes("@")) {
-      setIdentifier(value);
+    // Solo se da formato de RUT si lo escrito parece un RUT (números, puntos, guion y K).
+    // Antes se borraban las letras, y no se podía escribir un correo antes de llegar a la "@".
+    if (!/^[0-9kK.\-\s]*$/.test(value)) {
+      setIdentifier(value.trimStart());
     } else {
       const raw = value.replace(/[^0-9kK]/g, "");
       if (raw.length <= 9) {
@@ -172,7 +175,7 @@ export default function LoginPage() {
             disabled={loading}
             className="btn-brand mt-6 w-full h-[42px] rounded-full text-[13px] font-semibold uppercase tracking-wide transition disabled:opacity-60"
           >
-            {loading ? "Ingresando..." : <>Ingresar <span className="btn-arrow">→</span></>}
+            {loading ? "Ingresando..." : "Ingresar"}
           </button>
 
           {/* Ingreso del equipo con Microsoft 365: aparece solo cuando está configurado */}
@@ -191,6 +194,7 @@ export default function LoginPage() {
             </a>
           )}
         </form>
+        <Credit className="mt-10 text-center text-slate-400" />
       </section>
     </div>
   );

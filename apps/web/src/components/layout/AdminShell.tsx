@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Credit from "@/components/ui/Credit";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ROLE_LABELS, type AnyRole, type Permission } from "@/lib/permissions";
@@ -247,6 +248,7 @@ export default function AdminShell({ children, user, permissions }: Props) {
             </svg>
           </button>
         </div>
+        <Credit className="px-2 mt-3 text-white/40" />
       </div>
     </div>
   );
