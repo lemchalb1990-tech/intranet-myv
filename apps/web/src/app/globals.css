@@ -73,14 +73,10 @@ h1, h2, h3, .font-heading {
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
-.page-title::after {
-  content: "";
-  display: block;
-  width: 42px;
-  height: 3px;
-  margin-top: 6px;
-  border-radius: 2px;
-  background: var(--color-brand);
+/* Rayita como fondo, con el mismo espacio arriba y abajo: el texto queda centrado con el buscador. */
+.page-title {
+  padding: 7px 0;
+  background: linear-gradient(var(--color-brand), var(--color-brand)) no-repeat left bottom / 34px 3px;
 }
 .app-main h2 {
   color: var(--color-navy);

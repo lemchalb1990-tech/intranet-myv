@@ -177,10 +177,7 @@ export default function ClientDetailPage() {
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-[13px] text-slate-500">
-          <Link href="/admin/clientes" className="hover:text-brand">Clientes</Link> / {formatRut(client.user.rut)}
-        </p>
-        <h1>{client.user.name}</h1>
+        <h1>Ficha del cliente</h1>
       </div>
 
       {/* Ficha del cliente, como en la maqueta */}
@@ -207,6 +204,16 @@ export default function ClientDetailPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {can("clients.edit") && !(client.user.activatedAt || client.user.lastLoginAt) && (
+            <button
+              onClick={sendActivation}
+              disabled={activation.sending}
+              title={client.user.activationExpiresAt && new Date(client.user.activationExpiresAt) > new Date() ? `Link vigente hasta ${dt(client.user.activationExpiresAt)}` : "Correo de bienvenida con su link personal (vence en 72 horas)"}
+              className="btn-outline border bg-white h-9 text-[13px] hover:bg-slate-50 disabled:opacity-60"
+            >
+              {activation.sending ? "Enviando…" : client.user.activationExpiresAt && new Date(client.user.activationExpiresAt) > new Date() ? "Reenviar link de activación" : "Enviar link de activación"}
+            </button>
+          )}
           {can("documents.request") && (
             <button onClick={() => setShowShareModal(true)} className="btn-outline border bg-white h-9 text-[13px] hover:bg-slate-50">
               Compartir promesa / oferta
@@ -234,55 +241,21 @@ export default function ClientDetailPage() {
             </button>
           )}
         </div>
-      </div>
-
-      {/* Acceso al portal: link de activación (correo de bienvenida) */}
-      {(() => {
-        const u = client.user;
-        const activado = !!(u.activatedAt || u.lastLoginAt);
-        const vigente = u.activationExpiresAt && new Date(u.activationExpiresAt) > new Date();
-        // Con el portal ya activado, el acceso se muestra en "Equipo asignado" (columna izquierda).
-        if (activado && !activation.url && !activation.error) return null;
-        return (
-          <div className={`rounded-xl border px-5 py-3.5 flex flex-wrap items-center gap-3 ${activado ? "bg-white" : "bg-[#fdf8e7] border-[#f3d98b]"}`}>
-            <div className="flex-1 min-w-[240px] text-[13px]">
-              <p className="font-semibold text-navy">
-                {activado ? "Portal activado" : vigente ? "Link de activación enviado, aún sin activar" : "El cliente aún no activa su cuenta del portal"}
-              </p>
-              <p className="text-slate-500">
-                {activado
-                  ? `Último ingreso: ${u.lastLoginAt ? format(new Date(u.lastLoginAt), "d MMM yyyy HH:mm", { locale: es }) : "—"}. Si olvidó su clave, envíale un link nuevo para crear otra.`
-                  : vigente
-                    ? `El link vence el ${format(new Date(u.activationExpiresAt!), "d MMM yyyy HH:mm", { locale: es })}.`
-                    : "Envíale el correo de bienvenida con su link personal (vence en 72 horas)."}
-              </p>
-              {activation.url && (
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <input readOnly value={activation.url} onFocus={(e) => e.target.select()} className="flex-1 min-w-[220px] h-8 px-2.5 rounded-md border border-[#cfd6e2] bg-white text-xs text-slate-600" />
-                  <button onClick={copyActivation} className="btn-outline border bg-white h-8 text-xs hover:bg-slate-50">
-                    {activation.copied ? "Copiado ✓" : "Copiar link"}
-                  </button>
-                </div>
-              )}
-              {activation.url && (
-                <p className={`mt-1 text-xs ${activation.emailStatus === "SENT" ? "text-emerald-700" : "text-amber-800"}`}>
-                  {activation.emailStatus === "SENT"
-                    ? `Correo enviado a ${u.email}.`
-                    : activation.emailStatus === "NOT_CONFIGURED"
-                      ? "El correo de la plataforma no está configurado: copia el link y envíaselo por otro medio."
-                      : "No se pudo enviar el correo: copia el link y envíaselo por otro medio."}
-                </p>
-              )}
-              {activation.error && <p className="mt-1 text-xs text-red-600">{activation.error}</p>}
-            </div>
-            {can("clients.edit") && (
-              <button onClick={sendActivation} disabled={activation.sending} className={`${activado ? "btn-outline border bg-white hover:bg-slate-50" : "btn-brand"} h-9 text-[13px] disabled:opacity-60`}>
-                {activation.sending ? "Enviando..." : activado ? "Enviar link para nueva clave" : vigente ? "Reenviar link" : "Enviar link de activación"}
-              </button>
+        {(activation.url || activation.error) && (
+          <div className="basis-full flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100 text-xs">
+            {activation.url && (
+              <>
+                <input readOnly value={activation.url} onFocus={(e) => e.target.select()} className="flex-1 min-w-[220px] h-8 px-2.5 rounded-md border border-[#cfd6e2] bg-white text-xs text-slate-600" />
+                <button onClick={copyActivation} className="btn-outline border bg-white h-8 text-xs hover:bg-slate-50">{activation.copied ? "Copiado ✓" : "Copiar link"}</button>
+                <span className={activation.emailStatus === "SENT" ? "text-emerald-700" : "text-amber-800"}>
+                  {activation.emailStatus === "SENT" ? `Correo enviado a ${client.user.email}.` : "El correo no salió (falta configurar el proveedor): copia el link y envíaselo por otro medio."}
+                </span>
+              </>
             )}
+            {activation.error && <span className="text-red-600">{activation.error}</span>}
           </div>
-        );
-      })()}
+        )}
+      </div>
 
       <div className="grid gap-3 grid-cols-2 md:grid-cols-5">
         {tiles.map((t) => (

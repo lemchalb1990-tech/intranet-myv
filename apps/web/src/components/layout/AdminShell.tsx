@@ -350,14 +350,14 @@ export default function AdminShell({ children, user, permissions }: Props) {
 
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden print:overflow-visible">
         {/* Barra superior: buscador de clientes y avisos */}
-        <header className="print:hidden flex items-center gap-3 px-4 md:px-7 h-16 bg-white border-b border-[#e3e8f0] flex-shrink-0">
+        <header className="print:hidden flex items-center gap-3 px-4 md:px-7 h-16 bg-canvas flex-shrink-0">
           <button onClick={() => setSidebarOpen(true)} className="md:hidden p-1 rounded-lg hover:bg-slate-100" aria-label="Abrir menú">
             <svg className="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
           {pageTitle ? (
-            <p className="page-title flex-1 min-w-0 truncate text-lg md:text-[22px] pb-0.5" aria-hidden="true">{pageTitle}</p>
+            <p className="page-title flex-1 min-w-0 truncate text-[17px] md:text-[19px]" aria-hidden="true">{pageTitle}</p>
           ) : (
             <>
               <img src="/brand/mv-isotipo.png" alt="M&V" className="md:hidden h-6 w-auto" />
@@ -376,7 +376,7 @@ export default function AdminShell({ children, user, permissions }: Props) {
                 }
               }}
               placeholder="Buscar por RUT, nombre o correo..."
-              className="w-full h-9 px-3.5 rounded-lg border border-[#dfe4ec] bg-[#f6f8fb] text-sm text-[#1f2a3d] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
+              className="w-full h-9 px-3.5 rounded-lg border border-[#dfe4ec] bg-white text-sm text-[#1f2a3d] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand"
             />
           </form>
           <Link
@@ -395,7 +395,7 @@ export default function AdminShell({ children, user, permissions }: Props) {
           </Link>
         </header>
 
-        <main ref={mainRef} className="app-main flex-1 overflow-y-auto px-4 py-6 md:px-7 md:py-7 print:overflow-visible print:p-0 flex flex-col">
+        <main ref={mainRef} className="app-main flex-1 overflow-y-auto px-4 pt-3 pb-6 md:px-7 md:pt-3.5 md:pb-7 print:overflow-visible print:p-0 flex flex-col">
           <div className="flex-1">{children}</div>
           <footer className="pt-10 print:hidden">
             <Credit className="text-center text-slate-400" />

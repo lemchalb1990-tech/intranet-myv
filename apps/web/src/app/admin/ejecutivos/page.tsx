@@ -56,10 +56,9 @@ export default function EjecutivosPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-end">
         <div>
           <h1 className="text-xl font-semibold text-slate-800">Equipo</h1>
-          <p className="text-sm text-slate-500 mt-0.5">{executives.length} usuario(s). El perfil define qué puede ver y hacer cada uno.</p>
         </div>
         <button
           onClick={() => setShowModal(true)}

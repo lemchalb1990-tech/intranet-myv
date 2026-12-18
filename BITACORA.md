@@ -68,6 +68,12 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Franja superior gris, ficha del cliente y subtítulos
+- **Tipo:** diseño
+- **Franja superior:** sin la barra blanca (mismo gris del fondo); título más chico (19 px) y centrado con el buscador (la rayita azul es un fondo con el mismo espacio arriba y abajo); buscador blanco. Espacio superior del contenido a la mitad.
+- **Ficha del cliente:** título "Ficha del cliente" en la franja (el nombre ya está en la tarjeta); sin "Clientes / RUT"; se quitó el aviso "El cliente aún no activa su cuenta…" y el botón "Enviar/Reenviar link de activación" quedó en las acciones de la ficha (el link y el estado del correo aparecen debajo al enviarlo). Con el portal activo, el acceso sigue en "Equipo asignado".
+- **Contadores quitados:** "N cliente(s) registrado(s)", "N documento(s)", "N inmobiliaria(s)", "N plantilla(s)", "N usuario(s)".
+
 ### 2026-12-18 — Estado de Situación como la maqueta, animación de ingreso, pipeline y ficha del cliente
 - **Tipo:** diseño / funcionalidad
 - **Estado de Situación (maqueta 06):** formulario por pasos (8) con menú lateral, una sección a la vez con "Paso N de 8", tablas Titular/Codeudor, montos con formato `$ 1.850.000`, renta total calculada, "Guardar y seguir" e historial de cambios a la derecha (cliente, link personal y equipo). Las API pública y del portal devuelven los últimos cambios.

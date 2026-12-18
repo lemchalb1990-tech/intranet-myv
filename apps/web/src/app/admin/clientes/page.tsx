@@ -45,10 +45,9 @@ function ClientesList() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-end">
         <div>
           <h1 className="text-xl font-semibold text-slate-800">Clientes</h1>
-          <p className="text-sm text-slate-500 mt-0.5">{clients.length} cliente(s) registrado(s)</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
         <button

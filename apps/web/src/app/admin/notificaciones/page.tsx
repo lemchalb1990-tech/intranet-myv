@@ -358,10 +358,9 @@ export default function NotificacionesPage() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-end">
         <div>
           <h1 className="text-xl font-semibold text-slate-800">Notificaciones predeterminadas</h1>
-          <p className="text-sm text-slate-500 mt-0.5">{templates.length} plantilla(s) de correo</p>
         </div>
         <button
           onClick={() => { setEditTemplate(null); setShowModal(true); }}

@@ -61,7 +61,6 @@ export default function DocumentosPage() {
     <div className="max-w-5xl mx-auto space-y-5">
       <div>
         <h1 className="text-xl font-semibold text-slate-800">Documentos</h1>
-        <p className="text-sm text-slate-500 mt-0.5">{filtered.length} documento(s)</p>
       </div>
 
       <div className="flex gap-2 flex-wrap">
