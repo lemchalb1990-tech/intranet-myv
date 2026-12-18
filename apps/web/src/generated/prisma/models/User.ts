@@ -40,6 +40,7 @@ export type UserMinAggregateOutputType = {
   lastLoginAt: Date | null
   activationTokenHash: string | null
   activationExpiresAt: Date | null
+  passwordChangedAt: Date | null
   activatedAt: Date | null
   notifyPreference: string | null
 }
@@ -60,6 +61,7 @@ export type UserMaxAggregateOutputType = {
   lastLoginAt: Date | null
   activationTokenHash: string | null
   activationExpiresAt: Date | null
+  passwordChangedAt: Date | null
   activatedAt: Date | null
   notifyPreference: string | null
 }
@@ -80,6 +82,7 @@ export type UserCountAggregateOutputType = {
   lastLoginAt: number
   activationTokenHash: number
   activationExpiresAt: number
+  passwordChangedAt: number
   activatedAt: number
   notifyPreference: number
   _all: number
@@ -102,6 +105,7 @@ export type UserMinAggregateInputType = {
   lastLoginAt?: true
   activationTokenHash?: true
   activationExpiresAt?: true
+  passwordChangedAt?: true
   activatedAt?: true
   notifyPreference?: true
 }
@@ -122,6 +126,7 @@ export type UserMaxAggregateInputType = {
   lastLoginAt?: true
   activationTokenHash?: true
   activationExpiresAt?: true
+  passwordChangedAt?: true
   activatedAt?: true
   notifyPreference?: true
 }
@@ -142,6 +147,7 @@ export type UserCountAggregateInputType = {
   lastLoginAt?: true
   activationTokenHash?: true
   activationExpiresAt?: true
+  passwordChangedAt?: true
   activatedAt?: true
   notifyPreference?: true
   _all?: true
@@ -235,6 +241,7 @@ export type UserGroupByOutputType = {
   lastLoginAt: Date | null
   activationTokenHash: string | null
   activationExpiresAt: Date | null
+  passwordChangedAt: Date | null
   activatedAt: Date | null
   notifyPreference: string
   _count: UserCountAggregateOutputType | null
@@ -276,6 +283,7 @@ export type UserWhereInput = {
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   activationTokenHash?: Prisma.StringNullableFilter<"User"> | string | null
   activationExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  passwordChangedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   activatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   notifyPreference?: Prisma.StringFilter<"User"> | string
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
@@ -285,6 +293,8 @@ export type UserWhereInput = {
   reviewedDocuments?: Prisma.DocumentListRelationFilter
   requestedDocuments?: Prisma.DocumentListRelationFilter
   completedSteps?: Prisma.UnitStepListRelationFilter
+  tasksAssigned?: Prisma.TaskListRelationFilter
+  tasksCreated?: Prisma.TaskListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -303,6 +313,7 @@ export type UserOrderByWithRelationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activationTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
   activationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordChangedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notifyPreference?: Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
@@ -312,6 +323,8 @@ export type UserOrderByWithRelationInput = {
   reviewedDocuments?: Prisma.DocumentOrderByRelationAggregateInput
   requestedDocuments?: Prisma.DocumentOrderByRelationAggregateInput
   completedSteps?: Prisma.UnitStepOrderByRelationAggregateInput
+  tasksAssigned?: Prisma.TaskOrderByRelationAggregateInput
+  tasksCreated?: Prisma.TaskOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -333,6 +346,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   activationExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  passwordChangedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   activatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   notifyPreference?: Prisma.StringFilter<"User"> | string
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
@@ -342,6 +356,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reviewedDocuments?: Prisma.DocumentListRelationFilter
   requestedDocuments?: Prisma.DocumentListRelationFilter
   completedSteps?: Prisma.UnitStepListRelationFilter
+  tasksAssigned?: Prisma.TaskListRelationFilter
+  tasksCreated?: Prisma.TaskListRelationFilter
 }, "id" | "rut" | "email" | "microsoftOid" | "activationTokenHash">
 
 export type UserOrderByWithAggregationInput = {
@@ -360,6 +376,7 @@ export type UserOrderByWithAggregationInput = {
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activationTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
   activationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  passwordChangedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   notifyPreference?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -386,6 +403,7 @@ export type UserScalarWhereWithAggregatesInput = {
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   activationTokenHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   activationExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  passwordChangedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   activatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   notifyPreference?: Prisma.StringWithAggregatesFilter<"User"> | string
 }
@@ -406,6 +424,7 @@ export type UserCreateInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -415,6 +434,8 @@ export type UserCreateInput = {
   reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -433,6 +454,7 @@ export type UserUncheckedCreateInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -442,6 +464,8 @@ export type UserUncheckedCreateInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -460,6 +484,7 @@ export type UserUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -469,6 +494,8 @@ export type UserUpdateInput = {
   reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -487,6 +514,7 @@ export type UserUncheckedUpdateInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -496,6 +524,8 @@ export type UserUncheckedUpdateInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -514,6 +544,7 @@ export type UserCreateManyInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
 }
@@ -534,6 +565,7 @@ export type UserUpdateManyMutationInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -554,6 +586,7 @@ export type UserUncheckedUpdateManyInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
 }
@@ -574,6 +607,7 @@ export type UserCountOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   activationTokenHash?: Prisma.SortOrder
   activationExpiresAt?: Prisma.SortOrder
+  passwordChangedAt?: Prisma.SortOrder
   activatedAt?: Prisma.SortOrder
   notifyPreference?: Prisma.SortOrder
 }
@@ -594,6 +628,7 @@ export type UserMaxOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   activationTokenHash?: Prisma.SortOrder
   activationExpiresAt?: Prisma.SortOrder
+  passwordChangedAt?: Prisma.SortOrder
   activatedAt?: Prisma.SortOrder
   notifyPreference?: Prisma.SortOrder
 }
@@ -614,6 +649,7 @@ export type UserMinOrderByAggregateInput = {
   lastLoginAt?: Prisma.SortOrder
   activationTokenHash?: Prisma.SortOrder
   activationExpiresAt?: Prisma.SortOrder
+  passwordChangedAt?: Prisma.SortOrder
   activatedAt?: Prisma.SortOrder
   notifyPreference?: Prisma.SortOrder
 }
@@ -760,6 +796,36 @@ export type UserUpdateOneWithoutAccessLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAccessLogsInput, Prisma.UserUpdateWithoutAccessLogsInput>, Prisma.UserUncheckedUpdateWithoutAccessLogsInput>
 }
 
+export type UserCreateNestedOneWithoutTasksAssignedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksAssignedInput, Prisma.UserUncheckedCreateWithoutTasksAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksAssignedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutTasksCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksCreatedInput, Prisma.UserUncheckedCreateWithoutTasksCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutTasksAssignedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksAssignedInput, Prisma.UserUncheckedCreateWithoutTasksAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksAssignedInput
+  upsert?: Prisma.UserUpsertWithoutTasksAssignedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTasksAssignedInput, Prisma.UserUpdateWithoutTasksAssignedInput>, Prisma.UserUncheckedUpdateWithoutTasksAssignedInput>
+}
+
+export type UserUpdateOneWithoutTasksCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutTasksCreatedInput, Prisma.UserUncheckedCreateWithoutTasksCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksCreatedInput
+  upsert?: Prisma.UserUpsertWithoutTasksCreatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTasksCreatedInput, Prisma.UserUpdateWithoutTasksCreatedInput>, Prisma.UserUncheckedUpdateWithoutTasksCreatedInput>
+}
+
 export type UserCreateWithoutClientInput = {
   id?: string
   rut?: string | null
@@ -776,6 +842,7 @@ export type UserCreateWithoutClientInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
@@ -784,6 +851,8 @@ export type UserCreateWithoutClientInput = {
   reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutClientInput = {
@@ -802,6 +871,7 @@ export type UserUncheckedCreateWithoutClientInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
@@ -810,6 +880,8 @@ export type UserUncheckedCreateWithoutClientInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutClientInput = {
@@ -833,6 +905,7 @@ export type UserCreateWithoutAssignedClientsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -841,6 +914,8 @@ export type UserCreateWithoutAssignedClientsInput = {
   reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAssignedClientsInput = {
@@ -859,6 +934,7 @@ export type UserUncheckedCreateWithoutAssignedClientsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -867,6 +943,8 @@ export type UserUncheckedCreateWithoutAssignedClientsInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAssignedClientsInput = {
@@ -901,6 +979,7 @@ export type UserUpdateWithoutClientInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
@@ -909,6 +988,8 @@ export type UserUpdateWithoutClientInput = {
   reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutClientInput = {
@@ -927,6 +1008,7 @@ export type UserUncheckedUpdateWithoutClientInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
@@ -935,6 +1017,8 @@ export type UserUncheckedUpdateWithoutClientInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutAssignedClientsInput = {
@@ -964,6 +1048,7 @@ export type UserUpdateWithoutAssignedClientsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -972,6 +1057,8 @@ export type UserUpdateWithoutAssignedClientsInput = {
   reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAssignedClientsInput = {
@@ -990,6 +1077,7 @@ export type UserUncheckedUpdateWithoutAssignedClientsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -998,6 +1086,8 @@ export type UserUncheckedUpdateWithoutAssignedClientsInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutCompletedStepsInput = {
@@ -1016,6 +1106,7 @@ export type UserCreateWithoutCompletedStepsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -1024,6 +1115,8 @@ export type UserCreateWithoutCompletedStepsInput = {
   assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
   reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutCompletedStepsInput = {
@@ -1042,6 +1135,7 @@ export type UserUncheckedCreateWithoutCompletedStepsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -1050,6 +1144,8 @@ export type UserUncheckedCreateWithoutCompletedStepsInput = {
   assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
   reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutCompletedStepsInput = {
@@ -1084,6 +1180,7 @@ export type UserUpdateWithoutCompletedStepsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -1092,6 +1189,8 @@ export type UserUpdateWithoutCompletedStepsInput = {
   assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
   reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCompletedStepsInput = {
@@ -1110,6 +1209,7 @@ export type UserUncheckedUpdateWithoutCompletedStepsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -1118,6 +1218,8 @@ export type UserUncheckedUpdateWithoutCompletedStepsInput = {
   assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
   reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutRequestedDocumentsInput = {
@@ -1136,6 +1238,7 @@ export type UserCreateWithoutRequestedDocumentsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -1144,6 +1247,8 @@ export type UserCreateWithoutRequestedDocumentsInput = {
   assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
   reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
   completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutRequestedDocumentsInput = {
@@ -1162,6 +1267,7 @@ export type UserUncheckedCreateWithoutRequestedDocumentsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -1170,6 +1276,8 @@ export type UserUncheckedCreateWithoutRequestedDocumentsInput = {
   assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
   reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
   completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutRequestedDocumentsInput = {
@@ -1193,6 +1301,7 @@ export type UserCreateWithoutReviewedDocumentsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -1201,6 +1310,8 @@ export type UserCreateWithoutReviewedDocumentsInput = {
   assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
   requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutReviewedDocumentsInput = {
@@ -1219,6 +1330,7 @@ export type UserUncheckedCreateWithoutReviewedDocumentsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -1227,6 +1339,8 @@ export type UserUncheckedCreateWithoutReviewedDocumentsInput = {
   assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
   requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutReviewedDocumentsInput = {
@@ -1261,6 +1375,7 @@ export type UserUpdateWithoutRequestedDocumentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -1269,6 +1384,8 @@ export type UserUpdateWithoutRequestedDocumentsInput = {
   assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
   reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
   completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRequestedDocumentsInput = {
@@ -1287,6 +1404,7 @@ export type UserUncheckedUpdateWithoutRequestedDocumentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -1295,6 +1413,8 @@ export type UserUncheckedUpdateWithoutRequestedDocumentsInput = {
   assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
   reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
   completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUpsertWithoutReviewedDocumentsInput = {
@@ -1324,6 +1444,7 @@ export type UserUpdateWithoutReviewedDocumentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -1332,6 +1453,8 @@ export type UserUpdateWithoutReviewedDocumentsInput = {
   assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
   requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedDocumentsInput = {
@@ -1350,6 +1473,7 @@ export type UserUncheckedUpdateWithoutReviewedDocumentsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -1358,6 +1482,8 @@ export type UserUncheckedUpdateWithoutReviewedDocumentsInput = {
   assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
   requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutVentasInput = {
@@ -1376,6 +1502,7 @@ export type UserCreateWithoutVentasInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -1384,6 +1511,8 @@ export type UserCreateWithoutVentasInput = {
   reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutVentasInput = {
@@ -1402,6 +1531,7 @@ export type UserUncheckedCreateWithoutVentasInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -1410,6 +1540,8 @@ export type UserUncheckedCreateWithoutVentasInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutVentasInput = {
@@ -1444,6 +1576,7 @@ export type UserUpdateWithoutVentasInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -1452,6 +1585,8 @@ export type UserUpdateWithoutVentasInput = {
   reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutVentasInput = {
@@ -1470,6 +1605,7 @@ export type UserUncheckedUpdateWithoutVentasInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -1478,6 +1614,8 @@ export type UserUncheckedUpdateWithoutVentasInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutAccessLogsInput = {
@@ -1496,6 +1634,7 @@ export type UserCreateWithoutAccessLogsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
@@ -1504,6 +1643,8 @@ export type UserCreateWithoutAccessLogsInput = {
   reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAccessLogsInput = {
@@ -1522,6 +1663,7 @@ export type UserUncheckedCreateWithoutAccessLogsInput = {
   lastLoginAt?: Date | string | null
   activationTokenHash?: string | null
   activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
   activatedAt?: Date | string | null
   notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
@@ -1530,6 +1672,8 @@ export type UserUncheckedCreateWithoutAccessLogsInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
   requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
   completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAccessLogsInput = {
@@ -1564,6 +1708,7 @@ export type UserUpdateWithoutAccessLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
@@ -1572,6 +1717,8 @@ export type UserUpdateWithoutAccessLogsInput = {
   reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccessLogsInput = {
@@ -1590,6 +1737,7 @@ export type UserUncheckedUpdateWithoutAccessLogsInput = {
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
@@ -1598,6 +1746,272 @@ export type UserUncheckedUpdateWithoutAccessLogsInput = {
   reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
   requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
   completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutTasksAssignedInput = {
+  id?: string
+  rut?: string | null
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  microsoftOid?: string | null
+  lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
+  client?: Prisma.ClientCreateNestedOneWithoutUserInput
+  accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
+  ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
+  assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
+  reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
+  requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
+  completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksCreated?: Prisma.TaskCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutTasksAssignedInput = {
+  id?: string
+  rut?: string | null
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  microsoftOid?: string | null
+  lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
+  client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
+  accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
+  ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
+  assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
+  reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
+  completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksCreated?: Prisma.TaskUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutTasksAssignedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksAssignedInput, Prisma.UserUncheckedCreateWithoutTasksAssignedInput>
+}
+
+export type UserCreateWithoutTasksCreatedInput = {
+  id?: string
+  rut?: string | null
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  microsoftOid?: string | null
+  lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
+  client?: Prisma.ClientCreateNestedOneWithoutUserInput
+  accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
+  ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
+  assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
+  reviewedDocuments?: Prisma.DocumentCreateNestedManyWithoutReviewedByInput
+  requestedDocuments?: Prisma.DocumentCreateNestedManyWithoutRequestedByInput
+  completedSteps?: Prisma.UnitStepCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserUncheckedCreateWithoutTasksCreatedInput = {
+  id?: string
+  rut?: string | null
+  name: string
+  email: string
+  password: string
+  role?: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  consentAt?: Date | string | null
+  consentVersion?: string | null
+  microsoftOid?: string | null
+  lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  passwordChangedAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
+  client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
+  accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
+  ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
+  assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
+  reviewedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutReviewedByInput
+  requestedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutRequestedByInput
+  completedSteps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutCompletedByInput
+  tasksAssigned?: Prisma.TaskUncheckedCreateNestedManyWithoutAssignedToInput
+}
+
+export type UserCreateOrConnectWithoutTasksCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksCreatedInput, Prisma.UserUncheckedCreateWithoutTasksCreatedInput>
+}
+
+export type UserUpsertWithoutTasksAssignedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTasksAssignedInput, Prisma.UserUncheckedUpdateWithoutTasksAssignedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksAssignedInput, Prisma.UserUncheckedCreateWithoutTasksAssignedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTasksAssignedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTasksAssignedInput, Prisma.UserUncheckedUpdateWithoutTasksAssignedInput>
+}
+
+export type UserUpdateWithoutTasksAssignedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
+  client?: Prisma.ClientUpdateOneWithoutUserNestedInput
+  accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
+  ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
+  assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
+  reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
+  requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
+  completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksCreated?: Prisma.TaskUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTasksAssignedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
+  client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
+  accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
+  ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
+  assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
+  reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
+  completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksCreated?: Prisma.TaskUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUpsertWithoutTasksCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutTasksCreatedInput, Prisma.UserUncheckedUpdateWithoutTasksCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutTasksCreatedInput, Prisma.UserUncheckedCreateWithoutTasksCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutTasksCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutTasksCreatedInput, Prisma.UserUncheckedUpdateWithoutTasksCreatedInput>
+}
+
+export type UserUpdateWithoutTasksCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
+  client?: Prisma.ClientUpdateOneWithoutUserNestedInput
+  accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
+  ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
+  assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
+  reviewedDocuments?: Prisma.DocumentUpdateManyWithoutReviewedByNestedInput
+  requestedDocuments?: Prisma.DocumentUpdateManyWithoutRequestedByNestedInput
+  completedSteps?: Prisma.UnitStepUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUpdateManyWithoutAssignedToNestedInput
+}
+
+export type UserUncheckedUpdateWithoutTasksCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  rut?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  consentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  passwordChangedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
+  client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
+  accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
+  ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
+  assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
+  reviewedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutReviewedByNestedInput
+  requestedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutRequestedByNestedInput
+  completedSteps?: Prisma.UnitStepUncheckedUpdateManyWithoutCompletedByNestedInput
+  tasksAssigned?: Prisma.TaskUncheckedUpdateManyWithoutAssignedToNestedInput
 }
 
 
@@ -1612,6 +2026,8 @@ export type UserCountOutputType = {
   reviewedDocuments: number
   requestedDocuments: number
   completedSteps: number
+  tasksAssigned: number
+  tasksCreated: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1621,6 +2037,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   reviewedDocuments?: boolean | UserCountOutputTypeCountReviewedDocumentsArgs
   requestedDocuments?: boolean | UserCountOutputTypeCountRequestedDocumentsArgs
   completedSteps?: boolean | UserCountOutputTypeCountCompletedStepsArgs
+  tasksAssigned?: boolean | UserCountOutputTypeCountTasksAssignedArgs
+  tasksCreated?: boolean | UserCountOutputTypeCountTasksCreatedArgs
 }
 
 /**
@@ -1675,6 +2093,20 @@ export type UserCountOutputTypeCountCompletedStepsArgs<ExtArgs extends runtime.T
   where?: Prisma.UnitStepWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTasksAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountTasksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TaskWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1692,6 +2124,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   lastLoginAt?: boolean
   activationTokenHash?: boolean
   activationExpiresAt?: boolean
+  passwordChangedAt?: boolean
   activatedAt?: boolean
   notifyPreference?: boolean
   client?: boolean | Prisma.User$clientArgs<ExtArgs>
@@ -1701,6 +2134,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   reviewedDocuments?: boolean | Prisma.User$reviewedDocumentsArgs<ExtArgs>
   requestedDocuments?: boolean | Prisma.User$requestedDocumentsArgs<ExtArgs>
   completedSteps?: boolean | Prisma.User$completedStepsArgs<ExtArgs>
+  tasksAssigned?: boolean | Prisma.User$tasksAssignedArgs<ExtArgs>
+  tasksCreated?: boolean | Prisma.User$tasksCreatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1720,6 +2155,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lastLoginAt?: boolean
   activationTokenHash?: boolean
   activationExpiresAt?: boolean
+  passwordChangedAt?: boolean
   activatedAt?: boolean
   notifyPreference?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1740,6 +2176,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   lastLoginAt?: boolean
   activationTokenHash?: boolean
   activationExpiresAt?: boolean
+  passwordChangedAt?: boolean
   activatedAt?: boolean
   notifyPreference?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1760,11 +2197,12 @@ export type UserSelectScalar = {
   lastLoginAt?: boolean
   activationTokenHash?: boolean
   activationExpiresAt?: boolean
+  passwordChangedAt?: boolean
   activatedAt?: boolean
   notifyPreference?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rut" | "name" | "email" | "password" | "role" | "isActive" | "createdAt" | "updatedAt" | "consentAt" | "consentVersion" | "microsoftOid" | "lastLoginAt" | "activationTokenHash" | "activationExpiresAt" | "activatedAt" | "notifyPreference", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rut" | "name" | "email" | "password" | "role" | "isActive" | "createdAt" | "updatedAt" | "consentAt" | "consentVersion" | "microsoftOid" | "lastLoginAt" | "activationTokenHash" | "activationExpiresAt" | "passwordChangedAt" | "activatedAt" | "notifyPreference", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.User$clientArgs<ExtArgs>
   accessLogs?: boolean | Prisma.User$accessLogsArgs<ExtArgs>
@@ -1773,6 +2211,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reviewedDocuments?: boolean | Prisma.User$reviewedDocumentsArgs<ExtArgs>
   requestedDocuments?: boolean | Prisma.User$requestedDocumentsArgs<ExtArgs>
   completedSteps?: boolean | Prisma.User$completedStepsArgs<ExtArgs>
+  tasksAssigned?: boolean | Prisma.User$tasksAssignedArgs<ExtArgs>
+  tasksCreated?: boolean | Prisma.User$tasksCreatedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1788,6 +2228,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     reviewedDocuments: Prisma.$DocumentPayload<ExtArgs>[]
     requestedDocuments: Prisma.$DocumentPayload<ExtArgs>[]
     completedSteps: Prisma.$UnitStepPayload<ExtArgs>[]
+    tasksAssigned: Prisma.$TaskPayload<ExtArgs>[]
+    tasksCreated: Prisma.$TaskPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1805,6 +2247,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     lastLoginAt: Date | null
     activationTokenHash: string | null
     activationExpiresAt: Date | null
+    /**
+     * Al cambiar la clave se cierran las sesiones abiertas antes de esa hora.
+     */
+    passwordChangedAt: Date | null
     activatedAt: Date | null
     notifyPreference: string
   }, ExtArgs["result"]["user"]>
@@ -2208,6 +2654,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   reviewedDocuments<T extends Prisma.User$reviewedDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   requestedDocuments<T extends Prisma.User$requestedDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$requestedDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   completedSteps<T extends Prisma.User$completedStepsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$completedStepsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UnitStepPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasksAssigned<T extends Prisma.User$tasksAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tasksCreated<T extends Prisma.User$tasksCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2252,6 +2700,7 @@ export interface UserFieldRefs {
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly activationTokenHash: Prisma.FieldRef<"User", 'String'>
   readonly activationExpiresAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly passwordChangedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly activatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly notifyPreference: Prisma.FieldRef<"User", 'String'>
 }
@@ -2807,6 +3256,54 @@ export type User$completedStepsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.UnitStepScalarFieldEnum | Prisma.UnitStepScalarFieldEnum[]
+}
+
+/**
+ * User.tasksAssigned
+ */
+export type User$tasksAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
+}
+
+/**
+ * User.tasksCreated
+ */
+export type User$tasksCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Task
+   */
+  select?: Prisma.TaskSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Task
+   */
+  omit?: Prisma.TaskOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TaskInclude<ExtArgs> | null
+  where?: Prisma.TaskWhereInput
+  orderBy?: Prisma.TaskOrderByWithRelationInput | Prisma.TaskOrderByWithRelationInput[]
+  cursor?: Prisma.TaskWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TaskScalarFieldEnum | Prisma.TaskScalarFieldEnum[]
 }
 
 /**

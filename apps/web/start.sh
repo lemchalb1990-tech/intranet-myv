@@ -32,7 +32,7 @@ ENDSQL
   fi
 fi
 
-# Nota: aquí había una "verificación" que consultaba la tabla "projects" (no existe: es "Unidad")
+# Nota: aquí había una "verificación" que consultaba la tabla "projects" (las unidades)
 # y, si fallaba, vaciaba _prisma_migrations para volver a correr todo. En Prisma 7
 # `db execute --schema` ya no existe, así que siempre fallaba sin efecto; se quitó porque,
 # de llegar a funcionar, borraría el historial de migraciones de producción.

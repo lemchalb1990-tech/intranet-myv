@@ -71,7 +71,8 @@ export const ModelName = {
   ContentItem: 'ContentItem',
   ContentVersion: 'ContentVersion',
   EmailLog: 'EmailLog',
-  AccessLog: 'AccessLog'
+  AccessLog: 'AccessLog',
+  Task: 'Task'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -106,6 +107,7 @@ export const UserScalarFieldEnum = {
   lastLoginAt: 'lastLoginAt',
   activationTokenHash: 'activationTokenHash',
   activationExpiresAt: 'activationExpiresAt',
+  passwordChangedAt: 'passwordChangedAt',
   activatedAt: 'activatedAt',
   notifyPreference: 'notifyPreference'
 } as const
@@ -194,6 +196,8 @@ export const UnidadScalarFieldEnum = {
   precioListaUF: 'precioListaUF',
   precioEstacionamientoUF: 'precioEstacionamientoUF',
   precioBodegaUF: 'precioBodegaUF',
+  etapa: 'etapa',
+  etapaDesde: 'etapaDesde',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -475,6 +479,28 @@ export const AccessLogScalarFieldEnum = {
 } as const
 
 export type AccessLogScalarFieldEnum = (typeof AccessLogScalarFieldEnum)[keyof typeof AccessLogScalarFieldEnum]
+
+
+export const TaskScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  note: 'note',
+  clientId: 'clientId',
+  unidadId: 'unidadId',
+  assignedToId: 'assignedToId',
+  createdById: 'createdById',
+  dueAt: 'dueAt',
+  remindMinutes: 'remindMinutes',
+  notifyEmail: 'notifyEmail',
+  notifyPlatform: 'notifyPlatform',
+  status: 'status',
+  completedAt: 'completedAt',
+  reminderSentAt: 'reminderSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
 
 
 export const SortOrder = {

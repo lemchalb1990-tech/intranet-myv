@@ -4,7 +4,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { hashPassword } from "@/lib/auth";
 import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
-import { STAFF_ROLES, type StaffRole } from "@/lib/permissions";
+import { logAccess } from "@/lib/access-log";
+import { isStrongPassword } from "@/lib/password-rules";
+import { canAssignRole, isValidEmail } from "@/lib/team-rules";
 import type { Role } from "@/generated/prisma/enums";
 
 const userSelect = {
@@ -53,13 +55,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!STAFF_ROLES.includes(role as StaffRole)) {
-      return NextResponse.json({ error: "Perfil inválido" }, { status: 400 });
+    if (!canAssignRole(guard.ctx.session.role, role)) {
+      return NextResponse.json({ error: "Perfil inválido o sin permiso para asignarlo" }, { status: 400 });
     }
-
-    if (password.length < 6) {
+    if (!isValidEmail(email)) {
+      return NextResponse.json({ error: "Correo inválido" }, { status: 400 });
+    }
+    if (typeof password !== "string" || !isStrongPassword(password)) {
       return NextResponse.json(
-        { error: "La contraseña debe tener al menos 6 caracteres" },
+        { error: "La clave debe tener al menos 10 caracteres, una mayúscula y un número" },
         { status: 400 }
       );
     }
@@ -68,13 +72,14 @@ export async function POST(req: NextRequest) {
 
     const user = await prisma.user.create({
       data: {
-        name,
+        name: String(name).trim(),
         email: email.trim().toLowerCase(),
         password: hashed,
         role: role as Role,
       },
       select: userSelect,
     });
+    await logAccess("USER_CREATED", { userId: guard.ctx.session.userId, email: user.email, detail: `${user.name} (${user.role})` });
 
     return NextResponse.json(user, { status: 201 });
   } catch (error: unknown) {

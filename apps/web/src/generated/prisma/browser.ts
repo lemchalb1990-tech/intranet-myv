@@ -122,3 +122,8 @@ export type EmailLog = Prisma.EmailLogModel
  * 
  */
 export type AccessLog = Prisma.AccessLogModel
+/**
+ * Model Task
+ * Tarea del equipo con recordatorio (maqueta, pantalla 16).
+ */
+export type Task = Prisma.TaskModel

@@ -4,6 +4,8 @@ export interface JwtPayload {
   userId: string;
   role: string;
   rut: string;
+  /** Segundos desde 1970 en que se emitió el token (lo pone jose). */
+  iat?: number;
 }
 
 function getSecret() {
@@ -16,6 +18,7 @@ function getSecret() {
 export async function signToken(payload: JwtPayload): Promise<string> {
   return new SignJWT({ ...payload })
     .setProtectedHeader({ alg: "HS256" })
+    .setIssuedAt()
     .setExpirationTime("7d")
     .sign(getSecret());
 }

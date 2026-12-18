@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Credit from "@/components/ui/Credit";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -35,6 +35,16 @@ const navItems: NavItem[] = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     ),
+  },
+  {
+    label: "Tareas",
+    href: "/admin/tareas",
+    icon: icon("M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"),
+  },
+  {
+    label: "Pipeline",
+    href: "/admin/pipeline",
+    icon: icon("M4 6h4v12H4zM10 6h4v8h-4zM16 6h4v5h-4z"),
   },
   {
     label: "Inmobiliarias",
@@ -159,7 +169,7 @@ const adminOnlyItems: NavItem[] = [
 
 // Menú agrupado en listas desplegables (módulos parecidos juntos) para que no haga falta desplazarse.
 const NAV_GROUPS: { label: string; hrefs: string[] }[] = [
-  { label: "Crédito", hrefs: ["/admin/proyectos", "/admin/documentos", "/admin/evaluador"] },
+  { label: "Crédito", hrefs: ["/admin/pipeline", "/admin/proyectos", "/admin/documentos", "/admin/evaluador"] },
   { label: "Comercial", hrefs: ["/admin/reservas", "/admin/ventas", "/admin/marketing", "/admin/inmobiliarias"] },
   { label: "Contenidos", hrefs: ["/admin/biblioteca", "/admin/capacitacion", "/admin/requisitos"] },
   { label: "Administración", hrefs: ["/admin/ejecutivos", "/admin/perfiles", "/admin/notificaciones", "/admin/accesos", "/admin/configuracion"] },
@@ -178,6 +188,16 @@ export default function AdminShell({ children, user, permissions }: Props) {
   const [search, setSearch] = useState("");
   // Grupo abierto: por defecto el de la página actual; se abre uno a la vez.
   const [openGroup, setOpenGroup] = useState<string | null>(null);
+  // Aviso en la campana: tareas propias vencidas o con recordatorio activo.
+  const [alertas, setAlertas] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/tasks/resumen")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => alive && d && setAlertas(d.alertas ?? 0))
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [pathname]);
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
@@ -327,10 +347,15 @@ export default function AdminShell({ children, user, permissions }: Props) {
             />
           </form>
           <Link
-            href="/admin"
-            title="Inicio"
-            className="w-8 h-8 rounded-full bg-brand flex items-center justify-center text-white flex-shrink-0"
+            href="/admin/tareas"
+            title={alertas ? `${alertas} tarea(s) vencida(s) o por vencer` : "Mis tareas"}
+            className="relative w-8 h-8 rounded-full bg-brand flex items-center justify-center text-white flex-shrink-0"
           >
+            {alertas > 0 && (
+              <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white">
+                {alertas > 9 ? "9+" : alertas}
+              </span>
+            )}
             <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 22a2.5 2.5 0 002.45-2h-4.9A2.5 2.5 0 0012 22zm6-6V11a6 6 0 00-5-5.91V4a1 1 0 10-2 0v1.09A6 6 0 006 11v5l-2 2v1h16v-1l-2-2z" />
             </svg>

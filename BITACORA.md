@@ -68,6 +68,18 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Fase 2: Tareas, Pipeline y recordatorios; reglas de usuarios y sesiones seguras
+- **Tipo:** funcionalidad (fase 2) / seguridad / corrección
+- **Gestor de tareas** (`/admin/tareas`, maqueta 16): tarea, cliente y unidad, asignada a, fecha límite, recordatorio (1 h a 7 días antes), aviso por correo y/o plataforma, nota y estado (pendiente, en curso, hecha; "Vencida" y "Hoy" se calculan). Filtros por asignado, estado, vencimiento y cliente; botón "Tareas" en la ficha del cliente.
+- **Recordatorios:** `src/instrumentation.ts` revisa cada 5 minutos y envía la plantilla RECORDATORIO_TAREA al asignado (se marca `reminderSentAt` antes de enviar para no duplicar). La campana de la barra superior muestra cuántas tareas propias vencieron o tienen el recordatorio activo. Se puede apagar con `DISABLE_TASK_REMINDERS=1`.
+- **Pipeline** (`/admin/pipeline`, maqueta 14): columnas Llenado → Verificación → Precalificación → Gestión crédito → Promesa → Escritura → Entrega (+ Cerrada), días en la etapa, borde amarillo/rojo según el plazo de cada etapa (`src/lib/pipeline.ts`), tareas abiertas e iniciales del asesor. Se arrastra entre columnas (en celular, con un selector). Cada movimiento queda en el registro de accesos.
+- **Permisos nuevos:** `pipeline.move` (Admin, Operador, Gestor de crédito, Entrega, Ejecutivo) y `tasks.view_all` (Admin, Operador, Gerente de ventas, Gestor de crédito). Sin `tasks.view_all` cada uno ve sus tareas y las de sus clientes, y solo se las asigna a sí mismo. La migración los suma a los perfiles ya guardados.
+- **Usuarios del equipo:** el superadministrador puede nombrar a otro superadministrador; el administrador no puede crear, editar ni resetear a un superadministrador. Siempre debe quedar al menos uno activo. Nueva ventana "Editar" (nombre, correo, perfil) y "Resetear clave", que envía un link personal de 72 h (nadie conoce la clave). Clave mínima del equipo: 10 caracteres, una mayúscula y un número. Creación, cambios, eliminación y links quedan en el registro de accesos.
+- **Seguridad de sesiones:** antes, al desactivar a alguien, cambiarle el perfil o la clave, su sesión seguía valiendo hasta 7 días. Ahora cada solicitud confirma en la base que el usuario esté activo, usa su perfil vigente y rechaza sesiones abiertas antes del último cambio de clave (`User.passwordChangedAt`).
+- **Corrección:** 10 plantillas de notificación tenían el botón con `{link}` en vez de `{{link}}` (el link no se reemplazaba); la migración `20261218030000_sesiones_seguras` las corrige en la base.
+- **Pruebas:** 40 verificaciones de punta a punta (permisos, sesiones, tareas, pipeline); recordatorio por correo verificado con link correcto.
+- **Migraciones:** `20261218020000_tareas_pipeline`, `20261218030000_sesiones_seguras`.
+
 ### 2026-12-18 — Menú en grupos desplegables, un solo título por vista, firma centrada y pantallas adaptables
 - **Tipo:** diseño / responsive
 - **Menú:** grupos desplegables (Crédito, Comercial, Contenidos, Administración); se abre el de la página actual y uno a la vez. El menú ya no necesita desplazarse (verificado a 1366×768).
@@ -511,6 +523,8 @@ Formato de cada entrada (la más reciente arriba):
 - **Permisos:** nunca comparar `session.role` en rutas nuevas; usar `requireStaff("permiso")` de `src/lib/authz.ts` y `clientScope`/`canAccessClient` para limitar clientes. Un permiso nuevo se agrega en `PERMISSION_GROUPS` y en `DEFAULT_PERMISSIONS`.
 - **Respuestas de la API:** nunca incluir `user: true` ni relaciones `User` completas; usar `select: SAFE_USER_SELECT` (`src/lib/safe-user.ts`) para no exponer el hash.
 - **Pruebas locales sin Docker:** PGlite como servidor (`@electric-sql/pglite-socket`) acepta una sola conexión; levantar la app con `DATABASE_POOL_MAX=1` y no mezclar páginas SSR con llamadas API en paralelo (cada bundle abre su propio pool).
+- **Sesiones:** `getSession()` valida el token y además consulta al usuario (activo, perfil vigente, `passwordChangedAt`). Toda ruta que cambie una clave debe guardar `passwordChangedAt`.
+- **Tareas programadas:** se ejecutan desde `src/instrumentation.ts` (un solo contenedor); si se escala a varias réplicas, la reserva con `updateMany` evita correos duplicados.
 - **Enums de Postgres:** `ALTER TYPE ... ADD VALUE` no se puede usar en la misma migración que lo agrega; los cambios de datos con el valor nuevo van en una migración aparte.
 
 ---
@@ -518,7 +532,8 @@ Formato de cada entrada (la más reciente arriba):
 ## 5. Pendientes / próximos pasos
 
 - [ ] Política de privacidad: que el área legal de M&V revise `/privacidad` (razón social, canal de contacto para derechos, plazos de conservación).
-- [ ] Fase 2: retomar el desarrollo (entidades y ejecutivos, gestión del crédito por departamento, solicitud a entidades, aprobación, formalización, tareas y recordatorios, Teams, verificación con IA) con el diseño de la maqueta.
+- [ ] Fase 2 (hecho: tareas, recordatorios y pipeline). Sigue: agenda y resumen de reunión, entidades y ejecutivos bancarios, solicitud a entidades, aprobación, formalización (promesa, escritura, entrega), reportes, Teams y verificación con IA.
+- [ ] Dominio: MYV debe crear el registro DNS de la plataforma (correo de solicitud preparado el 17-12) y luego agregar el dominio en EasyPanel.
 - [ ] Decidir si `documentos/` y `.vscode/` se versionan o se ignoran.
 - [ ] Fase 1 — código completo (14-12). Para cerrarla falta: formato de pre-reserva de MYV para ajustar el informe; grabar los videos V02, V03 y V04 (OnData) y la capacitación de 1 hora; configuración de Microsoft en el tenant de MYV; datos reales (bancos, correos, contenido) y aprobación de José.
 - [ ] Cambiar la clave `admin123` del superadministrador en producción y entrar con cada perfil.

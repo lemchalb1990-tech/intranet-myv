@@ -254,6 +254,13 @@ export type FloatNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
+export type EnumPipelineStageFilter<$PrismaModel = never> = {
+  equals?: $Enums.PipelineStage | Prisma.EnumPipelineStageFieldRefInput<$PrismaModel>
+  in?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPipelineStageFilter<$PrismaModel> | $Enums.PipelineStage
+}
+
 export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
@@ -268,6 +275,16 @@ export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type EnumPipelineStageWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PipelineStage | Prisma.EnumPipelineStageFieldRefInput<$PrismaModel>
+  in?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPipelineStageWithAggregatesFilter<$PrismaModel> | $Enums.PipelineStage
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPipelineStageFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPipelineStageFilter<$PrismaModel>
 }
 
 export type IntNullableFilter<$PrismaModel = never> = {
@@ -482,6 +499,23 @@ export type EnumContentTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumContentTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumContentTypeFilter<$PrismaModel>
+}
+
+export type EnumTaskStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaskStatus | Prisma.EnumTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaskStatusFilter<$PrismaModel> | $Enums.TaskStatus
+}
+
+export type EnumTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaskStatus | Prisma.EnumTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.TaskStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTaskStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTaskStatusFilter<$PrismaModel>
 }
 
 export type NestedStringFilter<$PrismaModel = never> = {
@@ -737,6 +771,13 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
 }
 
+export type NestedEnumPipelineStageFilter<$PrismaModel = never> = {
+  equals?: $Enums.PipelineStage | Prisma.EnumPipelineStageFieldRefInput<$PrismaModel>
+  in?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPipelineStageFilter<$PrismaModel> | $Enums.PipelineStage
+}
+
 export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   equals?: number | Prisma.FloatFieldRefInput<$PrismaModel> | null
   in?: number[] | Prisma.ListFloatFieldRefInput<$PrismaModel> | null
@@ -751,6 +792,16 @@ export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
   _sum?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _min?: Prisma.NestedFloatNullableFilter<$PrismaModel>
   _max?: Prisma.NestedFloatNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumPipelineStageWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PipelineStage | Prisma.EnumPipelineStageFieldRefInput<$PrismaModel>
+  in?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  notIn?: $Enums.PipelineStage[] | Prisma.ListEnumPipelineStageFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumPipelineStageWithAggregatesFilter<$PrismaModel> | $Enums.PipelineStage
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPipelineStageFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPipelineStageFilter<$PrismaModel>
 }
 
 export type NestedEnumDocumentStatusFilter<$PrismaModel = never> = {
@@ -900,6 +951,23 @@ export type NestedEnumContentTypeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumContentTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumContentTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumTaskStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaskStatus | Prisma.EnumTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaskStatusFilter<$PrismaModel> | $Enums.TaskStatus
+}
+
+export type NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.TaskStatus | Prisma.EnumTaskStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.TaskStatus[] | Prisma.ListEnumTaskStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumTaskStatusWithAggregatesFilter<$PrismaModel> | $Enums.TaskStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumTaskStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumTaskStatusFilter<$PrismaModel>
 }
 
 

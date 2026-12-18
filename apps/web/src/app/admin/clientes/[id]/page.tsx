@@ -200,6 +200,9 @@ export default function ClientDetailPage() {
               Compartir promesa / oferta
             </button>
           )}
+          <Link href={`/admin/tareas?cliente=${id}`} className="btn-outline inline-flex items-center border bg-white h-9 text-[13px] hover:bg-slate-50">
+            Tareas
+          </Link>
           {can("reservations.manage") && (
             <Link href={`/admin/reservas/nueva?clientId=${id}`} className="btn-outline inline-flex items-center border bg-white h-9 text-[13px] hover:bg-slate-50">
               Nueva pre-reserva

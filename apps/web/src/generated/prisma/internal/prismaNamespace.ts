@@ -404,7 +404,8 @@ export const ModelName = {
   ContentItem: 'ContentItem',
   ContentVersion: 'ContentVersion',
   EmailLog: 'EmailLog',
-  AccessLog: 'AccessLog'
+  AccessLog: 'AccessLog',
+  Task: 'Task'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "client" | "inmobiliaria" | "proyecto" | "projectStatus" | "unidad" | "unitStep" | "document" | "notificationLog" | "emailTemplate" | "settings" | "roleConfig" | "estadoSituacion" | "estadoSituacionChange" | "reserva" | "venta" | "requirementTemplate" | "contentItem" | "contentVersion" | "emailLog" | "accessLog"
+    modelProps: "user" | "client" | "inmobiliaria" | "proyecto" | "projectStatus" | "unidad" | "unitStep" | "document" | "notificationLog" | "emailTemplate" | "settings" | "roleConfig" | "estadoSituacion" | "estadoSituacionChange" | "reserva" | "venta" | "requirementTemplate" | "contentItem" | "contentVersion" | "emailLog" | "accessLog" | "task"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1978,6 +1979,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Task: {
+      payload: Prisma.$TaskPayload<ExtArgs>
+      fields: Prisma.TaskFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TaskFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TaskFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>
+        }
+        findFirst: {
+          args: Prisma.TaskFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TaskFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>
+        }
+        findMany: {
+          args: Prisma.TaskFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>[]
+        }
+        create: {
+          args: Prisma.TaskCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>
+        }
+        createMany: {
+          args: Prisma.TaskCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TaskCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>[]
+        }
+        delete: {
+          args: Prisma.TaskDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>
+        }
+        update: {
+          args: Prisma.TaskUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>
+        }
+        deleteMany: {
+          args: Prisma.TaskDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TaskUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TaskUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>[]
+        }
+        upsert: {
+          args: Prisma.TaskUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TaskPayload>
+        }
+        aggregate: {
+          args: Prisma.TaskAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTask>
+        }
+        groupBy: {
+          args: Prisma.TaskGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TaskGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TaskCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TaskCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2033,6 +2108,7 @@ export const UserScalarFieldEnum = {
   lastLoginAt: 'lastLoginAt',
   activationTokenHash: 'activationTokenHash',
   activationExpiresAt: 'activationExpiresAt',
+  passwordChangedAt: 'passwordChangedAt',
   activatedAt: 'activatedAt',
   notifyPreference: 'notifyPreference'
 } as const
@@ -2121,6 +2197,8 @@ export const UnidadScalarFieldEnum = {
   precioListaUF: 'precioListaUF',
   precioEstacionamientoUF: 'precioEstacionamientoUF',
   precioBodegaUF: 'precioBodegaUF',
+  etapa: 'etapa',
+  etapaDesde: 'etapaDesde',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2404,6 +2482,28 @@ export const AccessLogScalarFieldEnum = {
 export type AccessLogScalarFieldEnum = (typeof AccessLogScalarFieldEnum)[keyof typeof AccessLogScalarFieldEnum]
 
 
+export const TaskScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  note: 'note',
+  clientId: 'clientId',
+  unidadId: 'unidadId',
+  assignedToId: 'assignedToId',
+  createdById: 'createdById',
+  dueAt: 'dueAt',
+  remindMinutes: 'remindMinutes',
+  notifyEmail: 'notifyEmail',
+  notifyPlatform: 'notifyPlatform',
+  status: 'status',
+  completedAt: 'completedAt',
+  reminderSentAt: 'reminderSentAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2578,6 +2678,20 @@ export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMode
 
 
 /**
+ * Reference to a field of type 'PipelineStage'
+ */
+export type EnumPipelineStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PipelineStage'>
+    
+
+
+/**
+ * Reference to a field of type 'PipelineStage[]'
+ */
+export type ListEnumPipelineStageFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PipelineStage[]'>
+    
+
+
+/**
  * Reference to a field of type 'DocumentStatus'
  */
 export type EnumDocumentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentStatus'>
@@ -2658,6 +2772,20 @@ export type EnumContentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'ContentType[]'
  */
 export type ListEnumContentTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ContentType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'TaskStatus'
+ */
+export type EnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TaskStatus[]'
+ */
+export type ListEnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskStatus[]'>
     
 
 /**
@@ -2791,6 +2919,7 @@ export type GlobalOmitConfig = {
   contentVersion?: Prisma.ContentVersionOmit
   emailLog?: Prisma.EmailLogOmit
   accessLog?: Prisma.AccessLogOmit
+  task?: Prisma.TaskOmit
 }
 
 /* Types for Logging */

@@ -89,6 +89,29 @@ export const ContentType = {
 export type ContentType = (typeof ContentType)[keyof typeof ContentType]
 
 
+export const PipelineStage = {
+  LLENADO: 'LLENADO',
+  VERIFICACION: 'VERIFICACION',
+  PRECALIFICACION: 'PRECALIFICACION',
+  GESTION_CREDITO: 'GESTION_CREDITO',
+  PROMESA: 'PROMESA',
+  ESCRITURA: 'ESCRITURA',
+  ENTREGA: 'ENTREGA',
+  CERRADA: 'CERRADA'
+} as const
+
+export type PipelineStage = (typeof PipelineStage)[keyof typeof PipelineStage]
+
+
+export const TaskStatus = {
+  PENDIENTE: 'PENDIENTE',
+  EN_CURSO: 'EN_CURSO',
+  HECHA: 'HECHA'
+} as const
+
+export type TaskStatus = (typeof TaskStatus)[keyof typeof TaskStatus]
+
+
 export const DeliveryStatus = {
   VERDE: 'VERDE',
   EN_BLANCO: 'EN_BLANCO',

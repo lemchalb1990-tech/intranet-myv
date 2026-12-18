@@ -44,6 +44,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ tok
     where: { id: user.id },
     data: {
       password: await hashPassword(password),
+      passwordChangedAt: now,
       activationTokenHash: null,
       activationExpiresAt: null,
       activatedAt: now,

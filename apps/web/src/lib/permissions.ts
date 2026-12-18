@@ -58,6 +58,8 @@ export const PERMISSION_GROUPS = [
       { key: "reservations.manage", label: "Cargar pre-reservas y editar la relación de ventas" },
       { key: "reservations.confirm", label: "Registrar la reserva en la inmobiliaria y las devoluciones" },
       { key: "calculator.use", label: "Evaluador de crédito hipotecario" },
+      { key: "pipeline.move", label: "Mover operaciones entre etapas del pipeline" },
+      { key: "tasks.view_all", label: "Ver y asignar tareas de todo el equipo", hint: "Sin este permiso ve sus tareas y las de sus clientes." },
     ],
   },
   {
@@ -103,6 +105,7 @@ export const DEFAULT_PERMISSIONS: Record<StaffRole | "EXECUTIVE", Permission[]> 
     "calculator.use",
   ],
   SALES_MANAGER: [
+    "tasks.view_all",
     "dashboard.view",
     "clients.view_all",
     "clients.create",
@@ -115,6 +118,8 @@ export const DEFAULT_PERMISSIONS: Record<StaffRole | "EXECUTIVE", Permission[]> 
     "reports.view",
   ],
   CREDIT_MANAGER: [
+    "pipeline.move",
+    "tasks.view_all",
     "dashboard.view",
     "clients.view_all",
     "clients.edit",
@@ -125,6 +130,7 @@ export const DEFAULT_PERMISSIONS: Record<StaffRole | "EXECUTIVE", Permission[]> 
     "calculator.use",
   ],
   DELIVERY: [
+    "pipeline.move",
     "dashboard.view",
     "clients.view_all",
     "steps.advance",
@@ -134,6 +140,7 @@ export const DEFAULT_PERMISSIONS: Record<StaffRole | "EXECUTIVE", Permission[]> 
   MARKETING: ["dashboard.view", "sales.origin", "reports.view"],
   // Perfil anterior a la fase 1: mismos accesos que tenía.
   EXECUTIVE: [
+    "pipeline.move",
     "dashboard.view",
     "clients.view_all",
     "clients.create",

@@ -63,6 +63,24 @@ enum ContentType {
   DOCUMENTO
 }
 
+/// Etapa de la operación en el pipeline (maqueta, pantalla 14).
+enum PipelineStage {
+  LLENADO
+  VERIFICACION
+  PRECALIFICACION
+  GESTION_CREDITO
+  PROMESA
+  ESCRITURA
+  ENTREGA
+  CERRADA
+}
+
+enum TaskStatus {
+  PENDIENTE
+  EN_CURSO
+  HECHA
+}
+
 enum DeliveryStatus {
   VERDE
   EN_BLANCO
@@ -89,6 +107,8 @@ model User {
   // Link de activación del cliente (correo de bienvenida): se guarda solo el hash del token.
   activationTokenHash String?   @unique
   activationExpiresAt DateTime?
+  /// Al cambiar la clave se cierran las sesiones abiertas antes de esa hora.
+  passwordChangedAt   DateTime?
   activatedAt         DateTime?
   // Avisos por correo: "ALL" (todos) o "IMPORTANT" (solo lo importante).
   notifyPreference    String    @default("ALL")
@@ -100,6 +120,8 @@ model User {
   reviewedDocuments  Document[] @relation("DocumentReviewer")
   requestedDocuments Document[] @relation("DocumentRequester")
   completedSteps     UnitStep[] @relation("StepCompletedBy")
+  tasksAssigned      Task[]     @relation("TaskAssignee")
+  tasksCreated       Task[]     @relation("TaskCreator")
 }
 
 model Client {
@@ -114,6 +136,7 @@ model Client {
   documents   Document[]
   estadoSituacion EstadoSituacion?
   emailLogs   EmailLog[]
+  tasks       Task[]
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 }
@@ -188,6 +211,10 @@ model Unidad {
   precioListaUF       Float?
   precioEstacionamientoUF Float?
   precioBodegaUF      Float?
+  // Pipeline: etapa actual y desde cuándo está en ella (para los días y el SLA).
+  etapa              PipelineStage @default(LLENADO)
+  etapaDesde         DateTime      @default(now())
+  tasks              Task[]
   documents          Document[]
   steps              UnitStep[]
   notificationLogs   NotificationLog[]
@@ -476,4 +503,32 @@ model AccessLog {
 
   @@index([at])
   @@index([userId, at])
+}
+
+/// Tarea del equipo con recordatorio (maqueta, pantalla 16).
+model Task {
+  id             String     @id @default(cuid())
+  title          String
+  note           String?
+  clientId       String?
+  client         Client?    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  unidadId       String?
+  unidad         Unidad?    @relation(fields: [unidadId], references: [id], onDelete: SetNull)
+  assignedToId   String
+  assignedTo     User       @relation("TaskAssignee", fields: [assignedToId], references: [id], onDelete: Cascade)
+  createdById    String?
+  createdBy      User?      @relation("TaskCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  dueAt          DateTime
+  /// Minutos antes del vencimiento en que se avisa (null = sin recordatorio).
+  remindMinutes  Int?
+  notifyEmail    Boolean    @default(true)
+  notifyPlatform Boolean    @default(true)
+  status         TaskStatus @default(PENDIENTE)
+  completedAt    DateTime?
+  reminderSentAt DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  @@index([assignedToId, status, dueAt])
+  @@index([status, dueAt])
 }
