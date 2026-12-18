@@ -102,7 +102,7 @@ export function baseTemplate(platformName: string, content: string): string {
   <div class="container">
     <div class="header"><h1>${escapeHtml(platformName)}</h1></div>
     <div class="body">${content}</div>
-    <div class="footer">Este es un mensaje automático, por favor no responda este correo.</div>
+    <div class="footer">Este es un mensaje automático, por favor no responda este correo. Tus datos se tratan según nuestra <a href="${appUrl()}/privacidad" style="color:#94a3b8">política de privacidad</a> (Ley 19.628).</div>
   </div>
 </body>
 </html>`;
@@ -138,6 +138,23 @@ export function renderVars(
  * del editor de correos; las variables se reemplazan escapadas.
  * Devuelve false si la plantilla no existe.
  */
+/** Arma asunto y cuerpo de una plantilla del sistema; null si no existe. */
+export async function renderTemplate(
+  key: string,
+  vars: Record<string, string | null | undefined>,
+  html: Record<string, string> = {}
+): Promise<{ subject: string; body: string } | null> {
+  const tpl = await prisma.emailTemplate.findUnique({ where: { key } });
+  if (!tpl) return null;
+  const platform = await platformName();
+  const allVars = { plataforma: platform, url: appUrl(), ...vars };
+  const token = (k: string) => `\u0000${k}\u0000`;
+  let body = renderVars(tpl.body, allVars, Object.fromEntries(Object.keys(html).map((k) => [k, token(k)])));
+  for (const [k, v] of Object.entries(html)) body = body.split(token(k)).join(v);
+  const subject = renderVars(tpl.subject, allVars).replace(/&amp;/g, "&");
+  return { subject, body };
+}
+
 export async function sendTemplateEmail(
   key: string,
   to: string,
@@ -155,7 +172,7 @@ export async function sendTemplateEmail(
   let body = renderVars(tpl.body, allVars, Object.fromEntries(Object.keys(html).map((k) => [k, token(k)]))).replace(/\n/g, "<br/>");
   for (const [k, v] of Object.entries(html)) body = body.split(token(k)).join(v);
   const subject = renderVars(tpl.subject, allVars).replace(/&amp;/g, "&");
-  await sendEmail(to, subject, baseTemplate(platform, body), { kind: key, ...meta });
+  await sendEmail(to, subject, baseTemplate(platform, body), { kind: key, ...meta, logBody: meta.logBody ? baseTemplate(platform, meta.logBody) : undefined });
   return true;
 }
 
@@ -186,6 +203,30 @@ export async function sendWelcomeEmail(to: string, data: WelcomeEmailData, meta:
         <span style="font-size:12px;color:#c9d6ea">Video de bienvenida</span></a>`
     : "";
   const agenda = settings?.agendaUrl;
+  const btnHtml = (href: string, label: string) => btn(href, label);
+  const accion = agenda
+    ? `<p>El primer paso es una reunión con tu <strong>gestor de crédito</strong> para revisar tu caso. Elige el día y la hora que te acomoden:</p>
+      ${btnHtml(agenda, "Agendar mi reunión")}
+      <p style="background:#f6f8fb;border-radius:8px;padding:12px 14px;font-size:13px;color:#5b6478">¿Ya agendaste? <a href="${escapeHtml(data.activationUrl)}" style="color:#0b55a0;font-weight:600">Activa tu cuenta aquí</a> con tu RUT <strong>${escapeHtml(data.rut)}</strong>. Link personal, vence el ${vence}.</p>`
+    : `<p>Activa tu cuenta para ver el avance de tu operación, completar tu Estado de Situación y subir tus documentos:</p>
+      ${btnHtml(data.activationUrl, "Activar mi cuenta")}
+      <p style="background:#f6f8fb;border-radius:8px;padding:12px 14px;font-size:13px;color:#5b6478">Tu RUT es <strong>${escapeHtml(data.rut)}</strong>. Es un link personal: no lo compartas. Vence el ${vence}; si vence, pide uno nuevo a tu asesor.</p>`;
+  const hide = (h: string) => h.split(escapeHtml(data.activationUrl)).join("#link-personal-oculto");
+  const tplVars = { nombre: first, rut: data.rut, unidad: data.unidad ?? "", asesor: data.asesor ?? "", vence, link: data.activationUrl };
+  const tplHtml = {
+    detalle_unidad: data.unidad ? ` para el <strong>${escapeHtml(data.unidad)}</strong>` : "",
+    bloque_video: video,
+    bloque_accion: accion,
+    asesor_firma: data.asesor ? `<p style="font-size:13px;color:#5b6478;margin-top:-8px">Tu asesor: ${escapeHtml(data.asesor)}</p>` : "",
+  };
+  const viaTpl = await renderTemplate("BIENVENIDA_CLIENTE", tplVars, tplHtml);
+  if (viaTpl) {
+    // En el registro de correos no queda el link: quien lo tenga puede crear la clave.
+    return sendEmail(to, viaTpl.subject, baseTemplate(platform, viaTpl.body), {
+      kind: "WELCOME", ...meta,
+      logBody: baseTemplate(platform, hide(viaTpl.body).split(data.activationUrl).join("#link-personal-oculto")),
+    });
+  }
   const content = `<p style="font-size:19px;font-weight:600;color:#192d50;margin:0 0 12px">Hola ${escapeHtml(first)}, te damos la bienvenida</p>
       <p>Registramos tu solicitud de <strong>gestión de crédito hipotecario</strong>${data.unidad ? ` para el <strong>${escapeHtml(data.unidad)}</strong>` : ""}.${video ? " Mira este video corto: te explica cómo será tu proceso y qué necesitamos de ti." : ""}</p>
       ${video}
@@ -295,6 +336,16 @@ export async function sendDocumentReviewEmail(
 ) {
   const platform = await platformName();
   const status = approved ? "aprobado" : "observado";
+  const viaTpl = await renderTemplate(approved ? "DOCUMENTO_APROBADO" : "DOCUMENTO_OBSERVADO", {
+    nombre: name.trim().split(/\s+/)[0] ?? name,
+    documento: documentTitle,
+    observacion: reviewNote || "Revisa el documento y vuelve a subirlo.",
+    link: `${appUrl()}/portal/documentos`,
+  });
+  if (viaTpl) {
+    await sendEmail(to, viaTpl.subject, baseTemplate(platform, viaTpl.body), { kind: "DOCUMENT_REVIEW", ...meta });
+    return;
+  }
 
   await sendEmail(
     to,
@@ -331,6 +382,16 @@ export async function sendStatusChangeEmail(
   meta: EmailMeta = {}
 ) {
   const platform = await platformName();
+  const viaTpl = await renderTemplate("CAMBIO_ESTADO_UNIDAD", {
+    nombre: name.trim().split(/\s+/)[0] ?? name,
+    unidad: projectName,
+    estado: newStatus,
+    link: `${appUrl()}/portal`,
+  });
+  if (viaTpl) {
+    await sendEmail(to, viaTpl.subject, baseTemplate(platform, viaTpl.body), { kind: "STATUS_CHANGE", ...meta });
+    return;
+  }
 
   await sendEmail(
     to,
@@ -343,4 +404,27 @@ export async function sendStatusChangeEmail(
     ),
     { kind: "STATUS_CHANGE", ...meta }
   );
+}
+
+/** Link para crear una nueva clave (cliente que ya había activado su cuenta). */
+export async function sendNewPasswordEmail(
+  to: string,
+  data: { name: string; url: string; expiresAt: Date },
+  meta: EmailMeta = {}
+) {
+  const platform = await platformName();
+  const vence = data.expiresAt.toLocaleString("es-CL", {
+    timeZone: "America/Santiago", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const vars = { nombre: data.name.trim().split(/\s+/)[0] ?? data.name, link: data.url, vence };
+  const tpl = (await renderTemplate("NUEVA_CLAVE", vars)) ?? {
+    subject: `Crea tu nueva clave — ${platform}`,
+    body: `<p>Hola <strong>${escapeHtml(vars.nombre)}</strong>,</p><p>Crea tu nueva clave con este link personal (vence el ${vence}):</p><p><a href="${escapeHtml(data.url)}">${escapeHtml(data.url)}</a></p>`,
+  };
+  const hidden = tpl.body.split(escapeHtml(data.url)).join("#link-personal-oculto").split(data.url).join("#link-personal-oculto");
+  return sendEmail(to, tpl.subject, baseTemplate(platform, tpl.body), {
+    kind: "NEW_PASSWORD",
+    ...meta,
+    logBody: baseTemplate(platform, hidden),
+  });
 }

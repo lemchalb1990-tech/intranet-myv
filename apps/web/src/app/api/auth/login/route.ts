@@ -15,6 +15,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Límite de intentos: frena a quien prueba claves al azar (por cuenta y por IP, 15 minutos).
+    const h = req.headers;
+    const ip = (h.get("x-forwarded-for") ?? h.get("x-real-ip") ?? "").split(",")[0].trim();
+    const desde = new Date(Date.now() - 15 * 60 * 1000);
+    const ident = String(identifier).trim().toLowerCase().slice(0, 200);
+    const [porCuenta, porIp] = await Promise.all([
+      prisma.accessLog.count({ where: { action: "LOGIN_FAILED", at: { gte: desde }, email: { equals: ident, mode: "insensitive" } } }),
+      ip ? prisma.accessLog.count({ where: { action: "LOGIN_FAILED", at: { gte: desde }, ip } }) : Promise.resolve(0),
+    ]);
+    if (porCuenta >= 8 || porIp >= 30) {
+      return NextResponse.json(
+        { error: "Demasiados intentos fallidos. Espera 15 minutos e intenta de nuevo." },
+        { status: 429 }
+      );
+    }
+
     const isEmail = identifier.includes("@");
     let user = null;
 
@@ -29,13 +45,13 @@ export async function POST(req: NextRequest) {
     }
 
     if (!user || !user.isActive) {
-      await logAccess("LOGIN_FAILED", { email: String(identifier).slice(0, 200), detail: user ? "usuario inactivo" : "no existe" });
+      await logAccess("LOGIN_FAILED", { userId: user?.id ?? null, email: ident, detail: user ? "usuario inactivo" : "no existe" });
       return NextResponse.json({ error: "Credenciales incorrectas" }, { status: 401 });
     }
 
     const valid = await comparePassword(password, user.password);
     if (!valid) {
-      await logAccess("LOGIN_FAILED", { userId: user.id, email: user.email, detail: "contraseña incorrecta" });
+      await logAccess("LOGIN_FAILED", { userId: user.id, email: ident, detail: "contraseña incorrecta" });
       return NextResponse.json({ error: "Credenciales incorrectas" }, { status: 401 });
     }
 

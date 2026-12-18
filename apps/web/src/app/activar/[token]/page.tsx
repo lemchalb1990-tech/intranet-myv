@@ -223,7 +223,7 @@ export default function ActivarCuentaPage() {
                   <p className="mt-3 text-[14px] text-[#1f2a3d] leading-relaxed rounded-xl bg-[#f6f8fb] px-4 py-3.5">{CONSENT_TEXT}</p>
                   <label className="mt-4 flex items-start gap-2.5 text-[14px] text-navy cursor-pointer">
                     <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} className="mt-1 accent-[#0b55a0]" />
-                    Acepto el uso de mis datos para la gestión de mi crédito hipotecario.
+                    <span>Acepto el uso de mis datos para la gestión de mi crédito hipotecario, según la <a href="/privacidad" target="_blank" className="text-brand underline">política de privacidad</a>.</span>
                   </label>
                 </>
               )}

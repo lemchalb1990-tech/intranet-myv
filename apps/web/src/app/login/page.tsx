@@ -194,7 +194,8 @@ export default function LoginPage() {
             </a>
           )}
         </form>
-        <Credit className="mt-10 text-center text-slate-400" />
+        <p className="mt-10 text-center text-[11px] text-slate-400"><a href="/privacidad" className="hover:underline">Privacidad y cookies</a></p>
+        <Credit className="mt-1 text-center text-slate-400" />
       </section>
     </div>
   );

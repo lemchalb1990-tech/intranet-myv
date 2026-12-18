@@ -9,6 +9,8 @@ const PUBLIC_PATHS = [
   "/estado-situacion/",
   // Link de activación del cliente (correo de bienvenida)
   "/activar/",
+  // Política de privacidad y cookies
+  "/privacidad",
   // Logo e imágenes de la marca (se ven en el login, antes de ingresar)
   "/brand/",
 ];

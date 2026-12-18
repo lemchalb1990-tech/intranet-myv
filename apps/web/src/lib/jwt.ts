@@ -7,7 +7,10 @@ export interface JwtPayload {
 }
 
 function getSecret() {
-  return new TextEncoder().encode(process.env.JWT_SECRET!);
+  const secret = process.env.JWT_SECRET;
+  // Sin secreto las sesiones se podrían falsificar: mejor fallar que firmar con una clave vacía.
+  if (!secret) throw new Error("Falta la variable JWT_SECRET");
+  return new TextEncoder().encode(secret);
 }
 
 export async function signToken(payload: JwtPayload): Promise<string> {

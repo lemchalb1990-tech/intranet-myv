@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/db";
 import { createActivationLink } from "@/lib/activation";
-import { sendWelcomeEmail } from "@/lib/email";
+import { sendNewPasswordEmail, sendWelcomeEmail } from "@/lib/email";
 import { formatRut } from "@/lib/rut";
 
 /**
@@ -11,7 +11,7 @@ export async function sendClientWelcome(clientId: string, sentById?: string) {
   const client = await prisma.client.findUnique({
     where: { id: clientId },
     include: {
-      user: { select: { id: true, name: true, email: true, rut: true } },
+      user: { select: { id: true, name: true, email: true, rut: true, activatedAt: true, lastLoginAt: true } },
       executive: { select: { name: true } },
       projects: {
         take: 1,
@@ -34,7 +34,10 @@ export async function sendClientWelcome(clientId: string, sentById?: string) {
   // Si el correo falla, el link igual sirve: el equipo lo puede copiar y enviar por otro medio.
   let emailStatus = "SENT";
   try {
-    emailStatus = await sendWelcomeEmail(
+    // Si ya activó su cuenta, el correo es para crear una clave nueva (no la bienvenida).
+    if (client.user.activatedAt || client.user.lastLoginAt) {
+      emailStatus = await sendNewPasswordEmail(client.user.email, { name: client.user.name, url, expiresAt }, { clientId, sentById });
+    } else emailStatus = await sendWelcomeEmail(
     client.user.email,
     {
       name: client.user.name,

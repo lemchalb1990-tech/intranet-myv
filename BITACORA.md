@@ -68,6 +68,14 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Plantillas de notificación, política de privacidad y cookies, refuerzos de seguridad
+- **Tipo:** feature / seguridad / legal
+- **Plantillas** (editables en Notificaciones, migración `20261218010000_plantillas_notificacion`, no pisa las existentes): `BIENVENIDA_CLIENTE`, `NUEVA_CLAVE`, `DOCUMENTO_APROBADO`, `DOCUMENTO_OBSERVADO`, `CAMBIO_ESTADO_UNIDAD`, `RECORDATORIO_DOCUMENTOS`, y para la fase 2 `RECORDATORIO_TAREA`, `CONFIRMACION_REUNION`, `CREDITO_APROBADO`, `FIRMA_ESCRITURA`, `ENTREGA_UNIDAD`. La bienvenida, la revisión de documentos y el cambio de estado ya usan su plantilla (si se borra, se usa el texto anterior). Si el cliente ya activó su cuenta, "Enviar link" manda `NUEVA_CLAVE` en vez de la bienvenida. Las variables de cada una se ven en `lib/template-vars.ts` y en la pantalla de Notificaciones.
+- **Privacidad y cookies (versión simple, a revisar por el área legal):** página pública `/privacidad` (responsable, datos, finalidades, destinatarios, base legal Ley 19.628 / 21.719, conservación, seguridad, derechos y cookies). Solo hay cookies técnicas (`auth_token` y la temporal de Microsoft 365), sin analítica ni publicidad, por eso no se muestra banner. Enlazada desde el login, el portal, el paso de consentimiento de la activación y el pie de los correos.
+- **Seguridad:** límite de intentos de ingreso (8 fallidos por cuenta o 30 por IP en 15 minutos → espera); cabeceras `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy` y HSTS; la sesión no se firma si falta `JWT_SECRET`.
+- **Cómo generar el link de Estado de Situación:** ficha del cliente → botón "Estado de Situación" → "Generar link" (lo copia) o "Enviar link por correo" (plantilla `LINK_ESTADO_SITUACION`). El cliente lo completa sin ingresar; cada cambio queda registrado.
+- **Verificación local:** build OK; `/privacidad` 200; cabeceras presentes; 9.º intento fallido → 429; correos de bienvenida, nueva clave y documento observado salen con su plantilla y sin el link personal en el registro.
+
 ### 2026-12-18 — Fix del login (correo), firma ondatasolution.com, botones sin flechas y permisos por cliente
 - **Tipo:** fix / seguridad / diseño
 - **Bug del login:** el campo "RUT o correo" borraba toda letra que no fuera K hasta escribir la "@", así que no se podía ingresar con correo. Ahora solo se da formato de RUT si lo escrito parece un RUT. Verificado escribiendo en escritorio y móvil.
@@ -500,6 +508,7 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 5. Pendientes / próximos pasos
 
+- [ ] Política de privacidad: que el área legal de M&V revise `/privacidad` (razón social, canal de contacto para derechos, plazos de conservación).
 - [ ] Fase 2: retomar el desarrollo (entidades y ejecutivos, gestión del crédito por departamento, solicitud a entidades, aprobación, formalización, tareas y recordatorios, Teams, verificación con IA) con el diseño de la maqueta.
 - [ ] Decidir si `documentos/` y `.vscode/` se versionan o se ignoran.
 - [ ] Fase 1 — código completo (14-12). Para cerrarla falta: formato de pre-reserva de MYV para ajustar el informe; grabar los videos V02, V03 y V04 (OnData) y la capacitación de 1 hora; configuración de Microsoft en el tenant de MYV; datos reales (bancos, correos, contenido) y aprobación de José.
