@@ -76,6 +76,7 @@ Formato de cada entrada (la más reciente arriba):
 - **Unidades:** vista Tabla o Tablero (columnas por estado, se arrastran las tarjetas); se quitó el subtítulo "N unidad(es)".
 - **Ingreso:** al iniciar sesión el logo se construye en tres trazos y la pantalla se abre en dos (`components/ui/LogoIntro.tsx`, respeta "reducir movimiento").
 - **Pipeline (maqueta 14):** filtros en píldora, 7 columnas visibles a todo el alto, tarjetas con reloj, "Día N sin completar", "SLA vencido".
+- **Ficha del cliente:** botón "+ Agregar unidad" en la misma fila del título "Unidades (n)" (commit ab4ce3c).
 - **Ficha del cliente (maqueta 15):** columna izquierda con Departamentos (etapa y estado), resumen del Estado de Situación (renta y carga) y Equipo asignado (con el acceso al portal); a la derecha pestañas Historial de gestiones (línea de tiempo de correos, documentos, tareas y cambios del Estado de Situación, con filtros), Correos, Documentos, Tareas y Cambios E. de Situación.
 
 ### 2026-12-18 — Invitación pública al Estado de Situación y paginación
