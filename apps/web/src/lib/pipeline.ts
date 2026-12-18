@@ -1,14 +1,14 @@
 // Etapas del pipeline y tareas. Se usa en el navegador y en el servidor: sin imports del servidor.
 
 export const STAGES = [
-  { key: "LLENADO", label: "Llenado", hint: "El cliente completa su Estado de Situación y sube documentos.", slaDays: 7 },
-  { key: "VERIFICACION", label: "Verificación", hint: "El gestor revisa los documentos.", slaDays: 2 },
-  { key: "PRECALIFICACION", label: "Precalificación", hint: "Evaluación con el evaluador de crédito.", slaDays: 3 },
-  { key: "GESTION_CREDITO", label: "Gestión crédito", hint: "Solicitud a las entidades y seguimiento.", slaDays: 15 },
-  { key: "PROMESA", label: "Promesa", hint: "Firma de la promesa de compraventa.", slaDays: 15 },
-  { key: "ESCRITURA", label: "Escritura", hint: "Estudio de títulos, notaría y firma.", slaDays: 30 },
-  { key: "ENTREGA", label: "Entrega", hint: "Entrega de la unidad y posventa.", slaDays: 30 },
-  { key: "CERRADA", label: "Cerrada", hint: "Operación terminada.", slaDays: 0 },
+  { key: "LLENADO", color: "#f59e0b", label: "Llenado", hint: "El cliente completa su Estado de Situación y sube documentos.", slaDays: 7 },
+  { key: "VERIFICACION", color: "#0ea5e9", label: "Verificación", hint: "El gestor revisa los documentos.", slaDays: 2 },
+  { key: "PRECALIFICACION", color: "#6366f1", label: "Precalificación", hint: "Evaluación con el evaluador de crédito.", slaDays: 3 },
+  { key: "GESTION_CREDITO", color: "#0b55a0", label: "Gestión crédito", hint: "Solicitud a las entidades y seguimiento.", slaDays: 15 },
+  { key: "PROMESA", color: "#14b8a6", label: "Promesa", hint: "Firma de la promesa de compraventa.", slaDays: 15 },
+  { key: "ESCRITURA", color: "#8b5cf6", label: "Escritura", hint: "Estudio de títulos, notaría y firma.", slaDays: 30 },
+  { key: "ENTREGA", color: "#22c55e", label: "Entrega", hint: "Entrega de la unidad y posventa.", slaDays: 30 },
+  { key: "CERRADA", color: "#64748b", label: "Cerrada", hint: "Operación terminada.", slaDays: 0 },
 ] as const;
 
 export type StageKey = (typeof STAGES)[number]["key"];

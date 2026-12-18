@@ -15,8 +15,19 @@ interface Executive {
   role: AnyRole;
   isActive: boolean;
   createdAt: string;
+  lastLoginAt?: string | null;
   _count: { assignedClients: number };
 }
+
+// Colores de perfil como en la maqueta de Usuarios y perfiles.
+const ROLE_TONE: Record<string, string> = {
+  SUPER_ADMIN: "bg-red-50 text-red-700",
+  ADMIN: "bg-amber-50 text-amber-700",
+  OPERATOR: "bg-violet-50 text-violet-700",
+  CREDIT_MANAGER: "bg-sky-50 text-sky-700",
+  SALES_MANAGER: "bg-indigo-50 text-indigo-700",
+};
+const initialsOf = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
 
 export default function EjecutivosPage() {
   const [executives, setExecutives] = useState<Executive[]>([]);
@@ -97,27 +108,24 @@ export default function EjecutivosPage() {
               {executives.map((ex) => (
                 <tr key={ex.id} className="hover:bg-slate-50 transition-colors">
                   <td className="px-4 py-3">
-                    <p className="font-medium text-slate-800">{ex.name}</p>
-                    <p className="text-slate-400 text-xs">{ex.email}</p>
+                    <div className="flex items-center gap-3">
+                      <span className="w-8 h-8 rounded-full bg-brand text-white text-[11px] font-bold grid place-items-center flex-shrink-0">{initialsOf(ex.name)}</span>
+                      <div className="min-w-0">
+                        <p className="font-semibold text-navy">{ex.name}</p>
+                        <p className="text-slate-400 text-xs">{ex.email}</p>
+                      </div>
+                    </div>
                   </td>
                   <td className="px-4 py-3">
-                    {ex.role === "SUPER_ADMIN" || ex.id === me.id ? (
-                      <span className="text-slate-600">{ROLE_LABELS[ex.role]}</span>
-                    ) : (
-                      <select
-                        value={ex.role}
-                        onChange={(e) => patchUser(ex.id, { role: e.target.value })}
-                        className="px-2 py-1 border border-slate-200 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-slate-300"
-                      >
-                        {ex.role === "EXECUTIVE" && <option value="EXECUTIVE">{ROLE_LABELS.EXECUTIVE}</option>}
-                        {assignableRoles(me.role).map((r) => <option key={r} value={r}>{ROLE_LABELS[r]}</option>)}
-                      </select>
-                    )}
+                    {/* El perfil se cambia en "Editar". */}
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold ${ROLE_TONE[ex.role] ?? "bg-brand/10 text-brand"}`}>
+                      {ROLE_LABELS[ex.role]}
+                    </span>
                   </td>
                   <td className="px-4 py-3 text-slate-600">{ex._count.assignedClients}</td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${ex.isActive ? "bg-green-50 text-green-700" : "bg-slate-100 text-slate-500"}`}>
-                      {ex.isActive ? "Activo" : "Inactivo"}
+                    <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${!ex.isActive ? "bg-slate-100 text-slate-500" : ex.lastLoginAt ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"}`}>
+                      {!ex.isActive ? "Inactivo" : ex.lastLoginAt ? "Activo" : "Sin primer ingreso"}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-right whitespace-nowrap">

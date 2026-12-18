@@ -70,6 +70,7 @@ export default function ClientDetailPage() {
   const [histFilter, setHistFilter] = useState<"" | "correo" | "documento" | "tarea" | "estado">("");
   const [estado, setEstado] = useState<EstadoInfo | null>(null);
   const [tasks, setTasks] = useState<TaskItem[] | null>(null);
+  const [nowIso] = useState(() => new Date().toISOString());
   const [emails, setEmails] = useState<EmailItem[] | null>(null);
   const [openEmail, setOpenEmail] = useState<string | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
@@ -166,11 +167,14 @@ export default function ClientDetailPage() {
   const reservadas = client.projects.filter((p) => p.reserva?.status === "RESERVADA").length;
   const initials = client.user.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join("");
   const desde = client.createdAt ? new Date(client.createdAt) : null;
-  const tiles: { label: string; value: string; tone?: "alert" | "ok" }[] = [
+  const abiertas = (tasks ?? []).filter((t) => t.status !== "HECHA");
+  const vencidas = abiertas.filter((t) => t.dueAt && t.dueAt < nowIso).length;
+  const tiles: { label: string; value: string; tone?: "alert" | "warn" | "ok" }[] = [
     { label: "Departamentos", value: `${client.projects.length} en proceso` },
     { label: "Documentos", value: `${aprobados} de ${requested.length} aprobados` },
-    { label: "Por revisar", value: `${porRevisar}`, tone: porRevisar > 0 ? "alert" : undefined },
-    { label: "Observados", value: `${observados}`, tone: observados > 0 ? "alert" : undefined },
+    { label: "Por revisar · observados", value: `${porRevisar} · ${observados}`, tone: observados > 0 ? "alert" : porRevisar > 0 ? "warn" : undefined },
+    { label: "Tareas abiertas", value: `${abiertas.length}${vencidas ? ` · ${vencidas} vencida${vencidas > 1 ? "s" : ""}` : ""}`, tone: vencidas ? "alert" : undefined },
+    { label: "Estado de Situación", value: !estado ? "—" : estado.completedAt ? "Enviado" : "En curso", tone: estado?.completedAt ? "ok" : estado ? "warn" : undefined },
     { label: "Reserva", value: reservadas > 0 ? `${reservadas} reservada${reservadas > 1 ? "s" : ""}` : "Sin reservar", tone: reservadas > 0 ? "ok" : undefined },
   ];
 
@@ -257,11 +261,11 @@ export default function ClientDetailPage() {
         )}
       </div>
 
-      <div className="grid gap-3 grid-cols-2 md:grid-cols-5">
+      <div className="grid gap-3 grid-cols-2 md:grid-cols-3 xl:grid-cols-6">
         {tiles.map((t) => (
           <div key={t.label} className="bg-white rounded-xl border px-4 py-3">
             <p className="text-xs text-slate-500">{t.label}</p>
-            <p className={`font-heading font-semibold text-[16px] ${t.tone === "alert" ? "text-red-700" : t.tone === "ok" ? "text-emerald-700" : "text-navy"}`}>
+            <p className={`font-heading font-semibold text-[16px] ${t.tone === "alert" ? "text-red-700" : t.tone === "warn" ? "text-amber-600" : t.tone === "ok" ? "text-emerald-700" : "text-navy"}`}>
               {t.value}
             </p>
           </div>

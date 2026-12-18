@@ -16,6 +16,7 @@ const userSelect = {
   role: true,
   isActive: true,
   createdAt: true,
+  lastLoginAt: true,
   _count: { select: { assignedClients: true } },
 } as const;
 

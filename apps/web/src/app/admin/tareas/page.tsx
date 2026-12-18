@@ -113,7 +113,7 @@ function Tareas() {
     if (res.ok) load();
   }
 
-  const select = "h-9 pl-3 pr-8 rounded-full border border-[#dfe4ec] bg-white text-sm text-[#1f2a3d] focus:outline-none focus:ring-2 focus:ring-brand/25";
+  const select = "pill-select font-medium h-9 pl-4 pr-9 rounded-full border border-[#dfe4ec] bg-white text-sm text-[#1f2a3d] focus:outline-none focus:ring-2 focus:ring-brand/25";
 
   return (
     <div className="space-y-5">

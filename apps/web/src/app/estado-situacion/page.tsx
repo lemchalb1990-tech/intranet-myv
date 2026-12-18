@@ -82,19 +82,19 @@ export default function EstadoSituacionPublico() {
       </section>
 
       {/* Formulario */}
-      <section className="flex flex-col justify-center items-center px-6 sm:px-14 py-10 md:overflow-y-auto">
-        <div className="md:hidden flex items-center gap-3 mb-8">
+      <section className="flex flex-col justify-center items-center px-5 sm:px-14 py-5 md:py-10 md:overflow-y-auto">
+        <div className="md:hidden flex items-center gap-3 mb-4">
           <img src="/brand/mv-isotipo.png" alt="M&V" className="h-8 w-auto" />
           <span className="font-heading font-semibold text-navy text-lg">M&amp;V Gestión Inteligente</span>
         </div>
         <form onSubmit={submit} className="w-full max-w-[460px] login-rise" style={{ animationDelay: ".08s" }}>
-          <p className="text-[13px] text-slate-500">Paso 1 de 3</p>
-          <h2 className="font-heading font-semibold text-navy text-[1.65rem] mt-1">Comienza tu Estado de Situación</h2>
-          <p className="text-sm text-slate-500 mt-1.5 mb-7">
+          <p className="text-[13px] text-slate-500 text-center md:text-left">Paso 1 de 3</p>
+          <h2 className="font-heading font-semibold text-navy text-[1.45rem] md:text-[1.65rem] leading-tight mt-1 text-center md:text-left">Comienza tu Estado de Situación</h2>
+          <p className="text-sm text-slate-500 mt-1 mb-4 md:mt-1.5 md:mb-7 text-center md:text-left">
             Con esta información evaluamos tu crédito hipotecario. No necesitas cuenta.
           </p>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-2.5 md:gap-4 sm:grid-cols-2">
             <div>
               <label className={label} htmlFor="rut">RUT</label>
               <div className="relative">
@@ -124,7 +124,7 @@ export default function EstadoSituacionPublico() {
             </div>
           </div>
 
-          <label className="mt-5 flex items-start gap-2.5 text-[12px] leading-relaxed text-slate-500 bg-slate-50 rounded-lg p-3">
+          <label className="mt-3 md:mt-5 flex items-start gap-2.5 text-[12px] leading-relaxed text-slate-500 bg-slate-50 rounded-lg p-2.5 md:p-3">
             <input type="checkbox" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-0.5 w-4 h-4 flex-shrink-0 accent-[#0B55A0]" />
             <span>
               {CONSENT_TEXT}{" "}
@@ -134,19 +134,16 @@ export default function EstadoSituacionPublico() {
 
           {error && <p className="mt-4 text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-4 md:mt-6 flex flex-col-reverse md:flex-row items-center justify-between gap-3">
             <Link href="/login" className="text-[13px] text-slate-500 hover:text-brand">
               ¿Ya eres cliente? <span className="font-semibold text-brand">Ingresa a tu portal</span>
             </Link>
-            <button type="submit" disabled={sending} className="btn-brand h-11 px-9 rounded-full text-sm font-semibold uppercase tracking-wide disabled:opacity-60">
+            <button type="submit" disabled={sending} className="btn-brand h-11 px-9 rounded-full text-sm font-semibold uppercase tracking-wide disabled:opacity-60 w-full max-w-[260px] md:w-auto">
               {sending ? "Preparando…" : "Comenzar"}
             </button>
           </div>
-          <p className="text-[12px] text-slate-400 mt-6">
-            Al comenzar te daremos tu link personal para completarlo por partes y volver cuando quieras.
-          </p>
         </form>
-        <Credit className="md:hidden text-center mt-10 text-slate-400" />
+        <Credit className="md:hidden text-center mt-5 text-slate-400" />
       </section>
     </div>
   );

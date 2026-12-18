@@ -362,9 +362,9 @@ export default function EstadoForm({
         </label>
       )}
 
-      <div className={`grid gap-3 items-start ${hist ? "lg:grid-cols-[210px_minmax(0,1fr)] xl:grid-cols-[210px_minmax(0,1fr)_270px]" : "lg:grid-cols-[210px_minmax(0,1fr)]"}`}>
+      <div className={`grid gap-3 items-stretch ${hist ? "lg:grid-cols-[210px_minmax(0,1fr)] xl:grid-cols-[210px_minmax(0,1fr)_270px]" : "lg:grid-cols-[210px_minmax(0,1fr)]"}`}>
         {/* Pasos */}
-        <nav className="bg-white rounded-xl border border-slate-200 p-2 lg:sticky lg:top-2" aria-label="Secciones">
+        <nav className="bg-white rounded-xl border border-slate-200 p-2 lg:h-full" aria-label="Secciones">
           <ol className="flex lg:block gap-1 overflow-x-auto">
             {STEPS.map((s, i) => {
               const active = i === step;
@@ -386,7 +386,7 @@ export default function EstadoForm({
         </nav>
 
         {/* Sección actual */}
-        <section className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 min-w-0">
+        <section className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 min-w-0 flex flex-col">
           <header className="flex items-center justify-between gap-3 mb-3">
             <h2 className="text-base font-semibold text-[#192d50]">{cur.label}</h2>
             <span className="text-[11px] font-semibold text-brand bg-brand/10 rounded-full px-2.5 py-1 whitespace-nowrap">Paso {step + 1} de {STEPS.length}</span>
@@ -396,7 +396,7 @@ export default function EstadoForm({
           {msg && (
             <p className={`mt-4 text-sm rounded-lg px-3 py-2 ${msg.kind === "ok" ? "bg-green-50 text-green-700" : "bg-red-50 text-red-600"}`}>{msg.text}</p>
           )}
-          <footer className="flex flex-wrap items-center justify-between gap-2 mt-5">
+          <footer className="flex flex-wrap items-center justify-between gap-2 mt-auto pt-5">
             <button
               type="button"
               disabled={step === 0}
@@ -428,7 +428,7 @@ export default function EstadoForm({
 
         {/* Historial */}
         {hist && (
-          <aside className="bg-white rounded-xl border border-slate-200 p-4 lg:col-span-2 xl:col-span-1 xl:sticky xl:top-2">
+          <aside className="bg-white rounded-xl border border-slate-200 p-4 lg:col-span-2 xl:col-span-1">
             <header className="flex items-center justify-between mb-3">
               <h2 className="text-base font-semibold text-[#192d50]">Historial de cambios</h2>
               {hist.length > 6 && (

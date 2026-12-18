@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import EstadoForm from "@/components/estado/EstadoForm";
 import { Alert, Btn, Card, PageHeader, Spinner, api } from "@/components/ui/kit";
 import { usePermissions } from "@/hooks/usePermissions";
+import { formatRut } from "@/lib/rut";
 import type { EstadoData } from "@/lib/estado-situacion";
 
 interface Change {
@@ -59,7 +60,7 @@ export default function EstadoSituacionAdminPage() {
       <PageHeader
         back={`/admin/clientes/${id}`}
         title="Estado de Situación"
-        subtitle={`RUT ${estado.rut} · actualizado ${new Date(estado.updatedAt).toLocaleString("es-CL")}${
+        subtitle={`RUT ${formatRut(estado.rut)} · actualizado ${new Date(estado.updatedAt).toLocaleString("es-CL", { timeZone: "America/Santiago", hourCycle: "h23", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}${
           estado.completedAt ? ` · completado por el cliente el ${new Date(estado.completedAt).toLocaleDateString("es-CL")}` : ""
         }`}
       />

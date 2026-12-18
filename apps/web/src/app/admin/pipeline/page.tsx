@@ -116,9 +116,9 @@ export default function PipelinePage() {
                 className={`snap-start flex-1 basis-0 rounded-2xl p-2.5 transition-colors min-h-[calc(100vh-190px)] ${over === s.key ? "bg-brand/10 ring-2 ring-brand/30" : "bg-[#eef1f6]"}`}
                 style={{ minWidth: 152 }}
               >
-                <header className="flex items-center justify-between px-1.5 pt-1.5 pb-3" title={s.hint}>
-                  <h2 className="text-sm font-semibold text-[#192d50]">{s.label}</h2>
-                  <span className="text-xs text-slate-500">{col.length}</span>
+                <header className="flex items-center justify-between px-1.5 pt-1.5 pb-3 mb-1 border-b-2" style={{ borderColor: s.color }} title={s.hint}>
+                  <h2 className="text-sm font-semibold text-[#192d50] flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />{s.label}</h2>
+                  <span className="text-xs text-slate-500 ml-2">{col.length}</span>
                 </header>
                 <div className="space-y-2 min-h-[60px]">
                   {shown.map((o) => {
@@ -126,7 +126,8 @@ export default function PipelinePage() {
                     const sla = s.slaDays;
                     const vencido = sla > 0 && dias > sla;
                     const cerca = sla > 0 && !vencido && dias >= Math.max(1, Math.floor(sla * 0.7));
-                    const borde = vencido ? "border-l-red-500" : cerca ? "border-l-amber-500" : "border-l-transparent";
+                    // Color de la etapa; ámbar si se acerca al plazo, rojo si lo superó.
+                    const borde = vencido ? "#ef4444" : cerca ? "#f59e0b" : s.color;
                     const unidad = o.unitNumber ? `${o.type === "Casa" ? "Casa" : "Depto"} ${o.unitNumber}` : o.name;
                     const origen = o.proyecto?.inmobiliaria?.name ?? o.proyecto?.name;
                     return (
@@ -136,7 +137,8 @@ export default function PipelinePage() {
                         onDragStart={() => setDrag(o.id)}
                         onDragEnd={() => { setDrag(null); setOver(null); }}
                         title={`${o.client.user.name} · ${unidad}`}
-                        className={`bg-white rounded-xl border border-slate-200/80 border-l-[3px] ${borde} px-3 py-2.5 shadow-[0_1px_2px_rgba(25,45,80,.06)] hover:shadow-md hover:-translate-y-px transition ${puedeMover ? "cursor-grab active:cursor-grabbing" : ""} ${drag === o.id ? "opacity-50" : ""}`}
+                        style={{ borderLeftColor: borde }}
+                        className={`bg-white rounded-xl border border-slate-200/80 border-l-4 px-3 py-2.5 shadow-[0_1px_2px_rgba(25,45,80,.06)] hover:shadow-md hover:-translate-y-px transition ${puedeMover ? "cursor-grab active:cursor-grabbing" : ""} ${drag === o.id ? "opacity-50" : ""}`}
                       >
                         <Link href={`/admin/clientes/${o.client.id}`} className="block font-semibold text-sm text-[#192d50] hover:text-brand leading-snug truncate">
                           {o.client.user.name}

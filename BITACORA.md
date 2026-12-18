@@ -68,6 +68,15 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Colores y detalles según la propuesta (pipeline, ficha, equipo, tareas, móvil)
+- **Tipo:** diseño
+- **Pipeline:** cada etapa con su color (punto y línea en la columna, borde de la tarjeta); ámbar/rojo cuando se acerca o supera el plazo.
+- **Estado de Situación:** el panel de pasos y el historial llegan hasta abajo, igual que la sección; botones al pie. RUT con formato en la cabecera.
+- **Ficha del cliente:** resumen como la maqueta: Departamentos, Documentos, Por revisar · observados, Tareas abiertas (vencidas en rojo), Estado de Situación (enviado/en curso) y Reserva.
+- **Equipo (maqueta 25):** avatar con iniciales, perfil en píldora de color (el cambio de perfil queda en "Editar") y estado "Activo" / "Sin primer ingreso" / "Inactivo". La API del equipo devuelve `lastLoginAt`.
+- **Tareas:** filtros en píldora con flecha propia.
+- **Portada pública en celular:** espacios a la mitad; "Paso 1 de 3", título, texto y botón Comenzar centrados. Se quitó la frase "Al comenzar te daremos tu link personal…".
+
 ### 2026-12-18 — Franja superior gris, ficha del cliente y subtítulos
 - **Tipo:** diseño
 - **Franja superior:** sin la barra blanca (mismo gris del fondo); título más chico (19 px) y centrado con el buscador (la rayita azul es un fondo con el mismo espacio arriba y abajo); buscador blanco. Espacio superior del contenido a la mitad.
