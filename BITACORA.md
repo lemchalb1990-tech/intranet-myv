@@ -68,6 +68,10 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Firma: "Desarrollado por ondatasolution.com"
+- **Tipo:** texto
+- La firma de todas las pantallas (login, backoffice y portal) dice ahora "Desarrollado por" en vez de "Elaborado por" (`src/components/ui/Credit.tsx`).
+
 ### 2026-12-18 — Fase 2: Tareas, Pipeline y recordatorios; reglas de usuarios y sesiones seguras
 - **Tipo:** funcionalidad (fase 2) / seguridad / corrección
 - **Gestor de tareas** (`/admin/tareas`, maqueta 16): tarea, cliente y unidad, asignada a, fecha límite, recordatorio (1 h a 7 días antes), aviso por correo y/o plataforma, nota y estado (pendiente, en curso, hecha; "Vencida" y "Hoy" se calculan). Filtros por asignado, estado, vencimiento y cliente; botón "Tareas" en la ficha del cliente.
