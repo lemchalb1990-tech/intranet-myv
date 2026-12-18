@@ -189,6 +189,11 @@ function Tareas() {
                             {t.title}
                             {t.note && <span className="block text-xs font-normal text-slate-400 line-clamp-1 no-underline">{t.note}</span>}
                           </button>
+                          {t.title.startsWith("Reunión con") && (
+                            <Link href={`/admin/reuniones/${t.id}`} className="ml-1 mt-0.5 px-2.5 py-0.5 rounded-full border border-brand/30 text-brand text-[11px] font-semibold whitespace-nowrap hover:bg-brand/5">
+                              {done ? "Ver resumen" : "Registrar resumen"}
+                            </Link>
+                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3 text-slate-600">

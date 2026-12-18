@@ -313,6 +313,7 @@ export default function ClientDetailPage() {
                       >
                         {statuses.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                       </select>
+                      <Link href={`/admin/verificacion/${p.id}`} className="px-2.5 py-0.5 rounded-full border border-brand/30 text-brand text-[11px] font-semibold hover:bg-brand/5">Verificar documentos</Link>
                       {p.reserva && (
                         <Link href={`/admin/reservas/${p.reserva.id}`} title="Ver reserva">
                           <Pill color={RESERVATION_STATUS[p.reserva.status].color}>{RESERVATION_STATUS[p.reserva.status].label}</Pill>

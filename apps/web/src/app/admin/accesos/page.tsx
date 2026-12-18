@@ -23,6 +23,8 @@ const ACTIONS: Record<string, string> = {
   ACTIVATION_LINK: "Envió link de activación",
   PASSWORD_RESET_LINK: "Envió link para nueva clave",
   PIPELINE_MOVE: "Movió operación en el pipeline",
+  MEETING_SUMMARY: "Registró resumen de reunión",
+  VERIFICATION_APPROVED: "Aprobó la verificación",
   MEETING_REQUESTED: "Solicitó una reunión",
   PROFILE_UPDATED: "Actualizó su perfil",
   PASSWORD_CHANGED: "Cambió su clave",

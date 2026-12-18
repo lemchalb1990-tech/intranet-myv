@@ -135,7 +135,7 @@ export default function AdminDashboard() {
                       const unidad = t.unidad ? (t.unidad.unitNumber ? `${t.unidad.type === "Casa" ? "Casa" : "Depto"} ${t.unidad.unitNumber}` : t.unidad.name) : null;
                       return (
                         <li key={t.id}>
-                          <Link href={t.client ? `/admin/tareas?cliente=${t.client.id}` : "/admin/tareas"} className={`flex items-center gap-3 rounded-xl border border-slate-200 border-l-4 ${p.border} px-4 py-3 hover:shadow-sm transition`}>
+                          <Link href={t.title.startsWith("Reunión con") ? `/admin/reuniones/${t.id}` : t.client ? `/admin/tareas?cliente=${t.client.id}` : "/admin/tareas"} className={`flex items-center gap-3 rounded-xl border border-slate-200 border-l-4 ${p.border} px-4 py-3 hover:shadow-sm transition`}>
                             <span className="w-4 h-4 rounded border border-slate-300 flex-shrink-0" aria-hidden="true" />
                             <span className="flex-1 min-w-0">
                               <span className="block font-semibold text-sm text-navy truncate">{t.title}{t.client ? ` · ${t.client.user.name}` : ""}</span>

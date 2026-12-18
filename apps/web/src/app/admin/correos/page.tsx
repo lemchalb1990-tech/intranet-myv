@@ -20,6 +20,7 @@ const ORIGEN: Record<string, { label: string; cls: string }> = {
   STEP: { label: "Etapa", cls: "bg-brand/10 text-brand" },
   TASK_REMINDER: { label: "Regla", cls: "bg-amber-50 text-amber-700" },
   ESTADO_INVITACION: { label: "Invitación", cls: "bg-violet-50 text-violet-700" },
+  MEETING_SUMMARY: { label: "Resumen reunión", cls: "bg-emerald-50 text-emerald-700" },
   MEETING_REQUEST: { label: "Reunión", cls: "bg-emerald-50 text-emerald-700" },
   SHARED: { label: "Compartido", cls: "bg-teal-50 text-teal-700" },
 };

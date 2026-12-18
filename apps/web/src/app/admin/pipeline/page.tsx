@@ -146,6 +146,9 @@ export default function PipelinePage() {
                         <p className="text-xs text-slate-500 mt-0.5 leading-snug line-clamp-2">
                           {unidad}{origen ? ` · ${origen}` : ""}{o.deliveryType === "FUTURA" ? " · venta futura" : ""}
                         </p>
+                        {s.key === "VERIFICACION" && (
+                          <Link href={`/admin/verificacion/${o.id}`} className="inline-block mt-1.5 text-[11px] font-semibold text-brand hover:underline">Verificar documentos ›</Link>
+                        )}
                         <div className="flex items-center justify-between gap-2 mt-2">
                           <span className={`text-[11px] leading-tight flex items-start gap-1 min-w-0 ${vencido ? "text-red-600" : cerca ? "text-amber-700" : "text-slate-500"}`}>
                             <svg className="w-3 h-3 mt-px flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><circle cx="12" cy="13" r="8" /><path strokeLinecap="round" d="M12 9v4l2.5 1.5M10 2h4" /></svg>

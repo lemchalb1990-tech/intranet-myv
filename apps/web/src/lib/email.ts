@@ -465,3 +465,23 @@ ${data.unidad ? `<tr><td style="padding:4px 14px 4px 0;color:#5b6478">Propiedad<
 <p style="text-align:center;margin:24px 0 8px"><a href="${escapeHtml(url)}" style="display:inline-block;background:#0b55a0;color:#ffffff;text-decoration:none;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:13px 30px;border-radius:999px">Ver ficha del cliente</a></p>`;
   await sendEmail(to, `Reunión solicitada por ${data.cliente} — ${platform}`, baseTemplate(platform, body), { kind: "MEETING_REQUEST", ...meta });
 }
+
+/** Resumen de la reunión para el cliente, con sus compromisos. */
+export async function sendMeetingSummaryEmail(
+  to: string,
+  data: { nombre: string; cuando: string; motivo: string; resumen: string; compromisos: { titulo: string; vence: string }[]; asesor: string },
+  meta: EmailMeta = {}
+) {
+  const platform = await platformName();
+  const parrafos = data.resumen.split(/\n+/).filter(Boolean).map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+  const lista = data.compromisos.length
+    ? `<p style="margin-top:18px"><strong>Tus compromisos:</strong></p><ul>${data.compromisos.map((c) => `<li>${escapeHtml(c.titulo)} — antes del ${escapeHtml(c.vence)}</li>`).join("")}</ul>`
+    : "";
+  const body = `<p style="font-size:17px;color:#192d50;margin:0 0 12px">Hola <strong>${escapeHtml(data.nombre.split(/\s+/)[0])}</strong>,</p>
+<p>Este es el resumen de nuestra reunión del ${escapeHtml(data.cuando)} (${escapeHtml(data.motivo)}):</p>
+<div style="background:#f4f6fa;border-radius:10px;padding:14px 18px;margin:12px 0">${parrafos}</div>
+${lista}
+<p style="text-align:center;margin:24px 0 8px"><a href="${escapeHtml(appUrl())}/portal" style="display:inline-block;background:#0b55a0;color:#ffffff;text-decoration:none;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:13px 30px;border-radius:999px">Ir a mi portal</a></p>
+<p style="margin-top:22px">Saludos,<br/><strong>${escapeHtml(data.asesor)}</strong><br/>${escapeHtml(platform)}</p>`;
+  await sendEmail(to, `Resumen de nuestra reunión — ${platform}`, baseTemplate(platform, body), { kind: "MEETING_SUMMARY", ...meta });
+}
