@@ -68,6 +68,21 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Link de activación para el cliente (correo de bienvenida) y despliegue en el VPS
+- **Tipo:** feature / seguridad / despliegue
+- **Despliegue:** se hizo Deploy en EasyPanel (`b33284e`, build OK 01:48 UTC) y se activó la **implementación automática** del servicio `app` (fuente GitHub `master`, ruta `/apps/web`). Producción ya muestra "M&V Gestión Inteligente"; las 15 migraciones estaban aplicadas.
+- **Link para el cliente (maqueta 02 y 04):**
+  - Al crear un cliente se le envía el correo de bienvenida con su **link personal** (`/activar/<token>`, vence en 72 horas): video "Así funciona tu crédito" y botón "Agendar mi reunión" si están configurados en Configuración → "Correo de bienvenida al cliente"; si no, el botón es "Activar mi cuenta".
+  - La activación tiene 3 pasos: confirma tus datos, crea tu clave (mínimo 10 caracteres, una mayúscula y un número, con barra de seguridad, y preferencia de avisos: todos o solo lo importante) y acepta el uso de tus datos (Ley 19.628). Al terminar queda con la sesión iniciada y pasa a completar su Estado de Situación.
+  - En la base solo queda el hash del token; el link se borra al usarse y no aparece en el registro de correos.
+  - Ficha del cliente: aviso "Portal activado / sin activar", botón "Enviar link de activación" (o "Reenviar", o "Enviar link para nueva clave" si olvidó la clave) y el link para copiar, por si el correo no está configurado o se quiere mandar por WhatsApp.
+  - **Seguridad:** antes la clave inicial eran los últimos 6 dígitos del RUT (fácil de adivinar) y se mandaba en el correo. Ahora los clientes nuevos parten con una clave aleatoria que nadie conoce. Los clientes ya creados conservan su clave actual.
+  - Registro de accesos: "Activó su cuenta" y "Envió link de activación".
+- **Fix `start.sh`:** se quitó la "verificación" que consultaba la tabla `projects` (no existe) y, si fallaba, vaciaba `_prisma_migrations`. Con Prisma 7 siempre fallaba sin efecto (`db execute --schema` ya no existe), pero de llegar a funcionar habría borrado el historial de migraciones de producción.
+- **Migración:** `20261218000000_activacion_cliente` (columnas nuevas en `User` y `Settings`, idempotente; los que ya ingresaron quedan como activados).
+- **Verificación local:** `tsc` y lint de `src` sin errores; `next build` OK; prueba de punta a punta: crear cliente, link, token inventado (410), clave débil (400), sin consentimiento (400), activar (200 con sesión), link reutilizado (410), ingreso con la clave nueva (200) y con la antigua de 6 dígitos (401).
+- **Commits:** sin línea de firma de Claude (pedido del usuario).
+
 ### 2026-12-17 — Diseño de la plataforma igual a la maqueta de la propuesta (identidad M&V)
 - **Tipo:** feature (diseño) / fix / incidente
 - **Incidente:** el VPS (`appmyv-app.0xr8dd.easypanel.host`) seguía con la versión de junio (`c7c03f8`): EasyPanel no volvió a desplegar después de los push de la fase 1, aunque GitHub Actions publicó las imágenes. Se nota porque `/api/public/settings` responde "No autorizado". Hay que hacer **Deploy** en EasyPanel y activar "Auto Deploy on Push".
@@ -464,7 +479,8 @@ Formato de cada entrada (la más reciente arriba):
 - [ ] Fase 2: retomar el desarrollo (entidades y ejecutivos, gestión del crédito por departamento, solicitud a entidades, aprobación, formalización, tareas y recordatorios, Teams, verificación con IA) con el diseño de la maqueta.
 - [ ] Decidir si `documentos/` y `.vscode/` se versionan o se ignoran.
 - [ ] Fase 1 — código completo (14-12). Para cerrarla falta: formato de pre-reserva de MYV para ajustar el informe; grabar los videos V02, V03 y V04 (OnData) y la capacitación de 1 hora; configuración de Microsoft en el tenant de MYV; datos reales (bancos, correos, contenido) y aprobación de José.
-- [ ] **VPS desactualizado (17-12):** EasyPanel sigue con la versión de junio. Hacer Deploy en EasyPanel, activar "Auto Deploy on Push", revisar el log de `start.sh` (migraciones hasta `20261217000000_identidad_myv`) y entrar con cada perfil. Cambiar la clave `admin123` del superadministrador.
+- [ ] Cambiar la clave `admin123` del superadministrador en producción y entrar con cada perfil.
+- [ ] Cargar en Configuración el link del video de bienvenida y el de agenda (Microsoft Bookings) para el correo de bienvenida; configurar el proveedor de correo.
 - [ ] Fase 1: MYV debe cargar en Configuración los datos bancarios de la reserva y los correos del aviso de pre-reserva, y revisar el texto de las 4 plantillas nuevas en Notificaciones.
 - [ ] Fase 1: MYV carga sus videos y guías en Biblioteca (hoy los 38 están "sin cargar") y revisa los requisitos de 1.ª y 2.ª fase.
 - [ ] Fase 1: ingreso con Microsoft → registrar la app en Entra ID de MYV (redirect `https://<dominio>/api/auth/microsoft/callback`), pedir el consentimiento del administrador de TI y cargar `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` en EasyPanel.

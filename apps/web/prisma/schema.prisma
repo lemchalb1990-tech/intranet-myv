@@ -86,6 +86,12 @@ model User {
   // Ingreso con Microsoft 365 (Entra ID): object id del usuario.
   microsoftOid   String?   @unique
   lastLoginAt    DateTime?
+  // Link de activación del cliente (correo de bienvenida): se guarda solo el hash del token.
+  activationTokenHash String?   @unique
+  activationExpiresAt DateTime?
+  activatedAt         DateTime?
+  // Avisos por correo: "ALL" (todos) o "IMPORTANT" (solo lo importante).
+  notifyPreference    String    @default("ALL")
 
   client             Client?
   accessLogs         AccessLog[]
@@ -287,6 +293,9 @@ model Settings {
   reservaBankInfo        String?
   // Parámetros del evaluador de crédito (tasa, plazo, financiamiento, carga máxima, seguros)
   calculatorParams       Json?
+  // Correo de bienvenida: video "Así funciona tu crédito" y link para agendar la primera reunión.
+  welcomeVideoUrl        String?
+  agendaUrl              String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }

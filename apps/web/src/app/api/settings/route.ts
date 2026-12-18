@@ -72,6 +72,8 @@ export async function PATCH(req: NextRequest) {
       preReservaNotifyEmails:
         data.preReservaNotifyEmails !== undefined ? String(data.preReservaNotifyEmails) || null : undefined,
       reservaBankInfo: data.reservaBankInfo !== undefined ? String(data.reservaBankInfo) || null : undefined,
+      welcomeVideoUrl: data.welcomeVideoUrl !== undefined ? safeUrl(data.welcomeVideoUrl) : undefined,
+      agendaUrl: data.agendaUrl !== undefined ? safeUrl(data.agendaUrl) : undefined,
     },
   });
 
@@ -80,4 +82,16 @@ export async function PATCH(req: NextRequest) {
     smtpPassword: updated.smtpPassword ? "••••••••" : null,
     resendApiKey: updated.resendApiKey ? "••••••••" : null,
   });
+}
+
+/** Solo links http(s): se insertan en el correo de bienvenida. */
+function safeUrl(v: unknown): string | null {
+  const t = String(v ?? "").trim();
+  if (!t) return null;
+  try {
+    const u = new URL(t);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
+  } catch {
+    return null;
+  }
 }

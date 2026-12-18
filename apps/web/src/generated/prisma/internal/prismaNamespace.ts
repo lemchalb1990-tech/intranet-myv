@@ -2030,7 +2030,11 @@ export const UserScalarFieldEnum = {
   consentAt: 'consentAt',
   consentVersion: 'consentVersion',
   microsoftOid: 'microsoftOid',
-  lastLoginAt: 'lastLoginAt'
+  lastLoginAt: 'lastLoginAt',
+  activationTokenHash: 'activationTokenHash',
+  activationExpiresAt: 'activationExpiresAt',
+  activatedAt: 'activatedAt',
+  notifyPreference: 'notifyPreference'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
@@ -2215,6 +2219,8 @@ export const SettingsScalarFieldEnum = {
   preReservaNotifyEmails: 'preReservaNotifyEmails',
   reservaBankInfo: 'reservaBankInfo',
   calculatorParams: 'calculatorParams',
+  welcomeVideoUrl: 'welcomeVideoUrl',
+  agendaUrl: 'agendaUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

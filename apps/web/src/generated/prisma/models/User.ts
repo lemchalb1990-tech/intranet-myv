@@ -38,6 +38,10 @@ export type UserMinAggregateOutputType = {
   consentVersion: string | null
   microsoftOid: string | null
   lastLoginAt: Date | null
+  activationTokenHash: string | null
+  activationExpiresAt: Date | null
+  activatedAt: Date | null
+  notifyPreference: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -54,6 +58,10 @@ export type UserMaxAggregateOutputType = {
   consentVersion: string | null
   microsoftOid: string | null
   lastLoginAt: Date | null
+  activationTokenHash: string | null
+  activationExpiresAt: Date | null
+  activatedAt: Date | null
+  notifyPreference: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -70,6 +78,10 @@ export type UserCountAggregateOutputType = {
   consentVersion: number
   microsoftOid: number
   lastLoginAt: number
+  activationTokenHash: number
+  activationExpiresAt: number
+  activatedAt: number
+  notifyPreference: number
   _all: number
 }
 
@@ -88,6 +100,10 @@ export type UserMinAggregateInputType = {
   consentVersion?: true
   microsoftOid?: true
   lastLoginAt?: true
+  activationTokenHash?: true
+  activationExpiresAt?: true
+  activatedAt?: true
+  notifyPreference?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -104,6 +120,10 @@ export type UserMaxAggregateInputType = {
   consentVersion?: true
   microsoftOid?: true
   lastLoginAt?: true
+  activationTokenHash?: true
+  activationExpiresAt?: true
+  activatedAt?: true
+  notifyPreference?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -120,6 +140,10 @@ export type UserCountAggregateInputType = {
   consentVersion?: true
   microsoftOid?: true
   lastLoginAt?: true
+  activationTokenHash?: true
+  activationExpiresAt?: true
+  activatedAt?: true
+  notifyPreference?: true
   _all?: true
 }
 
@@ -209,6 +233,10 @@ export type UserGroupByOutputType = {
   consentVersion: string | null
   microsoftOid: string | null
   lastLoginAt: Date | null
+  activationTokenHash: string | null
+  activationExpiresAt: Date | null
+  activatedAt: Date | null
+  notifyPreference: string
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -246,6 +274,10 @@ export type UserWhereInput = {
   consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
   microsoftOid?: Prisma.StringNullableFilter<"User"> | string | null
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  activationTokenHash?: Prisma.StringNullableFilter<"User"> | string | null
+  activationExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  activatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  notifyPreference?: Prisma.StringFilter<"User"> | string
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   accessLogs?: Prisma.AccessLogListRelationFilter
   ventas?: Prisma.VentaListRelationFilter
@@ -269,6 +301,10 @@ export type UserOrderByWithRelationInput = {
   consentVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   microsoftOid?: Prisma.SortOrderInput | Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activationTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  activationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyPreference?: Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
   accessLogs?: Prisma.AccessLogOrderByRelationAggregateInput
   ventas?: Prisma.VentaOrderByRelationAggregateInput
@@ -283,6 +319,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   rut?: string
   email?: string
   microsoftOid?: string
+  activationTokenHash?: string
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
@@ -295,6 +332,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   consentAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   consentVersion?: Prisma.StringNullableFilter<"User"> | string | null
   lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  activationExpiresAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  activatedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
+  notifyPreference?: Prisma.StringFilter<"User"> | string
   client?: Prisma.XOR<Prisma.ClientNullableScalarRelationFilter, Prisma.ClientWhereInput> | null
   accessLogs?: Prisma.AccessLogListRelationFilter
   ventas?: Prisma.VentaListRelationFilter
@@ -302,7 +342,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   reviewedDocuments?: Prisma.DocumentListRelationFilter
   requestedDocuments?: Prisma.DocumentListRelationFilter
   completedSteps?: Prisma.UnitStepListRelationFilter
-}, "id" | "rut" | "email" | "microsoftOid">
+}, "id" | "rut" | "email" | "microsoftOid" | "activationTokenHash">
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -318,6 +358,10 @@ export type UserOrderByWithAggregationInput = {
   consentVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   microsoftOid?: Prisma.SortOrderInput | Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activationTokenHash?: Prisma.SortOrderInput | Prisma.SortOrder
+  activationExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  activatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notifyPreference?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
   _max?: Prisma.UserMaxOrderByAggregateInput
   _min?: Prisma.UserMinOrderByAggregateInput
@@ -340,6 +384,10 @@ export type UserScalarWhereWithAggregatesInput = {
   consentVersion?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   microsoftOid?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  activationTokenHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  activationExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  activatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
+  notifyPreference?: Prisma.StringWithAggregatesFilter<"User"> | string
 }
 
 export type UserCreateInput = {
@@ -356,6 +404,10 @@ export type UserCreateInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
@@ -379,6 +431,10 @@ export type UserUncheckedCreateInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
@@ -402,6 +458,10 @@ export type UserUpdateInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
@@ -425,6 +485,10 @@ export type UserUncheckedUpdateInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
@@ -448,6 +512,10 @@ export type UserCreateManyInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
 }
 
 export type UserUpdateManyMutationInput = {
@@ -464,6 +532,10 @@ export type UserUpdateManyMutationInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -480,6 +552,10 @@ export type UserUncheckedUpdateManyInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -496,6 +572,10 @@ export type UserCountOrderByAggregateInput = {
   consentVersion?: Prisma.SortOrder
   microsoftOid?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  activationTokenHash?: Prisma.SortOrder
+  activationExpiresAt?: Prisma.SortOrder
+  activatedAt?: Prisma.SortOrder
+  notifyPreference?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -512,6 +592,10 @@ export type UserMaxOrderByAggregateInput = {
   consentVersion?: Prisma.SortOrder
   microsoftOid?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  activationTokenHash?: Prisma.SortOrder
+  activationExpiresAt?: Prisma.SortOrder
+  activatedAt?: Prisma.SortOrder
+  notifyPreference?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -528,6 +612,10 @@ export type UserMinOrderByAggregateInput = {
   consentVersion?: Prisma.SortOrder
   microsoftOid?: Prisma.SortOrder
   lastLoginAt?: Prisma.SortOrder
+  activationTokenHash?: Prisma.SortOrder
+  activationExpiresAt?: Prisma.SortOrder
+  activatedAt?: Prisma.SortOrder
+  notifyPreference?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -686,6 +774,10 @@ export type UserCreateWithoutClientInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
   assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
@@ -708,6 +800,10 @@ export type UserUncheckedCreateWithoutClientInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
   assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
@@ -735,6 +831,10 @@ export type UserCreateWithoutAssignedClientsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
@@ -757,6 +857,10 @@ export type UserUncheckedCreateWithoutAssignedClientsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
@@ -795,6 +899,10 @@ export type UserUpdateWithoutClientInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
   assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
@@ -817,6 +925,10 @@ export type UserUncheckedUpdateWithoutClientInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
   assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
@@ -850,6 +962,10 @@ export type UserUpdateWithoutAssignedClientsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
@@ -872,6 +988,10 @@ export type UserUncheckedUpdateWithoutAssignedClientsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
@@ -894,6 +1014,10 @@ export type UserCreateWithoutCompletedStepsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
@@ -916,6 +1040,10 @@ export type UserUncheckedCreateWithoutCompletedStepsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
@@ -954,6 +1082,10 @@ export type UserUpdateWithoutCompletedStepsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
@@ -976,6 +1108,10 @@ export type UserUncheckedUpdateWithoutCompletedStepsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
@@ -998,6 +1134,10 @@ export type UserCreateWithoutRequestedDocumentsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
@@ -1020,6 +1160,10 @@ export type UserUncheckedCreateWithoutRequestedDocumentsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
@@ -1047,6 +1191,10 @@ export type UserCreateWithoutReviewedDocumentsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
@@ -1069,6 +1217,10 @@ export type UserUncheckedCreateWithoutReviewedDocumentsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
   ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
@@ -1107,6 +1259,10 @@ export type UserUpdateWithoutRequestedDocumentsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
@@ -1129,6 +1285,10 @@ export type UserUncheckedUpdateWithoutRequestedDocumentsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
@@ -1162,6 +1322,10 @@ export type UserUpdateWithoutReviewedDocumentsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
@@ -1184,6 +1348,10 @@ export type UserUncheckedUpdateWithoutReviewedDocumentsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
@@ -1206,6 +1374,10 @@ export type UserCreateWithoutVentasInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogCreateNestedManyWithoutUserInput
   assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
@@ -1228,6 +1400,10 @@ export type UserUncheckedCreateWithoutVentasInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   accessLogs?: Prisma.AccessLogUncheckedCreateNestedManyWithoutUserInput
   assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
@@ -1266,6 +1442,10 @@ export type UserUpdateWithoutVentasInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUpdateManyWithoutUserNestedInput
   assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
@@ -1288,6 +1468,10 @@ export type UserUncheckedUpdateWithoutVentasInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   accessLogs?: Prisma.AccessLogUncheckedUpdateManyWithoutUserNestedInput
   assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
@@ -1310,6 +1494,10 @@ export type UserCreateWithoutAccessLogsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientCreateNestedOneWithoutUserInput
   ventas?: Prisma.VentaCreateNestedManyWithoutEjecutivoInput
   assignedClients?: Prisma.ClientCreateNestedManyWithoutExecutiveInput
@@ -1332,6 +1520,10 @@ export type UserUncheckedCreateWithoutAccessLogsInput = {
   consentVersion?: string | null
   microsoftOid?: string | null
   lastLoginAt?: Date | string | null
+  activationTokenHash?: string | null
+  activationExpiresAt?: Date | string | null
+  activatedAt?: Date | string | null
+  notifyPreference?: string
   client?: Prisma.ClientUncheckedCreateNestedOneWithoutUserInput
   ventas?: Prisma.VentaUncheckedCreateNestedManyWithoutEjecutivoInput
   assignedClients?: Prisma.ClientUncheckedCreateNestedManyWithoutExecutiveInput
@@ -1370,6 +1562,10 @@ export type UserUpdateWithoutAccessLogsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUpdateOneWithoutUserNestedInput
   ventas?: Prisma.VentaUpdateManyWithoutEjecutivoNestedInput
   assignedClients?: Prisma.ClientUpdateManyWithoutExecutiveNestedInput
@@ -1392,6 +1588,10 @@ export type UserUncheckedUpdateWithoutAccessLogsInput = {
   consentVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   microsoftOid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activationTokenHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activationExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  activatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notifyPreference?: Prisma.StringFieldUpdateOperationsInput | string
   client?: Prisma.ClientUncheckedUpdateOneWithoutUserNestedInput
   ventas?: Prisma.VentaUncheckedUpdateManyWithoutEjecutivoNestedInput
   assignedClients?: Prisma.ClientUncheckedUpdateManyWithoutExecutiveNestedInput
@@ -1490,6 +1690,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   consentVersion?: boolean
   microsoftOid?: boolean
   lastLoginAt?: boolean
+  activationTokenHash?: boolean
+  activationExpiresAt?: boolean
+  activatedAt?: boolean
+  notifyPreference?: boolean
   client?: boolean | Prisma.User$clientArgs<ExtArgs>
   accessLogs?: boolean | Prisma.User$accessLogsArgs<ExtArgs>
   ventas?: boolean | Prisma.User$ventasArgs<ExtArgs>
@@ -1514,6 +1718,10 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   consentVersion?: boolean
   microsoftOid?: boolean
   lastLoginAt?: boolean
+  activationTokenHash?: boolean
+  activationExpiresAt?: boolean
+  activatedAt?: boolean
+  notifyPreference?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1530,6 +1738,10 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   consentVersion?: boolean
   microsoftOid?: boolean
   lastLoginAt?: boolean
+  activationTokenHash?: boolean
+  activationExpiresAt?: boolean
+  activatedAt?: boolean
+  notifyPreference?: boolean
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
@@ -1546,9 +1758,13 @@ export type UserSelectScalar = {
   consentVersion?: boolean
   microsoftOid?: boolean
   lastLoginAt?: boolean
+  activationTokenHash?: boolean
+  activationExpiresAt?: boolean
+  activatedAt?: boolean
+  notifyPreference?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rut" | "name" | "email" | "password" | "role" | "isActive" | "createdAt" | "updatedAt" | "consentAt" | "consentVersion" | "microsoftOid" | "lastLoginAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "rut" | "name" | "email" | "password" | "role" | "isActive" | "createdAt" | "updatedAt" | "consentAt" | "consentVersion" | "microsoftOid" | "lastLoginAt" | "activationTokenHash" | "activationExpiresAt" | "activatedAt" | "notifyPreference", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.User$clientArgs<ExtArgs>
   accessLogs?: boolean | Prisma.User$accessLogsArgs<ExtArgs>
@@ -1587,6 +1803,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     consentVersion: string | null
     microsoftOid: string | null
     lastLoginAt: Date | null
+    activationTokenHash: string | null
+    activationExpiresAt: Date | null
+    activatedAt: Date | null
+    notifyPreference: string
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -2030,6 +2250,10 @@ export interface UserFieldRefs {
   readonly consentVersion: Prisma.FieldRef<"User", 'String'>
   readonly microsoftOid: Prisma.FieldRef<"User", 'String'>
   readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly activationTokenHash: Prisma.FieldRef<"User", 'String'>
+  readonly activationExpiresAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly activatedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly notifyPreference: Prisma.FieldRef<"User", 'String'>
 }
     
 

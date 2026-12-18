@@ -159,25 +159,52 @@ export async function sendTemplateEmail(
   return true;
 }
 
-export async function sendWelcomeEmail(
-  to: string,
-  name: string,
-  rut: string,
-  password: string,
-  meta: EmailMeta = {}
-) {
-  const platform = await platformName();
-  const url = appUrl();
-  const content = (pwd: string) => `<p>Hola <strong>${escapeHtml(name)}</strong>,</p>
-      <p>Tu cuenta en <strong>${escapeHtml(platform)}</strong> ha sido creada. Puedes acceder con las siguientes credenciales:</p>
-      <p><strong>RUT:</strong> ${escapeHtml(rut)}<br/><strong>Contraseña:</strong> ${pwd}</p>
-      <p>Accede al portal: <a href="${url}/login">${url}/login</a></p>
-      <p>Te recomendamos guardar estas credenciales en un lugar seguro.</p>`;
+export interface WelcomeEmailData {
+  name: string;
+  rut: string;
+  activationUrl: string;
+  expiresAt: Date;
+  /** "Depto 1204 · Edificio Mirador, Ñuñoa", si ya tiene una unidad asignada. */
+  unidad?: string | null;
+  asesor?: string | null;
+}
 
-  await sendEmail(to, `Bienvenido a ${platform}`, baseTemplate(platform, content(escapeHtml(password))), {
+/** Correo de bienvenida con video, agenda y link personal de activación (maqueta, pantalla 02). */
+export async function sendWelcomeEmail(to: string, data: WelcomeEmailData, meta: EmailMeta = {}) {
+  const platform = await platformName();
+  const settings = await prisma.settings.findFirst({ select: { welcomeVideoUrl: true, agendaUrl: true } });
+  const first = data.name.trim().split(/\s+/)[0] ?? data.name;
+  const vence = data.expiresAt.toLocaleString("es-CL", {
+    timeZone: "America/Santiago", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  });
+  const btn = (href: string, label: string) =>
+    `<p style="text-align:center;margin:24px 0 8px"><a href="${escapeHtml(href)}" style="display:inline-block;background:#0b55a0;color:#fff;text-decoration:none;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:13px 30px;border-radius:999px">${label}</a></p>`;
+  const video = settings?.welcomeVideoUrl
+    ? `<a href="${escapeHtml(settings.welcomeVideoUrl)}" style="display:block;text-decoration:none;color:#fff;background:#192d50;background:linear-gradient(160deg,#192d50,#0b55a0);border-radius:12px;padding:56px 22px 18px;margin:18px 0">
+        <span style="display:block;width:52px;height:52px;line-height:52px;margin:0 auto 26px;border-radius:50%;background:#fff;color:#0b55a0;text-align:center;font-size:20px">&#9654;</span>
+        <strong style="display:block;font-size:15px">Así funciona tu crédito hipotecario con MYV</strong>
+        <span style="font-size:12px;color:#c9d6ea">Video de bienvenida</span></a>`
+    : "";
+  const agenda = settings?.agendaUrl;
+  const content = `<p style="font-size:19px;font-weight:600;color:#192d50;margin:0 0 12px">Hola ${escapeHtml(first)}, te damos la bienvenida</p>
+      <p>Registramos tu solicitud de <strong>gestión de crédito hipotecario</strong>${data.unidad ? ` para el <strong>${escapeHtml(data.unidad)}</strong>` : ""}.${video ? " Mira este video corto: te explica cómo será tu proceso y qué necesitamos de ti." : ""}</p>
+      ${video}
+      ${
+        agenda
+          ? `<p>El primer paso es una reunión con tu <strong>gestor de crédito</strong> para revisar tu caso. Elige el día y la hora que te acomoden:</p>
+      ${btn(agenda, "Agendar mi reunión")}
+      <p style="background:#f6f8fb;border-radius:8px;padding:12px 14px;font-size:13px;color:#5b6478">¿Ya agendaste? <a href="${escapeHtml(data.activationUrl)}" style="color:#0b55a0;font-weight:600">Activa tu cuenta aquí</a> con tu RUT <strong>${escapeHtml(data.rut)}</strong>. Link personal, vence el ${vence}.</p>`
+          : `<p>Activa tu cuenta para ver el avance de tu operación, completar tu Estado de Situación y subir tus documentos:</p>
+      ${btn(data.activationUrl, "Activar mi cuenta")}
+      <p style="background:#f6f8fb;border-radius:8px;padding:12px 14px;font-size:13px;color:#5b6478">Tu RUT es <strong>${escapeHtml(data.rut)}</strong>. Es un link personal: no lo compartas. Vence el ${vence}; si vence, pide uno nuevo a tu asesor.</p>`
+      }
+      <p style="margin-top:22px">Saludos,<br/><strong>Equipo ${escapeHtml(platform)}</strong>${data.asesor ? `<br/><span style="font-size:13px;color:#5b6478">Tu asesor: ${escapeHtml(data.asesor)}</span>` : ""}</p>`;
+  // En el registro de correos no queda el link: quien lo tenga puede crear la clave.
+  const logContent = content.split(escapeHtml(data.activationUrl)).join("#link-personal-oculto");
+  return sendEmail(to, `Bienvenida a ${platform}: activa tu cuenta`, baseTemplate(platform, content), {
     kind: "WELCOME",
     ...meta,
-    logBody: baseTemplate(platform, content("•••••• (oculta)")),
+    logBody: baseTemplate(platform, logContent),
   });
 }
 

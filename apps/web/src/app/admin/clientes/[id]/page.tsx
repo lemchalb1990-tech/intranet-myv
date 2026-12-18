@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { formatRut, getDefaultPassword, normalizeRut } from "@/lib/rut";
+import { formatRut, normalizeRut } from "@/lib/rut";
 import { usePermissions } from "@/hooks/usePermissions";
 import { BUYER_PROFILE_LABELS, RESERVATION_STATUS, SHARED_DOC_CATEGORIES } from "@/lib/catalogs";
 import { Alert, Btn, Field, Modal, Pill, api, inputCls } from "@/components/ui/kit";
@@ -13,7 +13,7 @@ import { es } from "date-fns/locale";
 
 interface ClientDetail {
   id: string;
-  user: { id: string; name: string; email: string; rut: string; isActive: boolean };
+  user: { id: string; name: string; email: string; rut: string; isActive: boolean; activatedAt?: string | null; activationExpiresAt?: string | null; lastLoginAt?: string | null };
   executive: { id: string; name: string } | null;
   phone: string | null;
   projects: {
@@ -67,6 +67,7 @@ export default function ClientDetailPage() {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [reviewDoc, setReviewDoc] = useState<ClientDetail["documents"][0] | null>(null);
+  const [activation, setActivation] = useState<{ url?: string; emailStatus?: string; error?: string; sending?: boolean; copied?: boolean }>({});
   const { can } = usePermissions();
 
   function load() {
@@ -86,6 +87,31 @@ export default function ClientDetailPage() {
       api<EmailItem[]>(`/api/clients/${id}/emails`).then(setEmails).catch(() => setEmails([]));
     }
   }, [tab, emails, id]);
+
+  async function sendActivation() {
+    setActivation({ sending: true });
+    try {
+      const res = await fetch(`/api/clients/${id}/activacion`, { method: "POST" });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok) setActivation({ error: d.error ?? "No se pudo generar el link" });
+      else {
+        setActivation({ url: d.url, emailStatus: d.emailStatus });
+        load();
+      }
+    } catch {
+      setActivation({ error: "Error de conexión" });
+    }
+  }
+
+  async function copyActivation() {
+    if (!activation.url) return;
+    try {
+      await navigator.clipboard.writeText(activation.url);
+      setActivation((a) => ({ ...a, copied: true }));
+    } catch {
+      setActivation((a) => ({ ...a, error: "No se pudo copiar: selecciona el link y cópialo a mano" }));
+    }
+  }
 
   async function handleDeleteClient() {
     await fetch(`/api/clients/${id}`, { method: "DELETE" });
@@ -197,6 +223,52 @@ export default function ClientDetailPage() {
           )}
         </div>
       </div>
+
+      {/* Acceso al portal: link de activación (correo de bienvenida) */}
+      {(() => {
+        const u = client.user;
+        const activado = !!(u.activatedAt || u.lastLoginAt);
+        const vigente = u.activationExpiresAt && new Date(u.activationExpiresAt) > new Date();
+        return (
+          <div className={`rounded-xl border px-5 py-3.5 flex flex-wrap items-center gap-3 ${activado ? "bg-white" : "bg-[#fdf8e7] border-[#f3d98b]"}`}>
+            <div className="flex-1 min-w-[240px] text-[13px]">
+              <p className="font-semibold text-navy">
+                {activado ? "Portal activado" : vigente ? "Link de activación enviado, aún sin activar" : "El cliente aún no activa su cuenta del portal"}
+              </p>
+              <p className="text-slate-500">
+                {activado
+                  ? `Último ingreso: ${u.lastLoginAt ? format(new Date(u.lastLoginAt), "d MMM yyyy HH:mm", { locale: es }) : "—"}. Si olvidó su clave, envíale un link nuevo para crear otra.`
+                  : vigente
+                    ? `El link vence el ${format(new Date(u.activationExpiresAt!), "d MMM yyyy HH:mm", { locale: es })}.`
+                    : "Envíale el correo de bienvenida con su link personal (vence en 72 horas)."}
+              </p>
+              {activation.url && (
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                  <input readOnly value={activation.url} onFocus={(e) => e.target.select()} className="flex-1 min-w-[220px] h-8 px-2.5 rounded-md border border-[#cfd6e2] bg-white text-xs text-slate-600" />
+                  <button onClick={copyActivation} className="btn-outline border bg-white h-8 text-xs hover:bg-slate-50">
+                    {activation.copied ? "Copiado ✓" : "Copiar link"}
+                  </button>
+                </div>
+              )}
+              {activation.url && (
+                <p className={`mt-1 text-xs ${activation.emailStatus === "SENT" ? "text-emerald-700" : "text-amber-800"}`}>
+                  {activation.emailStatus === "SENT"
+                    ? `Correo enviado a ${u.email}.`
+                    : activation.emailStatus === "NOT_CONFIGURED"
+                      ? "El correo de la plataforma no está configurado: copia el link y envíaselo por otro medio."
+                      : "No se pudo enviar el correo: copia el link y envíaselo por otro medio."}
+                </p>
+              )}
+              {activation.error && <p className="mt-1 text-xs text-red-600">{activation.error}</p>}
+            </div>
+            {can("clients.edit") && (
+              <button onClick={sendActivation} disabled={activation.sending} className={`${activado ? "btn-outline border bg-white hover:bg-slate-50" : "btn-brand"} h-9 text-[13px] disabled:opacity-60`}>
+                {activation.sending ? "Enviando..." : activado ? "Enviar link para nueva clave" : vigente ? "Reenviar link" : "Enviar link de activación"}
+              </button>
+            )}
+          </div>
+        );
+      })()}
 
       <div className="grid gap-3 grid-cols-2 md:grid-cols-5">
         {tiles.map((t) => (
@@ -466,7 +538,6 @@ function EditClientModal({
     buyerProfile: client.buyerProfile ?? "",
   });
   const [executives, setExecutives] = useState<{ id: string; name: string }[]>([]);
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -484,7 +555,6 @@ function EditClientModal({
     }
   }
 
-  const defaultPassword = getDefaultPassword(form.rut);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -536,25 +606,6 @@ function EditClientModal({
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">RUT</label>
             <input type="text" placeholder="12.345.678-9" value={form.rut} onChange={handleRutChange} required className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300" />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Clave de acceso</label>
-            <div className="flex items-center gap-2">
-              <input
-                type={showPassword ? "text" : "password"}
-                value={defaultPassword}
-                readOnly
-                className="flex-1 px-3 py-2 border border-slate-200 rounded-lg text-sm bg-slate-50 text-slate-600 cursor-default focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword((v) => !v)}
-                className="px-3 py-2 border border-slate-200 rounded-lg text-slate-500 hover:bg-slate-50 text-xs whitespace-nowrap"
-              >
-                {showPassword ? "Ocultar" : "Ver"}
-              </button>
-            </div>
-            <p className="text-xs text-slate-400 mt-1">Últimos 6 dígitos del RUT (sin dígito verificador)</p>
           </div>
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Perfil del comprador</label>

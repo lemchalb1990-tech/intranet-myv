@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { hashPassword } from "@/lib/auth";
-import { normalizeRut, validateRut, getDefaultPassword, formatRut } from "@/lib/rut";
-import { sendWelcomeEmail } from "@/lib/email";
+import { normalizeRut, validateRut } from "@/lib/rut";
+import { randomBytes } from "crypto";
+import { sendClientWelcome } from "@/lib/welcome";
 import { isBuyerProfile } from "@/lib/reservas";
 
 export async function GET(req: NextRequest) {
@@ -66,8 +67,9 @@ export async function POST(req: NextRequest) {
     }
 
     const normalized = normalizeRut(rut);
-    const defaultPassword = getDefaultPassword(normalized);
-    const hashed = await hashPassword(defaultPassword);
+    // El cliente crea su clave con el link de activación; mientras tanto queda una clave aleatoria
+    // que nadie conoce (antes eran los últimos 6 dígitos del RUT, fáciles de adivinar).
+    const hashed = await hashPassword(randomBytes(24).toString("base64url"));
 
     const user = await prisma.user.create({
       data: {
@@ -90,16 +92,14 @@ export async function POST(req: NextRequest) {
     });
 
     try {
-      await sendWelcomeEmail(email, name, formatRut(normalized), defaultPassword, {
-        clientId: user.client?.id,
-        sentById: guard.ctx.session.userId,
-      });
+      if (user.client) await sendClientWelcome(user.client.id, guard.ctx.session.userId);
     } catch (emailErr) {
       console.error("Email error:", emailErr);
     }
 
-    const { password: _omit, ...safeUser } = user;
+    const { password: _omit, activationTokenHash: _token, ...safeUser } = user;
     void _omit;
+    void _token;
     return NextResponse.json(safeUser, { status: 201 });
   } catch (error: unknown) {
     const e = error as { code?: string };

@@ -28,6 +28,8 @@ const ACTIONS: Record<string, string> = {
   LOGIN_FAILED: "Ingreso fallido",
   LOGOUT: "Salida",
   CONSENT: "Aceptó el uso de datos",
+  ACTIVATION: "Activó su cuenta",
+  ACTIVATION_LINK: "Envió link de activación",
   VIEW_ESTADO_SITUACION: "Vio un Estado de Situación",
   OPEN_ESTADO_SITUACION_LINK: "Abrió link de Estado de Situación",
   SAVE_ESTADO_SITUACION_LINK: "Guardó Estado de Situación por link",

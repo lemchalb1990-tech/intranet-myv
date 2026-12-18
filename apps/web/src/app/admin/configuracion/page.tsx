@@ -19,6 +19,8 @@ interface Settings {
   resendFrom: string | null;
   preReservaNotifyEmails: string | null;
   reservaBankInfo: string | null;
+  welcomeVideoUrl: string | null;
+  agendaUrl: string | null;
 }
 
 interface Status { id: string; name: string; color: string; order: number }
@@ -280,6 +282,33 @@ export default function ConfiguracionPage() {
               className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
             />
             <p className="text-xs text-slate-400 mt-1">Se insertan en el correo del procedimiento de reserva (variable {"{{datos_bancarios}}"}).</p>
+          </div>
+        </section>
+
+        <section className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-slate-700">Correo de bienvenida al cliente</h2>
+          <p className="text-xs text-slate-500 -mt-2">Se envía al crear el cliente, con su link personal para activar la cuenta (vence en 72 horas).</p>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Video &quot;Así funciona tu crédito hipotecario&quot; (link)</label>
+            <input
+              type="url"
+              value={form.welcomeVideoUrl ?? ""}
+              onChange={(e) => setForm((f) => ({ ...f, welcomeVideoUrl: e.target.value }))}
+              placeholder="https://youtu.be/..."
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <p className="text-xs text-slate-400 mt-1">Si queda vacío, el correo no muestra el video.</p>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1">Link para agendar la primera reunión</label>
+            <input
+              type="url"
+              value={form.agendaUrl ?? ""}
+              onChange={(e) => setForm((f) => ({ ...f, agendaUrl: e.target.value }))}
+              placeholder="https://outlook.office365.com/book/..."
+              className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300"
+            />
+            <p className="text-xs text-slate-400 mt-1">Por ejemplo, la página de Microsoft Bookings del gestor. Si queda vacío, el botón principal del correo es &quot;Activar mi cuenta&quot;.</p>
           </div>
         </section>
 

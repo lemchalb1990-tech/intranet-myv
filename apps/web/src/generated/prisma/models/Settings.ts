@@ -51,6 +51,8 @@ export type SettingsMinAggregateOutputType = {
   resendFrom: string | null
   preReservaNotifyEmails: string | null
   reservaBankInfo: string | null
+  welcomeVideoUrl: string | null
+  agendaUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +74,8 @@ export type SettingsMaxAggregateOutputType = {
   resendFrom: string | null
   preReservaNotifyEmails: string | null
   reservaBankInfo: string | null
+  welcomeVideoUrl: string | null
+  agendaUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -94,6 +98,8 @@ export type SettingsCountAggregateOutputType = {
   preReservaNotifyEmails: number
   reservaBankInfo: number
   calculatorParams: number
+  welcomeVideoUrl: number
+  agendaUrl: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -125,6 +131,8 @@ export type SettingsMinAggregateInputType = {
   resendFrom?: true
   preReservaNotifyEmails?: true
   reservaBankInfo?: true
+  welcomeVideoUrl?: true
+  agendaUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -146,6 +154,8 @@ export type SettingsMaxAggregateInputType = {
   resendFrom?: true
   preReservaNotifyEmails?: true
   reservaBankInfo?: true
+  welcomeVideoUrl?: true
+  agendaUrl?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -168,6 +178,8 @@ export type SettingsCountAggregateInputType = {
   preReservaNotifyEmails?: true
   reservaBankInfo?: true
   calculatorParams?: true
+  welcomeVideoUrl?: true
+  agendaUrl?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -277,6 +289,8 @@ export type SettingsGroupByOutputType = {
   preReservaNotifyEmails: string | null
   reservaBankInfo: string | null
   calculatorParams: runtime.JsonValue | null
+  welcomeVideoUrl: string | null
+  agendaUrl: string | null
   createdAt: Date
   updatedAt: Date
   _count: SettingsCountAggregateOutputType | null
@@ -322,6 +336,8 @@ export type SettingsWhereInput = {
   preReservaNotifyEmails?: Prisma.StringNullableFilter<"Settings"> | string | null
   reservaBankInfo?: Prisma.StringNullableFilter<"Settings"> | string | null
   calculatorParams?: Prisma.JsonNullableFilter<"Settings">
+  welcomeVideoUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
+  agendaUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
 }
@@ -344,6 +360,8 @@ export type SettingsOrderByWithRelationInput = {
   preReservaNotifyEmails?: Prisma.SortOrderInput | Prisma.SortOrder
   reservaBankInfo?: Prisma.SortOrderInput | Prisma.SortOrder
   calculatorParams?: Prisma.SortOrderInput | Prisma.SortOrder
+  welcomeVideoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  agendaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -369,6 +387,8 @@ export type SettingsWhereUniqueInput = Prisma.AtLeast<{
   preReservaNotifyEmails?: Prisma.StringNullableFilter<"Settings"> | string | null
   reservaBankInfo?: Prisma.StringNullableFilter<"Settings"> | string | null
   calculatorParams?: Prisma.JsonNullableFilter<"Settings">
+  welcomeVideoUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
+  agendaUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
 }, "id">
@@ -391,6 +411,8 @@ export type SettingsOrderByWithAggregationInput = {
   preReservaNotifyEmails?: Prisma.SortOrderInput | Prisma.SortOrder
   reservaBankInfo?: Prisma.SortOrderInput | Prisma.SortOrder
   calculatorParams?: Prisma.SortOrderInput | Prisma.SortOrder
+  welcomeVideoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  agendaUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SettingsCountOrderByAggregateInput
@@ -421,6 +443,8 @@ export type SettingsScalarWhereWithAggregatesInput = {
   preReservaNotifyEmails?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   reservaBankInfo?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   calculatorParams?: Prisma.JsonNullableWithAggregatesFilter<"Settings">
+  welcomeVideoUrl?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
+  agendaUrl?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Settings"> | Date | string
 }
@@ -443,6 +467,8 @@ export type SettingsCreateInput = {
   preReservaNotifyEmails?: string | null
   reservaBankInfo?: string | null
   calculatorParams?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  welcomeVideoUrl?: string | null
+  agendaUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -465,6 +491,8 @@ export type SettingsUncheckedCreateInput = {
   preReservaNotifyEmails?: string | null
   reservaBankInfo?: string | null
   calculatorParams?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  welcomeVideoUrl?: string | null
+  agendaUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -487,6 +515,8 @@ export type SettingsUpdateInput = {
   preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatorParams?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  welcomeVideoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agendaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -509,6 +539,8 @@ export type SettingsUncheckedUpdateInput = {
   preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatorParams?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  welcomeVideoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agendaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -531,6 +563,8 @@ export type SettingsCreateManyInput = {
   preReservaNotifyEmails?: string | null
   reservaBankInfo?: string | null
   calculatorParams?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  welcomeVideoUrl?: string | null
+  agendaUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -553,6 +587,8 @@ export type SettingsUpdateManyMutationInput = {
   preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatorParams?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  welcomeVideoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agendaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -575,6 +611,8 @@ export type SettingsUncheckedUpdateManyInput = {
   preReservaNotifyEmails?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reservaBankInfo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   calculatorParams?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  welcomeVideoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  agendaUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -597,6 +635,8 @@ export type SettingsCountOrderByAggregateInput = {
   preReservaNotifyEmails?: Prisma.SortOrder
   reservaBankInfo?: Prisma.SortOrder
   calculatorParams?: Prisma.SortOrder
+  welcomeVideoUrl?: Prisma.SortOrder
+  agendaUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -622,6 +662,8 @@ export type SettingsMaxOrderByAggregateInput = {
   resendFrom?: Prisma.SortOrder
   preReservaNotifyEmails?: Prisma.SortOrder
   reservaBankInfo?: Prisma.SortOrder
+  welcomeVideoUrl?: Prisma.SortOrder
+  agendaUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -643,6 +685,8 @@ export type SettingsMinOrderByAggregateInput = {
   resendFrom?: Prisma.SortOrder
   preReservaNotifyEmails?: Prisma.SortOrder
   reservaBankInfo?: Prisma.SortOrder
+  welcomeVideoUrl?: Prisma.SortOrder
+  agendaUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -671,6 +715,8 @@ export type SettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   preReservaNotifyEmails?: boolean
   reservaBankInfo?: boolean
   calculatorParams?: boolean
+  welcomeVideoUrl?: boolean
+  agendaUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["settings"]>
@@ -693,6 +739,8 @@ export type SettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   preReservaNotifyEmails?: boolean
   reservaBankInfo?: boolean
   calculatorParams?: boolean
+  welcomeVideoUrl?: boolean
+  agendaUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["settings"]>
@@ -715,6 +763,8 @@ export type SettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   preReservaNotifyEmails?: boolean
   reservaBankInfo?: boolean
   calculatorParams?: boolean
+  welcomeVideoUrl?: boolean
+  agendaUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["settings"]>
@@ -737,11 +787,13 @@ export type SettingsSelectScalar = {
   preReservaNotifyEmails?: boolean
   reservaBankInfo?: boolean
   calculatorParams?: boolean
+  welcomeVideoUrl?: boolean
+  agendaUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platformName" | "logoUrl" | "primaryColor" | "accentColor" | "emailProvider" | "smtpHost" | "smtpPort" | "smtpSecure" | "smtpUser" | "smtpPassword" | "smtpFrom" | "resendApiKey" | "resendFrom" | "preReservaNotifyEmails" | "reservaBankInfo" | "calculatorParams" | "createdAt" | "updatedAt", ExtArgs["result"]["settings"]>
+export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "platformName" | "logoUrl" | "primaryColor" | "accentColor" | "emailProvider" | "smtpHost" | "smtpPort" | "smtpSecure" | "smtpUser" | "smtpPassword" | "smtpFrom" | "resendApiKey" | "resendFrom" | "preReservaNotifyEmails" | "reservaBankInfo" | "calculatorParams" | "welcomeVideoUrl" | "agendaUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["settings"]>
 
 export type $SettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Settings"
@@ -764,6 +816,8 @@ export type $SettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     preReservaNotifyEmails: string | null
     reservaBankInfo: string | null
     calculatorParams: runtime.JsonValue | null
+    welcomeVideoUrl: string | null
+    agendaUrl: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["settings"]>
@@ -1206,6 +1260,8 @@ export interface SettingsFieldRefs {
   readonly preReservaNotifyEmails: Prisma.FieldRef<"Settings", 'String'>
   readonly reservaBankInfo: Prisma.FieldRef<"Settings", 'String'>
   readonly calculatorParams: Prisma.FieldRef<"Settings", 'Json'>
+  readonly welcomeVideoUrl: Prisma.FieldRef<"Settings", 'String'>
+  readonly agendaUrl: Prisma.FieldRef<"Settings", 'String'>
   readonly createdAt: Prisma.FieldRef<"Settings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Settings", 'DateTime'>
 }

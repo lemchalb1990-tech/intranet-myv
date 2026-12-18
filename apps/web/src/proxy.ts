@@ -7,6 +7,8 @@ const PUBLIC_PATHS = [
   "/api/auth/microsoft",
   "/api/public/",
   "/estado-situacion/",
+  // Link de activación del cliente (correo de bienvenida)
+  "/activar/",
   // Logo e imágenes de la marca (se ven en el login, antes de ingresar)
   "/brand/",
 ];

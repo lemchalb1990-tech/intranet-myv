@@ -20,7 +20,12 @@ export async function GET(
   const client = await prisma.client.findUnique({
     where: { id },
     include: {
-      user: { select: { id: true, name: true, email: true, rut: true, isActive: true } },
+      user: {
+        select: {
+          id: true, name: true, email: true, rut: true, isActive: true,
+          activatedAt: true, activationExpiresAt: true, lastLoginAt: true,
+        },
+      },
       executive: { select: { id: true, name: true } },
       projects: {
         include: {

@@ -13,7 +13,7 @@ if [ $STATUS -ne 0 ]; then
     prisma migrate deploy --schema=prisma/schema.prisma || exit 1
   elif grep -q "P3009" /tmp/migrate.log; then
     echo "Found failed migration, applying schema manually and marking as applied..."
-    prisma db execute --schema=prisma/schema.prisma --stdin 2>&1 <<'ENDSQL' || true
+    prisma db execute --stdin 2>&1 <<'ENDSQL' || true
 DO $$
 BEGIN
   CREATE TYPE "DeliveryStatus" AS ENUM ('VERDE', 'EN_BLANCO', 'ENTREGA_INMEDIATA');
@@ -32,20 +32,9 @@ ENDSQL
   fi
 fi
 
-# Verify the projects table actually exists. If migrations were previously
-# marked as applied without running (P3005 baseline on an empty DB), the
-# table will be missing even though migrate deploy exited 0.
-echo "Verifying database tables..."
-prisma db execute --schema=prisma/schema.prisma --stdin > /tmp/verify.log 2>&1 <<'ENDSQL'
-SELECT 1 FROM "projects" LIMIT 0;
-ENDSQL
-
-if [ $? -ne 0 ]; then
-  echo "Tables missing despite migrations marked as applied. Resetting migration state..."
-  prisma db execute --schema=prisma/schema.prisma --stdin <<'ENDSQL' || true
-TRUNCATE TABLE "_prisma_migrations";
-ENDSQL
-  prisma migrate deploy --schema=prisma/schema.prisma || exit 1
-fi
+# Nota: aquí había una "verificación" que consultaba la tabla "projects" (no existe: es "Unidad")
+# y, si fallaba, vaciaba _prisma_migrations para volver a correr todo. En Prisma 7
+# `db execute --schema` ya no existe, así que siempre fallaba sin efecto; se quitó porque,
+# de llegar a funcionar, borraría el historial de migraciones de producción.
 
 exec node server.js
