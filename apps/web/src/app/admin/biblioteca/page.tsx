@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Alert, Btn, Field, Modal, PageHeader, Spinner, api, inputCls } from "@/components/ui/kit";
+import { Alert, Btn, Field, Modal, PageHeader, Spinner, api, inputCls, Pager, usePaged } from "@/components/ui/kit";
 import { CONTENT_TYPE_LABELS } from "@/lib/catalogs";
 import { usePermissions } from "@/hooks/usePermissions";
 import { ROLE_LABELS, STAFF_ROLES, type AnyRole } from "@/lib/permissions";
@@ -38,6 +38,7 @@ export default function BibliotecaPage() {
     filter === "" ? true : filter === "sin" ? !i.url && !i.fileUrl : filter === "capacitacion" ? i.trainingRoles.length > 0 : i.type === filter
   );
   const missing = (items ?? []).filter((i) => !i.url && !i.fileUrl).length;
+  const paged = usePaged(list, 15);
 
   return (
     <div className="max-w-6xl mx-auto space-y-5">
@@ -66,7 +67,7 @@ export default function BibliotecaPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {list.map((i) => {
+              {paged.pageRows.map((i) => {
                 const link = i.url || i.fileUrl;
                 return (
                   <tr key={i.id} className={i.isActive ? "" : "opacity-50"}>
@@ -96,6 +97,7 @@ export default function BibliotecaPage() {
             </tbody>
           </table>
         )}
+        {items && <Pager {...paged} />}
       </div>
       {edit && <EditModal item={edit === "new" ? null : edit} onClose={() => setEdit(null)} onSaved={() => { setEdit(null); load(); }} />}
     </div>

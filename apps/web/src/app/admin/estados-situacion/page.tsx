@@ -23,7 +23,7 @@ export default function EstadosSituacionPage() {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [q, setQ] = useState("");
   const [copied, setCopied] = useState(false);
-  const publicUrl = `${(process.env.NEXT_PUBLIC_APP_URL ?? "").replace(/\/$/, "")}/estado-situacion`;
+  const publicUrl = typeof window === "undefined" ? "/estado-situacion" : `${window.location.origin}/estado-situacion`;
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -44,7 +44,7 @@ export default function EstadosSituacionPage() {
           (también si el cliente se crea después).
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <code className="text-xs bg-slate-50 border border-slate-200 rounded px-2 py-1 break-all">{publicUrl}</code>
+          <code suppressHydrationWarning className="text-xs bg-slate-50 border border-slate-200 rounded px-2 py-1 break-all">{publicUrl}</code>
           <button
             onClick={() => { navigator.clipboard?.writeText(publicUrl); setCopied(true); setTimeout(() => setCopied(false), 1800); }}
             className="btn-outline border bg-white h-8 px-3 text-xs rounded-full hover:bg-slate-50"

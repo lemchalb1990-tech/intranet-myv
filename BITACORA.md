@@ -68,6 +68,11 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Invitación pública al Estado de Situación y paginación
+- **Tipo:** funcionalidad / diseño
+- **Clientes → "Invitación pública":** ventana con el link público del Estado de Situación (`/estado-situacion`) para copiar y la opción de enviarlo por correo a cualquier persona, aunque no sea cliente (`POST /api/estados-situacion/invitar`, permiso crear o editar clientes; queda en el registro de accesos). El link se arma con la dirección real del navegador (no depende de `NEXT_PUBLIC_APP_URL` al compilar).
+- **Paginación:** Registro de accesos (25 por página) y Biblioteca (15 por página) con `usePaged`/`Pager` en `components/ui/kit.tsx`. Registro de accesos: filtro de acción de ancho normal y hora en formato 24 h.
+
 ### 2026-12-18 — Estado de Situación público por RUT, historial, títulos en la franja superior y espacios compactos
 - **Tipo:** funcionalidad / seguridad / diseño
 - **Link público** `/estado-situacion` (antes daba 404/pedía ingresar): cualquier persona lo inicia con RUT (validado), nombre, correo y consentimiento, y pasa a su link personal (`/estado-situacion/<código>`) para completarlo por partes. Si el RUT es de un cliente, se asocia a él; si el cliente se crea después con ese RUT, también. **Nunca muestra datos ya guardados:** si el RUT ya tiene un Estado de Situación responde que use su portal o su link personal (no lo abre ni lo sobrescribe). Límite de 10 inicios por hora por IP.

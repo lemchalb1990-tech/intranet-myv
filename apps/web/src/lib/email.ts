@@ -428,3 +428,20 @@ export async function sendNewPasswordEmail(
     logBody: baseTemplate(platform, hidden),
   });
 }
+
+/** Invitación pública al Estado de Situación: se envía a cualquier persona (aún no es cliente). */
+export async function sendEstadoInvitationEmail(
+  to: string,
+  data: { nombre?: string | null; asesor?: string | null },
+  meta: EmailMeta = {}
+) {
+  const platform = await platformName();
+  const url = `${appUrl()}/estado-situacion`;
+  const saludo = data.nombre?.trim() ? `Hola <strong>${escapeHtml(data.nombre.trim().split(/\s+/)[0])}</strong>,` : "Hola,";
+  const body = `<p style="font-size:17px;color:#192d50;margin:0 0 12px">${saludo}</p>
+<p>Para evaluar tu crédito hipotecario necesitamos tu <strong>Estado de Situación</strong>. Puedes completarlo en línea, por partes y sin crear una cuenta: solo ingresa tu RUT.</p>
+<p style="text-align:center;margin:24px 0 8px"><a href="${escapeHtml(url)}" style="display:inline-block;background:#0b55a0;color:#ffffff;text-decoration:none;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:13px 30px;border-radius:999px">Completar mi Estado de Situación</a></p>
+<p style="font-size:13px;color:#5b6478">Al comenzar recibirás tu link personal para volver cuando quieras.</p>
+${data.asesor ? `<p style="margin-top:22px">Saludos,<br/><strong>${escapeHtml(data.asesor)}</strong><br/>${escapeHtml(platform)}</p>` : `<p style="margin-top:22px">Saludos,<br/><strong>Equipo ${escapeHtml(platform)}</strong></p>`}`;
+  await sendEmail(to, `Completa tu Estado de Situación — ${platform}`, baseTemplate(platform, body), { kind: "ESTADO_INVITACION", ...meta });
+}

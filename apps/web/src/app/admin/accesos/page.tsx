@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Alert, PageHeader, Spinner, api, inputCls } from "@/components/ui/kit";
+import { Alert, PageHeader, Spinner, api, inputCls, Pager, usePaged } from "@/components/ui/kit";
 import { ROLE_LABELS, type AnyRole } from "@/lib/permissions";
 
 interface Log {
@@ -23,6 +23,7 @@ const ACTIONS: Record<string, string> = {
   ACTIVATION_LINK: "Envió link de activación",
   PASSWORD_RESET_LINK: "Envió link para nueva clave",
   PIPELINE_MOVE: "Movió operación en el pipeline",
+  ESTADO_INVITACION: "Envió invitación pública al Estado de Situación",
   ESTADO_PUBLIC_START: "Inició Estado de Situación (link público)",
   ESTADO_PUBLIC_DUPLICATE: "Intentó iniciar Estado de Situación con RUT ya registrado",
   USER_CREATED: "Creó usuario del equipo",
@@ -38,6 +39,7 @@ export default function AccesosPage() {
   const [q, setQ] = useState("");
   const [action, setAction] = useState("");
   const [error, setError] = useState("");
+  const paged = usePaged(logs ?? [], 25);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -52,7 +54,7 @@ export default function AccesosPage() {
       <PageHeader title="Registro de accesos" subtitle="Ingresos, consentimientos y consultas de datos personales (últimos 500)." />
       <div className="flex flex-wrap gap-2">
         <input className={`${inputCls} max-w-xs`} placeholder="Buscar usuario, correo o detalle" value={q} onChange={(e) => setQ(e.target.value)} />
-        <select className={`${inputCls} w-auto`} value={action} onChange={(e) => setAction(e.target.value)} aria-label="Acción">
+        <select className={`${inputCls} !w-auto max-w-xs`} value={action} onChange={(e) => setAction(e.target.value)} aria-label="Acción">
           <option value="">Todas las acciones</option>
           {Object.entries(ACTIONS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
@@ -71,9 +73,9 @@ export default function AccesosPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {logs.map((l) => (
+              {paged.pageRows.map((l) => (
                 <tr key={l.id}>
-                  <td className="px-3 py-2 whitespace-nowrap text-slate-500">{new Date(l.at).toLocaleString("es-CL")}</td>
+                  <td className="px-3 py-2 whitespace-nowrap text-slate-500">{new Date(l.at).toLocaleString("es-CL", { timeZone: "America/Santiago", hourCycle: "h23", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" })}</td>
                   <td className="px-3 py-2">
                     {l.user ? l.user.name : l.email ?? "—"}
                     {l.user && <p className="text-xs text-slate-400">{ROLE_LABELS[l.user.role] ?? l.user.role}</p>}
@@ -87,6 +89,7 @@ export default function AccesosPage() {
             </tbody>
           </table>
         )}
+        {logs && <Pager {...paged} />}
       </div>
     </div>
   );

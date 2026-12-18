@@ -29,6 +29,7 @@ function ClientesList() {
   // Un solo buscador: el de la barra superior, que en esta vista filtra mientras se escribe.
   const search = urlSearch;
   const [showModal, setShowModal] = useState(false);
+  const [showInvite, setShowInvite] = useState(false);
 
   function load(q = "") {
     fetch(`/api/clients${q ? `?search=${encodeURIComponent(q)}` : ""}`)
@@ -49,6 +50,16 @@ function ClientesList() {
           <h1 className="text-xl font-semibold text-slate-800">Clientes</h1>
           <p className="text-sm text-slate-500 mt-0.5">{clients.length} cliente(s) registrado(s)</p>
         </div>
+        <div className="flex flex-wrap items-center gap-2">
+        <button
+          onClick={() => setShowInvite(true)}
+          className="btn-outline inline-flex items-center gap-2 border bg-white h-9 px-4 text-[13px] rounded-full hover:bg-slate-50"
+        >
+          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M13.8 10.2a4 4 0 00-5.6 0l-3 3a4 4 0 005.6 5.6l1.2-1.2m-1.8-7.8l1.2-1.2a4 4 0 015.6 5.6l-3 3a4 4 0 01-5.6 0" />
+          </svg>
+          Invitación pública
+        </button>
         <button
           onClick={() => setShowModal(true)}
           className="flex items-center gap-2 px-4 py-2 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-700 transition"
@@ -58,6 +69,7 @@ function ClientesList() {
           </svg>
           Nuevo cliente
         </button>
+        </div>
       </div>
 
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
@@ -129,6 +141,7 @@ function ClientesList() {
         )}
       </div>
 
+      {showInvite && <InvitacionModal onClose={() => setShowInvite(false)} />}
       {showModal && (
         <NewClientModal
           onClose={() => setShowModal(false)}
@@ -252,6 +265,70 @@ function NewClientModal({ onClose, onCreated }: { onClose: () => void; onCreated
             </button>
           </div>
         </form>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Invitación pública al Estado de Situación: link para cualquier persona (no necesita cuenta).
+ * Quien lo completa queda asociado a su ficha de cliente por RUT, ahora o cuando se cree.
+ */
+function InvitacionModal({ onClose }: { onClose: () => void }) {
+  const url = typeof window === "undefined" ? "/estado-situacion" : `${window.location.origin}/estado-situacion`;
+  const [copied, setCopied] = useState(false);
+  const [f, setF] = useState({ email: "", nombre: "" });
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [sending, setSending] = useState(false);
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault();
+    setMsg(null); setSending(true);
+    try {
+      const res = await fetch("/api/estados-situacion/invitar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
+      const out = await res.json();
+      if (!res.ok) setMsg({ ok: false, text: out.error ?? "No se pudo enviar" });
+      else if (out.status === "SENT") { setMsg({ ok: true, text: `Invitación enviada a ${f.email}.` }); setF({ email: "", nombre: "" }); }
+      else setMsg({ ok: false, text: "Quedó registrada, pero no salió: falta configurar el proveedor de correo. Copia el link y compártelo por otro medio." });
+    } catch { setMsg({ ok: false, text: "Error de conexión" }); } finally { setSending(false); }
+  }
+
+  const input = "w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-slate-300";
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div className="absolute inset-0 bg-black/30" onClick={onClose} />
+      <div className="relative bg-white rounded-xl border border-slate-200 shadow-lg w-full max-w-md">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+          <h2 className="font-semibold text-slate-800">Invitación pública · Estado de Situación</h2>
+          <button onClick={onClose} className="p-1 rounded-lg hover:bg-slate-100 text-slate-400" aria-label="Cerrar">
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div className="px-5 py-4 space-y-4">
+          <p className="text-xs text-slate-500">
+            Cualquier persona lo completa sin cuenta, ingresando su RUT. Si el RUT es de un cliente queda en su ficha;
+            si aún no lo es, queda en Crédito → Estados de Situación y se asocia al crearlo.
+          </p>
+          <div className="flex gap-2">
+            <input readOnly value={url} onFocus={(e) => e.target.select()} className={`${input} text-xs bg-slate-50`} />
+            <button
+              type="button"
+              onClick={() => { navigator.clipboard?.writeText(url).catch(() => {}); setCopied(true); setTimeout(() => setCopied(false), 1800); }}
+              className="btn-brand px-4 rounded-full text-xs font-semibold whitespace-nowrap"
+            >
+              {copied ? "Copiado" : "Copiar"}
+            </button>
+          </div>
+          <form onSubmit={send} className="space-y-2 border-t border-slate-100 pt-4">
+            <p className="text-sm font-medium text-slate-700">Enviar por correo</p>
+            <input placeholder="Nombre (opcional)" value={f.nombre} onChange={(e) => setF({ ...f, nombre: e.target.value })} className={input} />
+            <input type="email" required placeholder="correo@ejemplo.cl" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} className={input} />
+            {msg && <p className={`text-xs rounded-lg px-3 py-2 ${msg.ok ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-800"}`}>{msg.text}</p>}
+            <button type="submit" disabled={sending} className="btn-outline border bg-white w-full h-9 rounded-full text-sm hover:bg-slate-50 disabled:opacity-60">
+              {sending ? "Enviando…" : "Enviar invitación"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

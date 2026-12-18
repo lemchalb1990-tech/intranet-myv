@@ -1,7 +1,7 @@
 "use client";
 
 // Piezas de interfaz compartidas por las pantallas de la fase 1.
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export const inputCls =
   "w-full px-3 py-2 border border-[#cfd6e2] rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand/25 focus:border-brand disabled:bg-slate-50 disabled:text-slate-500";
@@ -178,4 +178,29 @@ export async function api<T = unknown>(url: string, init?: RequestInit & { json?
 
 export function toDateInput(v: string | null | undefined): string {
   return v ? String(v).slice(0, 10) : "";
+}
+
+/** Paginación simple en el navegador: muestra `size` filas por página. */
+export function usePaged<T>(rows: T[], size = 20) {
+  const [page, setPage] = useState(0);
+  const pages = Math.max(1, Math.ceil(rows.length / size));
+  const current = Math.min(page, pages - 1);
+  return { pageRows: rows.slice(current * size, current * size + size), page: current, pages, setPage, total: rows.length, size };
+}
+
+export function Pager({ page, pages, setPage, total, size }: { page: number; pages: number; setPage: (n: number) => void; total: number; size: number }) {
+  if (pages <= 1) return null;
+  const from = page * size + 1;
+  const to = Math.min(total, from + size - 1);
+  const btn = "h-8 px-3 rounded-full border border-slate-200 bg-white text-xs text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed";
+  return (
+    <div className="flex items-center justify-between gap-2 px-4 py-2 border-t border-slate-100 text-xs text-slate-500">
+      <span>{from}–{to} de {total}</span>
+      <div className="flex items-center gap-1.5">
+        <button className={btn} onClick={() => setPage(page - 1)} disabled={page === 0}>Anterior</button>
+        <span className="px-1">{page + 1} / {pages}</span>
+        <button className={btn} onClick={() => setPage(page + 1)} disabled={page >= pages - 1}>Siguiente</button>
+      </div>
+    </div>
+  );
 }
