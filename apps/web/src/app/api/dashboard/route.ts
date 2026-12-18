@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { requireStaff } from "@/lib/authz";
 import { prisma } from "@/lib/db";
 import { ROLE_LABELS, type AnyRole } from "@/lib/permissions";
+import { STAGES, STAGE_LABEL } from "@/lib/pipeline";
 
 /** UF del día desde mindicador.cl (caché de 1 hora). */
 async function ufDelDia(): Promise<{ valor: number; fecha: string } | null> {
@@ -26,7 +27,7 @@ const ATRASO_DIAS = 7;
 export async function GET() {
   const guard = await requireStaff("dashboard.view");
   if (!guard.ok) return guard.response;
-  const { clientScope, can } = guard.ctx;
+  const { clientScope, can, session } = guard.ctx;
   const isAdmin = can("users.manage") || can("settings.manage");
 
   const hoy = new Date();
@@ -65,7 +66,7 @@ export async function GET() {
     observedDocs,
     projectsByStatus: projectsByStatus.map((s) => ({ id: s.id, name: s.name, color: s.color, count: s._count.projects })),
   };
-  if (!isAdmin) return NextResponse.json(base);
+  if (!isAdmin) return NextResponse.json({ ...base, mine: await miInicio(session.userId, clientScope, hoy) });
 
   const [staff, correosHoy, correosFallidos, preReservas, sinEstado, contenidosSinCargar, settings, accesos, uf] = await Promise.all([
     prisma.user.findMany({
@@ -129,9 +130,20 @@ export async function GET() {
   const activos = staff.filter((u) => u.isActive);
   const maxCarga = Math.max(1, ...activos.map((u) => u._count.assignedClients));
 
+  // SLA vencidos: operaciones que llevan más días en su etapa que el plazo de esa etapa.
+  const enCurso = await prisma.unidad.findMany({ where: { ...projectWhere, etapa: { not: "CERRADA" } }, select: { etapa: true, etapaDesde: true } });
+  const porEtapa = new Map<string, number>();
+  for (const u of enCurso) {
+    const sla = STAGES.find((s) => s.key === u.etapa)?.slaDays ?? 0;
+    if (sla > 0 && u.etapaDesde && (Date.now() - +u.etapaDesde) / 86400000 > sla) porEtapa.set(u.etapa, (porEtapa.get(u.etapa) ?? 0) + 1);
+  }
+  const topEtapa = [...porEtapa.entries()].sort((a, b) => b[1] - a[1])[0];
+
   return NextResponse.json({
     ...base,
     admin: {
+      slaVencidos: [...porEtapa.values()].reduce((a, b) => a + b, 0),
+      slaDetalle: topEtapa ? `${topEtapa[1]} en ${STAGE_LABEL[topEtapa[0]]}` : "Todo dentro de plazo",
       usuariosActivos: activos.length,
       usuariosSinIngreso: sinIngreso,
       correosHoy,
@@ -161,4 +173,64 @@ export async function GET() {
       })),
     },
   });
+}
+
+
+/** Inicio del asesor / gestor (maqueta 11): sus tareas, atrasos, correos de hoy y actividad de sus clientes. */
+async function miInicio(userId: string, clientScope: object, hoy: Date) {
+  const ahora = new Date();
+  const [me, tareas, abiertas, atrasadas, correosHoy, correosAuto, cambios, subidos, correos] = await Promise.all([
+    prisma.user.findUnique({ where: { id: userId }, select: { name: true, role: true } }),
+    prisma.task.findMany({
+      where: { assignedToId: userId, status: { not: "HECHA" } },
+      orderBy: [{ dueAt: "asc" }, { createdAt: "desc" }],
+      take: 6,
+      select: {
+        id: true, title: true, dueAt: true, status: true,
+        client: { select: { id: true, user: { select: { name: true } } } },
+        unidad: { select: { name: true, unitNumber: true, type: true } },
+      },
+    }),
+    prisma.task.count({ where: { assignedToId: userId, status: { not: "HECHA" } } }),
+    prisma.task.count({ where: { assignedToId: userId, status: { not: "HECHA" }, dueAt: { lt: ahora } } }),
+    prisma.emailLog.count({ where: { sentAt: { gte: hoy }, client: clientScope } }),
+    prisma.emailLog.count({ where: { sentAt: { gte: hoy }, client: clientScope, sentById: null } }),
+    prisma.estadoSituacionChange.findMany({
+      where: { estado: { client: clientScope } },
+      orderBy: { changedAt: "desc" },
+      take: 4,
+      select: { id: true, label: true, changedByName: true, changedAt: true, estado: { select: { client: { select: { user: { select: { name: true } } } } } } },
+    }),
+    prisma.document.findMany({
+      where: { client: clientScope, uploadedAt: { not: null } },
+      orderBy: { uploadedAt: "desc" },
+      take: 4,
+      select: { id: true, title: true, uploadedAt: true, client: { select: { user: { select: { name: true } } } } },
+    }),
+    prisma.emailLog.findMany({
+      where: { client: clientScope },
+      orderBy: { sentAt: "desc" },
+      take: 4,
+      select: { id: true, subject: true, sentAt: true, sentByName: true, client: { select: { user: { select: { name: true } } } } },
+    }),
+  ]);
+  const actividad = [
+    ...cambios.map((c) => ({ id: `e${c.id}`, tipo: "estado", texto: `${c.estado.client?.user.name ?? c.changedByName} actualizó su Estado de Situación (${c.label})`, por: c.changedByName, at: c.changedAt })),
+    ...subidos.map((d) => ({ id: `d${d.id}`, tipo: "documento", texto: `${d.client.user.name} subió "${d.title}"`, por: null, at: d.uploadedAt! })),
+    ...correos.map((m) => ({ id: `m${m.id}`, tipo: "correo", texto: `Correo "${m.subject}" a ${m.client?.user.name ?? ""}`, por: m.sentByName ?? "automático", at: m.sentAt })),
+  ].sort((a, b) => +b.at - +a.at).slice(0, 6);
+
+  const h = Number(new Intl.DateTimeFormat("es-CL", { hour: "numeric", hourCycle: "h23", timeZone: "America/Santiago" }).format(ahora));
+  const saludo = h < 12 ? "Buenos días" : h < 20 ? "Buenas tardes" : "Buenas noches";
+  return {
+    nombre: me?.name.split(/\s+/)[0] ?? "",
+    rol: me?.role === "CREDIT_MANAGER" ? "gestor" : "asesor",
+    saludo,
+    tareas,
+    abiertas,
+    atrasadas,
+    correosHoy,
+    correosAuto,
+    actividad,
+  };
 }

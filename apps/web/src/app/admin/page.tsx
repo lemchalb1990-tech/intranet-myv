@@ -12,6 +12,8 @@ interface DashboardData {
   observedDocs: number;
   projectsByStatus: { id: string; name: string; color: string; count: number }[];
   admin?: {
+    slaVencidos: number;
+    slaDetalle: string;
     usuariosActivos: number;
     usuariosSinIngreso: number;
     correosHoy: number;
@@ -21,6 +23,25 @@ interface DashboardData {
     pendientes: string[];
     accesos: { id: string; quien: string; action: string; detail: string | null; at: string }[];
   };
+  mine?: {
+    nombre: string; rol: "asesor" | "gestor"; saludo: string;
+    abiertas: number; atrasadas: number; correosHoy: number; correosAuto: number;
+    tareas: { id: string; title: string; dueAt: string | null; status: string; client: { id: string; user: { name: string } } | null; unidad: { name: string; unitNumber: string | null; type: string } | null }[];
+    actividad: { id: string; tipo: string; texto: string; por: string | null; at: string }[];
+  };
+}
+
+/** Plazo de una tarea como en la maqueta: Atrasada (rojo), Hoy (ámbar), Mañana o la fecha. */
+function plazo(due: string | null, now: number) {
+  if (!due) return { label: "Sin fecha", cls: "bg-slate-100 text-slate-600", border: "border-l-slate-200" };
+  const d = new Date(due);
+  const dayKey = (x: Date) => x.toLocaleDateString("es-CL", { timeZone: "America/Santiago" });
+  const today = new Date(now);
+  const tomorrow = new Date(now + 86400000);
+  if (+d < now) return { label: "Atrasada", cls: "bg-red-50 text-red-700", border: "border-l-red-500" };
+  if (dayKey(d) === dayKey(today)) return { label: "Hoy", cls: "bg-amber-50 text-amber-700", border: "border-l-amber-500" };
+  if (dayKey(d) === dayKey(tomorrow)) return { label: "Mañana", cls: "bg-slate-100 text-slate-600", border: "border-l-slate-200" };
+  return { label: d.toLocaleDateString("es-CL", { timeZone: "America/Santiago", weekday: "short", day: "numeric" }).replace(".", ""), cls: "bg-slate-100 text-slate-600", border: "border-l-slate-200" };
 }
 
 const ACTIONS: Record<string, string> = {
@@ -66,6 +87,7 @@ function when(iso: string) {
 
 export default function AdminDashboard() {
   const [data, setData] = useState<DashboardData | null>(null);
+  const [now] = useState(() => Date.now());
 
   useEffect(() => {
     fetch("/api/dashboard").then((r) => r.json()).then(setData).catch(() => {});
@@ -85,9 +107,86 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-5">
       <div>
-        <h1>{a ? "Panel del administrador" : "Mi panel"}</h1>
+        <h1>{a ? "Panel del administrador" : data.mine ? `Inicio del ${data.mine.rol} · ${data.mine.saludo}, ${data.mine.nombre}` : "Mi panel"}</h1>
       </div>
 
+      {!a && data.mine && (() => {
+        const m = data.mine;
+        return (
+          <>
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+              <Kpi label="Mis operaciones activas" value={data.totalProjects} sub={`${data.unidadesMes} este mes`} tone={data.unidadesMes > 0 ? "up" : "muted"} href="/admin/pipeline" />
+              <Kpi label="Tareas atrasadas" value={m.atrasadas} sub={`de ${m.abiertas} abiertas`} tone={m.atrasadas > 0 ? "alert" : "muted"} href="/admin/tareas" />
+              <Kpi label="Documentos por revisar" value={data.pendingDocs} sub={data.observedDocs > 0 ? `${data.observedDocs} observados esperan corrección` : "Sin observados"} tone={data.pendingDocs > 0 ? "alert" : "muted"} href="/admin/documentos" />
+              <Kpi label="Correos enviados hoy" value={m.correosHoy} sub={`${m.correosAuto} automáticos · ${m.correosHoy - m.correosAuto} manuales`} />
+            </div>
+            <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr] items-start">
+              <section className="bg-white rounded-xl border px-5 py-5">
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="font-heading font-semibold text-[17px]">Mis tareas</h2>
+                  <Link href="/admin/tareas" className="text-[13px] text-brand hover:underline">Ver todas →</Link>
+                </div>
+                {m.tareas.length === 0 ? (
+                  <p className="text-sm text-slate-400 py-4">No tienes tareas abiertas. <Link href="/admin/tareas" className="text-brand hover:underline">Crear una</Link></p>
+                ) : (
+                  <ul className="space-y-2.5">
+                    {m.tareas.map((t) => {
+                      const p = plazo(t.dueAt, now);
+                      const unidad = t.unidad ? (t.unidad.unitNumber ? `${t.unidad.type === "Casa" ? "Casa" : "Depto"} ${t.unidad.unitNumber}` : t.unidad.name) : null;
+                      return (
+                        <li key={t.id}>
+                          <Link href={t.client ? `/admin/tareas?cliente=${t.client.id}` : "/admin/tareas"} className={`flex items-center gap-3 rounded-xl border border-slate-200 border-l-4 ${p.border} px-4 py-3 hover:shadow-sm transition`}>
+                            <span className="w-4 h-4 rounded border border-slate-300 flex-shrink-0" aria-hidden="true" />
+                            <span className="flex-1 min-w-0">
+                              <span className="block font-semibold text-sm text-navy truncate">{t.title}{t.client ? ` · ${t.client.user.name}` : ""}</span>
+                              <span className="block text-xs text-slate-500">
+                                {[unidad, t.dueAt ? `vence ${new Date(t.dueAt).toLocaleString("es-CL", { timeZone: "America/Santiago", hourCycle: "h23", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}` : null].filter(Boolean).join(" · ")}
+                              </span>
+                            </span>
+                            <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap ${p.cls}`}>{p.label}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </section>
+              <div className="space-y-5">
+                <section className="bg-white rounded-xl border px-5 py-5">
+                  <h2 className="font-heading font-semibold text-[17px] mb-3">Actividad reciente</h2>
+                  {m.actividad.length === 0 ? (
+                    <p className="text-sm text-slate-400">Sin actividad todavía.</p>
+                  ) : (
+                    <ol className="relative border-l-2 border-brand-100 ml-2 space-y-3">
+                      {m.actividad.map((e) => (
+                        <li key={e.id} className="pl-4 relative">
+                          <span className={`absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-white border-[3px] ${e.tipo === "estado" ? "border-navy" : e.tipo === "documento" ? "border-amber-500" : "border-brand"}`} />
+                          <p className="text-sm text-navy">{e.texto}</p>
+                          <p className="text-xs text-slate-500">{when(e.at)}{e.por ? ` · ${e.por}` : ""}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </section>
+                <section className="bg-white rounded-xl border px-5 py-5">
+                  <h2 className="font-heading font-semibold text-[17px] mb-3">Unidades por estado</h2>
+                  <div className="space-y-2.5">
+                    {data.projectsByStatus.map((s) => (
+                      <div key={s.id} className="flex items-center gap-3 text-sm">
+                        <span className="w-2.5 h-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: s.color }} />
+                        <span className="text-[#1f2a3d] flex-1">{s.name}</span>
+                        <span className="font-semibold text-navy">{s.count}</span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </div>
+            </div>
+          </>
+        );
+      })()}
+
+      {(a || !data.mine) && (<>
       <div className={`grid gap-4 grid-cols-1 sm:grid-cols-2 ${a ? "xl:grid-cols-5" : "xl:grid-cols-4"}`}>
         <Kpi
           label="Operaciones activas"
@@ -110,13 +209,17 @@ export default function AdminDashboard() {
             href="/admin/ejecutivos"
           />
         )}
-        <Kpi
-          label="Documentos por revisar"
-          value={data.pendingDocs}
-          sub={data.observedDocs > 0 ? `${data.observedDocs} observados esperan corrección` : "Sin observados"}
-          tone={data.pendingDocs > 0 ? "alert" : "muted"}
-          href="/admin/documentos"
-        />
+        {a ? (
+          <Kpi label="SLA vencidos" value={a.slaVencidos} sub={a.slaDetalle} tone={a.slaVencidos > 0 ? "alert" : "muted"} href="/admin/pipeline" />
+        ) : (
+          <Kpi
+            label="Documentos por revisar"
+            value={data.pendingDocs}
+            sub={data.observedDocs > 0 ? `${data.observedDocs} observados esperan corrección` : "Sin observados"}
+            tone={data.pendingDocs > 0 ? "alert" : "muted"}
+            href="/admin/documentos"
+          />
+        )}
         {a ? (
           <Kpi
             label="Correos hoy"
@@ -250,6 +353,7 @@ export default function AdminDashboard() {
           )}
         </div>
       </div>
+      </>)}
     </div>
   );
 }

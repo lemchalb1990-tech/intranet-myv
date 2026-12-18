@@ -68,6 +68,12 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Inicio del asesor/gestor y SLA vencidos (maquetas 11 y 13)
+- **Tipo:** funcionalidad / diseño
+- **Inicio del asesor o gestor (maqueta 11):** título "Inicio del asesor · Buenos días, Nombre" (saludo según la hora de Chile); indicadores Mis operaciones activas, Tareas atrasadas (de N abiertas), Documentos por revisar y Correos enviados hoy (automáticos · manuales); "Mis tareas" con borde y etiqueta Atrasada (rojo) / Hoy (ámbar) / Mañana / fecha; "Actividad reciente" con cambios del Estado de Situación, documentos subidos y correos de sus clientes. `GET /api/dashboard` devuelve `mine` para el equipo que no es administrador.
+- **Panel del administrador (maqueta 13):** indicador "SLA vencidos" (operaciones con más días en su etapa que el plazo, con la etapa que más acumula) en lugar de "Documentos por revisar" (los documentos por revisar siguen en Pendientes de administración).
+- Revisadas contra la propuesta: portal Mis operaciones (05) y Mis documentos (07), equipo (25), tareas (16).
+
 ### 2026-12-18 — Colores y detalles según la propuesta (pipeline, ficha, equipo, tareas, móvil)
 - **Tipo:** diseño
 - **Pipeline:** cada etapa con su color (punto y línea en la columna, borde de la tarjeta); ámbar/rojo cuando se acerca o supera el plazo.
