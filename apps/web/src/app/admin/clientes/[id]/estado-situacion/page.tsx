@@ -31,7 +31,6 @@ export default function EstadoSituacionAdminPage() {
   const [estado, setEstado] = useState<Estado | null>(null);
   const [error, setError] = useState("");
   const [linkMsg, setLinkMsg] = useState("");
-  const [version, setVersion] = useState(0);
 
   useEffect(() => {
     api<Estado>(`/api/clients/${id}/estado-situacion`).then(setEstado).catch((e) => setError(e.message));
@@ -56,7 +55,7 @@ export default function EstadoSituacionAdminPage() {
   if (!estado || !loaded) return <Spinner />;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
+    <div className="space-y-4">
       <PageHeader
         back={`/admin/clientes/${id}`}
         title="Estado de Situación"
@@ -77,46 +76,17 @@ export default function EstadoSituacionAdminPage() {
       )}
 
       <EstadoForm
-        key={version}
         initial={estado.data ?? {}}
+        history={estado.changes}
+        completedAt={estado.completedAt}
         readOnly={!can("clients.edit")}
         onSave={async (data) => {
           const r = await api<Estado>(`/api/clients/${id}/estado-situacion`, { method: "PUT", json: { data } });
           setEstado(r);
-          setVersion((v) => v + 1);
+          return r.changes;
         }}
       />
 
-      <Card title={`Historial de cambios (${estado.changes.length})`}>
-        {estado.changes.length === 0 ? (
-          <p className="text-sm text-slate-400">Sin cambios registrados.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs">
-              <thead>
-                <tr className="text-left text-slate-500 border-b border-slate-100">
-                  <th className="py-2 pr-3">Fecha</th>
-                  <th className="py-2 pr-3">Quién</th>
-                  <th className="py-2 pr-3">Campo</th>
-                  <th className="py-2 pr-3">Valor anterior</th>
-                  <th className="py-2">Valor nuevo</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-50">
-                {estado.changes.map((c) => (
-                  <tr key={c.id}>
-                    <td className="py-1.5 pr-3 whitespace-nowrap text-slate-500">{new Date(c.changedAt).toLocaleString("es-CL")}</td>
-                    <td className="py-1.5 pr-3">{c.changedByName}</td>
-                    <td className="py-1.5 pr-3 text-slate-700">{c.label}</td>
-                    <td className="py-1.5 pr-3 text-slate-400 line-through">{c.oldValue ?? "—"}</td>
-                    <td className="py-1.5 text-slate-800">{c.newValue ?? "—"}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </Card>
     </div>
   );
 }

@@ -237,7 +237,8 @@ export default function AdminShell({ children, user, permissions }: Props) {
   function submitSearch(e: React.FormEvent) {
     e.preventDefault();
     const q = search.trim();
-    router.push(`/admin/clientes${q ? `?search=${encodeURIComponent(q)}` : ""}`);
+    const base = pathname === "/admin/estados-situacion" ? pathname : "/admin/clientes";
+    router.push(`${base}${q ? `?search=${encodeURIComponent(q)}` : ""}`);
   }
 
   const sidebarContent = (
@@ -368,10 +369,10 @@ export default function AdminShell({ children, user, permissions }: Props) {
               value={search}
               onChange={(e) => {
                 setSearch(e.target.value);
-                // En Clientes, la lista se filtra mientras se escribe.
-                if (pathname === "/admin/clientes") {
+                // En Clientes y Estados de Situación, la lista se filtra mientras se escribe.
+                if (pathname === "/admin/clientes" || pathname === "/admin/estados-situacion") {
                   const q = e.target.value.trim();
-                  router.replace(`/admin/clientes${q ? `?search=${encodeURIComponent(q)}` : ""}`, { scroll: false });
+                  router.replace(`${pathname}${q ? `?search=${encodeURIComponent(q)}` : ""}`, { scroll: false });
                 }
               }}
               placeholder="Buscar por RUT, nombre o correo..."

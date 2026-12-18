@@ -14,6 +14,15 @@ async function byToken(token: string) {
   });
 }
 
+async function recentChanges(estadoId: string) {
+  return prisma.estadoSituacionChange.findMany({
+    where: { estadoId },
+    orderBy: { changedAt: "desc" },
+    take: 40,
+    select: { id: true, label: true, oldValue: true, newValue: true, changedByName: true, changedAt: true },
+  });
+}
+
 export async function GET(_req: NextRequest, { params }: Ctx) {
   const { token } = await params;
   const estado = await byToken(token);
@@ -24,6 +33,7 @@ export async function GET(_req: NextRequest, { params }: Ctx) {
     clientName: estado.client?.user.name ?? null,
     updatedAt: estado.updatedAt,
     completedAt: estado.completedAt,
+    changes: await recentChanges(estado.id),
   });
 }
 
@@ -44,5 +54,5 @@ export async function PUT(req: NextRequest, { params }: Ctx) {
     { markCompleted: !!body.complete }
   );
   await logAccess("SAVE_ESTADO_SITUACION_LINK", { detail: `estado ${estado.id}, ${changes} cambios` });
-  return NextResponse.json({ data: saved.data, updatedAt: saved.updatedAt, completedAt: saved.completedAt, savedChanges: changes });
+  return NextResponse.json({ data: saved.data, updatedAt: saved.updatedAt, completedAt: saved.completedAt, savedChanges: changes, changes: await recentChanges(estado.id) });
 }

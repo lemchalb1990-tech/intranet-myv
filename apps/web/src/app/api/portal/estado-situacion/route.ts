@@ -10,11 +10,20 @@ async function myClient() {
   return prisma.client.findUnique({ where: { userId: session.userId }, include: { user: { select: SAFE_USER_SELECT } } });
 }
 
+async function recentChanges(estadoId: string) {
+  return prisma.estadoSituacionChange.findMany({
+    where: { estadoId },
+    orderBy: { changedAt: "desc" },
+    take: 40,
+    select: { id: true, label: true, oldValue: true, newValue: true, changedByName: true, changedAt: true },
+  });
+}
+
 export async function GET() {
   const client = await myClient();
   if (!client) return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   const estado = await getOrCreateEstado(client.id);
-  return NextResponse.json({ data: estado.data, updatedAt: estado.updatedAt, completedAt: estado.completedAt });
+  return NextResponse.json({ data: estado.data, updatedAt: estado.updatedAt, completedAt: estado.completedAt, changes: await recentChanges(estado.id) });
 }
 
 export async function PUT(req: NextRequest) {
@@ -28,5 +37,5 @@ export async function PUT(req: NextRequest) {
     { id: client.userId, name: `${client.user.name} (cliente)` },
     { markCompleted: !!body.complete }
   );
-  return NextResponse.json({ data: saved.data, updatedAt: saved.updatedAt, completedAt: saved.completedAt, savedChanges: changes });
+  return NextResponse.json({ data: saved.data, updatedAt: saved.updatedAt, completedAt: saved.completedAt, savedChanges: changes, changes: await recentChanges(estado.id) });
 }

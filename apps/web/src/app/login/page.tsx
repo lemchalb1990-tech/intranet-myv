@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { LogoBuild, markIntro } from "@/components/ui/LogoIntro";
 import Credit from "@/components/ui/Credit";
 import { useRouter } from "next/navigation";
 import { formatRut, validateRut } from "@/lib/rut";
@@ -19,6 +20,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [entering, setEntering] = useState(false);
   const [microsoftLogin, setMicrosoftLogin] = useState(false);
 
   useEffect(() => {
@@ -80,7 +82,14 @@ export default function LoginPage() {
         return;
       }
 
-      router.push(data.role === "CLIENT" ? "/portal" : "/admin");
+      // El logo se construye mientras carga la plataforma; al llegar, la pantalla se abre.
+      const dest = data.role === "CLIENT" ? "/portal" : "/admin";
+      router.prefetch(dest);
+      setEntering(true);
+      markIntro();
+      await new Promise((r) => setTimeout(r, 1150));
+      router.push(dest);
+      return;
     } catch {
       setError("Error de conexión. Intenta nuevamente.");
     } finally {
@@ -90,6 +99,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen md:h-screen md:overflow-hidden grid md:grid-cols-[57%_43%] bg-white">
+      {entering && <LogoBuild />}
       {/* Columna de marca, como en la maqueta de la propuesta */}
       <section className="relative overflow-hidden hidden md:flex flex-col justify-between px-20 py-16 text-white bg-navy">
         {/* Fotos de proyectos de myvgestion.cl, con cambio suave y el degradado de la marca encima */}

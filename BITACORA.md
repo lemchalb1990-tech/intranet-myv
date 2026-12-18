@@ -68,6 +68,16 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Estado de Situación como la maqueta, animación de ingreso, pipeline y ficha del cliente
+- **Tipo:** diseño / funcionalidad
+- **Estado de Situación (maqueta 06):** formulario por pasos (8) con menú lateral, una sección a la vez con "Paso N de 8", tablas Titular/Codeudor, montos con formato `$ 1.850.000`, renta total calculada, "Guardar y seguir" e historial de cambios a la derecha (cliente, link personal y equipo). Las API pública y del portal devuelven los últimos cambios.
+- **Portada pública `/estado-situacion`:** panel azul de la marca con "3 pasos" y formulario a la derecha, como el primer ingreso de la maqueta.
+- **Estados de Situación (admin):** pestañas Identificados / No identificados, botón "Copiar link público"; se quitó el bloque del link y el contador. El buscador de la franja superior filtra la lista.
+- **Unidades:** vista Tabla o Tablero (columnas por estado, se arrastran las tarjetas); se quitó el subtítulo "N unidad(es)".
+- **Ingreso:** al iniciar sesión el logo se construye en tres trazos y la pantalla se abre en dos (`components/ui/LogoIntro.tsx`, respeta "reducir movimiento").
+- **Pipeline (maqueta 14):** filtros en píldora, 7 columnas visibles a todo el alto, tarjetas con reloj, "Día N sin completar", "SLA vencido".
+- **Ficha del cliente (maqueta 15):** columna izquierda con Departamentos (etapa y estado), resumen del Estado de Situación (renta y carga) y Equipo asignado (con el acceso al portal); a la derecha pestañas Historial de gestiones (línea de tiempo de correos, documentos, tareas y cambios del Estado de Situación, con filtros), Correos, Documentos, Tareas y Cambios E. de Situación.
+
 ### 2026-12-18 — Invitación pública al Estado de Situación y paginación
 - **Tipo:** funcionalidad / diseño
 - **Clientes → "Invitación pública":** ventana con el link público del Estado de Situación (`/estado-situacion`) para copiar y la opción de enviarlo por correo a cualquier persona, aunque no sea cliente (`POST /api/estados-situacion/invitar`, permiso crear o editar clientes; queda en el registro de accesos). El link se arma con la dirección real del navegador (no depende de `NEXT_PUBLIC_APP_URL` al compilar).

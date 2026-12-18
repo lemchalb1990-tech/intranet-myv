@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import EstadoForm from "@/components/estado/EstadoForm";
+import EstadoForm, { type EstadoChange } from "@/components/estado/EstadoForm";
 import { Alert, Spinner, api } from "@/components/ui/kit";
 import type { EstadoData } from "@/lib/estado-situacion";
 
 export default function PortalEstadoSituacionPage() {
-  const [data, setData] = useState<EstadoData | null>(null);
+  const [data, setData] = useState<{ data: EstadoData; completedAt: string | null; changes: EstadoChange[] } | null>(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    api<{ data: EstadoData }>("/api/portal/estado-situacion").then((r) => setData(r.data ?? {})).catch((e) => setError(e.message));
+    api<{ data: EstadoData; completedAt: string | null; changes: EstadoChange[] }>("/api/portal/estado-situacion").then(setData).catch((e) => setError(e.message));
   }, []);
 
   return (
@@ -18,16 +18,19 @@ export default function PortalEstadoSituacionPage() {
       <div>
         <h1 className="text-xl font-semibold text-slate-800">Mi Estado de Situación</h1>
         <p className="text-sm text-slate-500 mt-0.5">
-          Mantenlo actualizado: con él evaluamos tu crédito. Cada cambio queda registrado.
+          Uno para todas tus operaciones · puedes editarlo cuando quieras · cada cambio queda en el historial
         </p>
       </div>
       {error && <Alert>{error}</Alert>}
       {!data && !error && <Spinner />}
       {data && (
         <EstadoForm
-          initial={data}
+          initial={data.data ?? {}}
+          history={data.changes ?? []}
+          completedAt={data.completedAt}
           onSave={async (d, { complete }) => {
-            await api("/api/portal/estado-situacion", { method: "PUT", json: { data: d, complete } });
+            const r = await api<{ changes: EstadoChange[] }>("/api/portal/estado-situacion", { method: "PUT", json: { data: d, complete } });
+            return r.changes;
           }}
         />
       )}

@@ -64,10 +64,10 @@ export default function PipelinePage() {
     if (!res.ok) { setError((await res.json()).error ?? "No se pudo mover"); load(); }
   }
 
-  const select = "h-9 pl-3 pr-8 rounded-full border border-[#dfe4ec] bg-white text-sm text-[#1f2a3d] focus:outline-none focus:ring-2 focus:ring-brand/25";
+  const select = "pill-select h-9 pl-4 pr-9 rounded-full border border-[#dfe4ec] bg-white text-sm font-medium text-[#1f2a3d] hover:border-brand/40 focus:outline-none focus:ring-2 focus:ring-brand/25 cursor-pointer";
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4">
       <div>
         <h1>Pipeline de operaciones</h1>
       </div>
@@ -82,13 +82,17 @@ export default function PipelinePage() {
           <option value="INMEDIATA">Entrega inmediata</option>
           <option value="FUTURA">Entrega futura</option>
         </select>
-        <label className="flex items-center gap-2 text-sm text-slate-600 px-2">
-          <input type="checkbox" checked={cerradas} onChange={(e) => setCerradas(e.target.checked)} className="accent-[#0B55A0]" />
-          Ver cerradas
-        </label>
+        <button
+          type="button"
+          aria-pressed={cerradas}
+          onClick={() => setCerradas((v) => !v)}
+          className={`h-9 px-4 rounded-full border text-sm font-medium transition ${cerradas ? "bg-brand/10 border-brand/40 text-brand" : "bg-white border-[#dfe4ec] text-[#1f2a3d] hover:border-brand/40"}`}
+        >
+          {cerradas ? "✓ " : ""}Ver cerradas
+        </button>
         <div className="flex-1" />
         <Link href="/admin/clientes" className="btn-brand h-10 px-5 rounded-full text-sm font-semibold uppercase tracking-wide inline-flex items-center">
-          Nueva operación
+          + Nueva operación
         </Link>
       </div>
       {error && <p className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{error}</p>}
@@ -109,10 +113,10 @@ export default function PipelinePage() {
                 onDragOver={(e) => { if (puedeMover && drag) { e.preventDefault(); setOver(s.key); } }}
                 onDragLeave={() => setOver((o) => (o === s.key ? null : o))}
                 onDrop={(e) => { e.preventDefault(); if (drag) move(drag, s.key); setDrag(null); setOver(null); }}
-                className={`snap-start flex-1 basis-0 rounded-xl p-2.5 transition-colors ${over === s.key ? "bg-brand/10 ring-2 ring-brand/30" : "bg-[#e9edf4]"}`}
-                style={{ minWidth: 176 }}
+                className={`snap-start flex-1 basis-0 rounded-2xl p-2.5 transition-colors min-h-[calc(100vh-190px)] ${over === s.key ? "bg-brand/10 ring-2 ring-brand/30" : "bg-[#eef1f6]"}`}
+                style={{ minWidth: 152 }}
               >
-                <header className="flex items-center justify-between px-1.5 pt-1 pb-2.5" title={s.hint}>
+                <header className="flex items-center justify-between px-1.5 pt-1.5 pb-3" title={s.hint}>
                   <h2 className="text-sm font-semibold text-[#192d50]">{s.label}</h2>
                   <span className="text-xs text-slate-500">{col.length}</span>
                 </header>
@@ -131,21 +135,25 @@ export default function PipelinePage() {
                         draggable={puedeMover}
                         onDragStart={() => setDrag(o.id)}
                         onDragEnd={() => { setDrag(null); setOver(null); }}
-                        className={`bg-white rounded-lg border border-slate-200 border-l-[3px] ${borde} px-3 py-2.5 shadow-sm ${puedeMover ? "cursor-grab active:cursor-grabbing" : ""} ${drag === o.id ? "opacity-50" : ""}`}
+                        title={`${o.client.user.name} · ${unidad}`}
+                        className={`bg-white rounded-xl border border-slate-200/80 border-l-[3px] ${borde} px-3 py-2.5 shadow-[0_1px_2px_rgba(25,45,80,.06)] hover:shadow-md hover:-translate-y-px transition ${puedeMover ? "cursor-grab active:cursor-grabbing" : ""} ${drag === o.id ? "opacity-50" : ""}`}
                       >
-                        <Link href={`/admin/clientes/${o.client.id}`} className="block font-semibold text-sm text-[#192d50] hover:text-brand leading-snug">
+                        <Link href={`/admin/clientes/${o.client.id}`} className="block font-semibold text-sm text-[#192d50] hover:text-brand leading-snug truncate">
                           {o.client.user.name}
                         </Link>
-                        <p className="text-xs text-slate-500 mt-0.5 leading-snug">
+                        <p className="text-xs text-slate-500 mt-0.5 leading-snug line-clamp-2">
                           {unidad}{origen ? ` · ${origen}` : ""}{o.deliveryType === "FUTURA" ? " · venta futura" : ""}
                         </p>
                         <div className="flex items-center justify-between gap-2 mt-2">
-                          <span className={`text-[11px] ${vencido ? "text-red-600 font-semibold" : cerca ? "text-amber-700" : "text-slate-500"}`}>
-                            {vencido ? `SLA vencido · día ${dias}` : dias === 0 ? "Hoy" : `Día ${dias}`}
+                          <span className={`text-[11px] leading-tight flex items-start gap-1 min-w-0 ${vencido ? "text-red-600" : cerca ? "text-amber-700" : "text-slate-500"}`}>
+                            <svg className="w-3 h-3 mt-px flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true"><circle cx="12" cy="13" r="8" /><path strokeLinecap="round" d="M12 9v4l2.5 1.5M10 2h4" /></svg>
+                            <span>
+                            {vencido ? "SLA vencido" : s.key === "LLENADO" && dias > 0 ? `Día ${dias} sin completar` : dias === 0 ? "Hoy" : `Día ${dias}`}
                             {o._count.tasks > 0 && <span className="text-slate-400 font-normal"> · {o._count.tasks} tarea{o._count.tasks > 1 ? "s" : ""}</span>}
+                            </span>
                           </span>
                           {o.client.executive && (
-                            <span title={o.client.executive.name} className="w-7 h-7 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">
+                            <span title={o.client.executive.name} className="w-7 h-7 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0 ring-2 ring-white">
                               {initials(o.client.executive.name)}
                             </span>
                           )}
@@ -168,17 +176,13 @@ export default function PipelinePage() {
                       {expand[s.key] ? "Ver menos" : `+ ${col.length - LIMIT} más`}
                     </button>
                   )}
-                  {col.length === 0 && <p className="text-xs text-slate-400 text-center py-4">Sin operaciones</p>}
+                  {col.length === 0 && <p className="text-xs text-slate-400 text-center py-4">{puedeMover ? "Arrastra aquí" : "Sin operaciones"}</p>}
                 </div>
               </section>
             );
           })}
         </div>
       )}
-      <p className="text-xs text-slate-400">
-        {puedeMover ? "Arrastra una tarjeta a otra columna para cambiar su etapa (en el celular, usa el selector de cada tarjeta). " : ""}
-        El borde amarillo indica que la operación se acerca al plazo de su etapa; el rojo, que lo superó.
-      </p>
     </div>
   );
 }

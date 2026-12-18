@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { formatRut, normalizeRut } from "@/lib/rut";
+import { STAGE_LABEL, daysSince } from "@/lib/pipeline";
+import { resumen, type EstadoData } from "@/lib/estado-situacion";
 import { usePermissions } from "@/hooks/usePermissions";
 import { BUYER_PROFILE_LABELS, RESERVATION_STATUS, SHARED_DOC_CATEGORIES } from "@/lib/catalogs";
 import { Alert, Btn, Field, Modal, Pill, api, inputCls } from "@/components/ui/kit";
-import Badge, { DocumentStatusBadge } from "@/components/ui/Badge";
+import { DocumentStatusBadge } from "@/components/ui/Badge";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 
@@ -23,6 +25,7 @@ interface ClientDetail {
     proyecto: { id: string; name: string; inmobiliaria: { name: string } } | null;
     status: { id: string; name: string; color: string };
     reserva: { id: string; status: keyof typeof RESERVATION_STATUS } | null;
+    etapa?: string; etapaDesde?: string | null;
   }[];
   buyerProfile: keyof typeof BUYER_PROFILE_LABELS | null;
   createdAt?: string;
@@ -51,6 +54,11 @@ interface EmailItem {
 }
 
 interface Status { id: string; name: string; color: string }
+interface EstadoChange { id: string; label: string; oldValue: string | null; newValue: string | null; changedByName: string; changedAt: string }
+interface EstadoInfo { data: EstadoData; updatedAt: string; completedAt: string | null; changes: EstadoChange[] }
+interface TaskItem { id: string; title: string; status: string; dueAt: string | null; createdAt: string; completedAt: string | null; assignedTo: { name: string } | null; createdBy: { name: string } | null }
+type Tab = "historial" | "correos" | "documentos" | "tareas" | "estado";
+const dt = (d: string) => new Date(d).toLocaleString("es-CL", { timeZone: "America/Santiago", hourCycle: "h23", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(",", "");
 
 export default function ClientDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -58,7 +66,10 @@ export default function ClientDetailPage() {
   const [client, setClient] = useState<ClientDetail | null>(null);
   const [statuses, setStatuses] = useState<Status[]>([]);
   const [loading, setLoading] = useState(true);
-  const [tab, setTab] = useState<"proyectos" | "documentos" | "correos">("proyectos");
+  const [tab, setTab] = useState<Tab>("historial");
+  const [histFilter, setHistFilter] = useState<"" | "correo" | "documento" | "tarea" | "estado">("");
+  const [estado, setEstado] = useState<EstadoInfo | null>(null);
+  const [tasks, setTasks] = useState<TaskItem[] | null>(null);
   const [emails, setEmails] = useState<EmailItem[] | null>(null);
   const [openEmail, setOpenEmail] = useState<string | null>(null);
   const [showShareModal, setShowShareModal] = useState(false);
@@ -82,11 +93,12 @@ export default function ClientDetailPage() {
 
   useEffect(() => { load(); }, [id]);
 
+  // Historial de gestiones: correos, documentos, tareas y cambios del Estado de Situación.
   useEffect(() => {
-    if (tab === "correos" && emails === null) {
-      api<EmailItem[]>(`/api/clients/${id}/emails`).then(setEmails).catch(() => setEmails([]));
-    }
-  }, [tab, emails, id]);
+    api<EmailItem[]>(`/api/clients/${id}/emails`).then(setEmails).catch(() => setEmails([]));
+    api<EstadoInfo>(`/api/clients/${id}/estado-situacion`).then(setEstado).catch(() => {});
+    api<TaskItem[]>(`/api/tasks?clientId=${id}&estado=todas`).then(setTasks).catch(() => setTasks([]));
+  }, [id]);
 
   async function sendActivation() {
     setActivation({ sending: true });
@@ -163,7 +175,7 @@ export default function ClientDetailPage() {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
+    <div className="space-y-4">
       <div>
         <p className="text-[13px] text-slate-500">
           <Link href="/admin/clientes" className="hover:text-brand">Clientes</Link> / {formatRut(client.user.rut)}
@@ -200,9 +212,6 @@ export default function ClientDetailPage() {
               Compartir promesa / oferta
             </button>
           )}
-          <Link href={`/admin/tareas?cliente=${id}`} className="btn-outline inline-flex items-center border bg-white h-9 text-[13px] hover:bg-slate-50">
-            Tareas
-          </Link>
           {can("reservations.manage") && (
             <Link href={`/admin/reservas/nueva?clientId=${id}`} className="btn-outline inline-flex items-center border bg-white h-9 text-[13px] hover:bg-slate-50">
               Nueva pre-reserva
@@ -232,6 +241,8 @@ export default function ClientDetailPage() {
         const u = client.user;
         const activado = !!(u.activatedAt || u.lastLoginAt);
         const vigente = u.activationExpiresAt && new Date(u.activationExpiresAt) > new Date();
+        // Con el portal ya activado, el acceso se muestra en "Equipo asignado" (columna izquierda).
+        if (activado && !activation.url && !activation.error) return null;
         return (
           <div className={`rounded-xl border px-5 py-3.5 flex flex-wrap items-center gap-3 ${activado ? "bg-white" : "bg-[#fdf8e7] border-[#f3d98b]"}`}>
             <div className="flex-1 min-w-[240px] text-[13px]">
@@ -284,82 +295,172 @@ export default function ClientDetailPage() {
         ))}
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-1 bg-slate-100 rounded-lg p-1 w-fit">
-        {(["proyectos", "documentos", "correos"] as const).map((t) => (
-          <button
-            key={t}
-            onClick={() => setTab(t)}
-            className={`px-4 py-1.5 rounded-md text-sm font-medium transition capitalize ${
-              tab === t ? "bg-white shadow-sm text-slate-800" : "text-slate-500 hover:text-slate-700"
-            }`}
-          >
-            {t === "proyectos" ? `Unidades (${client.projects.length})` : t === "documentos" ? `Documentos (${client.documents.length})` : "Correos"}
-          </button>
-        ))}
-      </div>
-
-      {tab === "proyectos" && (
-        <div className="space-y-3">
-          <div className="flex justify-end">
-            {can("units.manage") && <button
-              onClick={() => setShowProjectModal(true)}
-              className="flex items-center gap-2 px-3 py-2 bg-slate-800 text-white text-sm rounded-lg hover:bg-slate-700 transition"
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-              </svg>
-              Agregar unidad
-            </button>}
-          </div>
-
-          {client.projects.length === 0 ? (
-            <div className="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-400 text-sm">
-              Sin unidades asignadas
-            </div>
-          ) : (
-            <div className="space-y-2">
-              {client.projects.map((p) => (
-                <div key={p.id} className="bg-white rounded-xl border border-slate-200 p-4 flex items-center gap-4">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <p className="font-medium text-slate-800 text-sm">
-                        {p.proyecto ? p.proyecto.name : p.name}
-                        {p.unitNumber && <span className="text-slate-500 font-normal"> · {p.type === "Departamento" ? "Depto" : p.type} {p.unitNumber}</span>}
-                      </p>
-                    </div>
-                    <p className="text-xs text-slate-400 mt-0.5">
-                      {p.proyecto?.inmobiliaria.name ?? p.type}
-                      {p.hasStorage && p.storageNumber && ` · Bodega ${p.storageNumber}`}
-                      {p.hasParking && p.parkingNumber && ` · Est. ${p.parkingNumber}`}
-                      {p.deliveryDate ? ` · Entrega: ${format(new Date(p.deliveryDate), "dd MMM yyyy", { locale: es })}` : ""}
-                    </p>
-                  </div>
-                  <select
-                    value={p.status.id}
-                    onChange={(e) => handleProjectStatusChange(p.id, e.target.value)}
-                    className="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white focus:outline-none focus:ring-1 focus:ring-slate-300"
-                  >
-                    {statuses.map((s) => (
-                      <option key={s.id} value={s.id}>{s.name}</option>
-                    ))}
-                  </select>
-                  <Badge color={p.status.color} label={p.status.name} />
-                  {p.reserva && (
-                    <Link href={`/admin/reservas/${p.reserva.id}`} title="Ver reserva">
-                      <Pill color={RESERVATION_STATUS[p.reserva.status].color}>{RESERVATION_STATUS[p.reserva.status].label}</Pill>
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] items-start">
+        <aside className="space-y-4">
+          <section className="bg-white rounded-xl border p-4">
+            <header className="flex items-center justify-between mb-3">
+              <h2 className="font-heading font-semibold text-navy">Departamentos ({client.projects.length})</h2>
+              {can("units.manage") && (
+                <button onClick={() => setShowProjectModal(true)} className="text-xs font-semibold text-brand hover:underline">+ Agregar</button>
+              )}
+            </header>
+            {client.projects.length === 0 ? (
+              <p className="text-sm text-slate-400">Sin unidades asignadas.</p>
+            ) : (
+              <div className="space-y-2">
+                {client.projects.map((p) => (
+                  <div key={p.id} className="rounded-xl border border-slate-200 px-3.5 py-3">
+                    <Link href={`/admin/projects/${p.id}`} className="block font-semibold text-sm text-navy hover:text-brand">
+                      {p.unitNumber ? `${p.type === "Departamento" ? "Depto" : p.type} ${p.unitNumber}` : p.name}
+                      {p.proyecto && <span className="font-semibold"> · {p.proyecto.name}</span>}
                     </Link>
-                  )}
-                  <Link href={`/admin/projects/${p.id}`} className="text-xs text-slate-500 hover:text-slate-700 px-2 py-1.5 border border-slate-200 rounded-lg hover:bg-slate-50 transition whitespace-nowrap">
-                    Ver pasos
-                  </Link>
-                </div>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      {p.proyecto?.inmobiliaria.name ?? p.type}
+                      {p.deliveryDate ? ` · entrega ${format(new Date(p.deliveryDate), "MMM yyyy", { locale: es })}` : ""}
+                      {p.hasStorage && p.storageNumber ? ` · B${p.storageNumber}` : ""}
+                      {p.hasParking && p.parkingNumber ? ` · E${p.parkingNumber}` : ""}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                      {p.etapa && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-brand/10 text-brand text-[11px] font-semibold">
+                          {STAGE_LABEL[p.etapa as keyof typeof STAGE_LABEL] ?? p.etapa}
+                          {p.etapaDesde ? ` · día ${daysSince(p.etapaDesde)}` : ""}
+                        </span>
+                      )}
+                      <select
+                        value={p.status.id}
+                        onChange={(e) => handleProjectStatusChange(p.id, e.target.value)}
+                        aria-label="Estado de la unidad"
+                        className="pill-select h-6 pl-2.5 pr-7 rounded-full border border-slate-200 bg-white text-[11px] text-slate-600"
+                        style={{ backgroundPosition: "right 9px center" }}
+                      >
+                        {statuses.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+                      </select>
+                      {p.reserva && (
+                        <Link href={`/admin/reservas/${p.reserva.id}`} title="Ver reserva">
+                          <Pill color={RESERVATION_STATUS[p.reserva.status].color}>{RESERVATION_STATUS[p.reserva.status].label}</Pill>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+          <section className="bg-white rounded-xl border p-4">
+            <header className="flex items-center justify-between mb-2">
+              <h2 className="font-heading font-semibold text-navy">Estado de Situación</h2>
+              <Link href={`/admin/clientes/${id}/estado-situacion`} className="text-xs font-semibold text-brand hover:underline">Abrir</Link>
+            </header>
+            {!estado ? (
+              <p className="text-sm text-slate-400">Cargando…</p>
+            ) : (() => {
+              const r = resumen(estado.data ?? {});
+              const last = estado.changes[0];
+              return (
+                <>
+                  <p className="text-[13px] text-slate-600">
+                    {client.projects.length > 1 ? `Compartido por los ${client.projects.length} departamentos` : "Uno para todas sus operaciones"}
+                    {estado.completedAt ? " · enviado" : " · en curso"}
+                  </p>
+                  <p className="text-xs text-slate-500">
+                    {last ? `Editado por ${last.changedByName} el ${dt(last.changedAt)} · ${estado.changes.length} cambio${estado.changes.length === 1 ? "" : "s"}` : "Sin cambios todavía"}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 mt-2.5">
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+                      Renta ${(r.ingresoTotal / 1_000_000).toLocaleString("es-CL", { maximumFractionDigits: 2 })} M
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+                      Carga {r.cargaSobreIngreso === null ? "—" : `${Math.round(r.cargaSobreIngreso * 100)}%`}
+                    </span>
+                  </div>
+                </>
+              );
+            })()}
+          </section>
+
+          <section className="bg-white rounded-xl border p-4">
+            <h2 className="font-heading font-semibold text-navy mb-2">Equipo asignado</h2>
+            <p className="text-[13px] text-slate-600">Asesor(a): <span className="font-semibold text-navy">{client.executive?.name ?? "sin asignar"}</span></p>
+            {(client.user.activatedAt || client.user.lastLoginAt) && (
+              <div className="mt-3 pt-3 border-t border-slate-100">
+                <p className="text-[13px] text-slate-600">
+                  Portal: <span className="font-semibold text-emerald-700">activo</span>
+                  {client.user.lastLoginAt && <span className="text-slate-500"> · último ingreso {dt(client.user.lastLoginAt)}</span>}
+                </p>
+                {can("clients.edit") && (
+                  <button onClick={sendActivation} disabled={activation.sending} className="mt-1 text-xs font-semibold text-brand hover:underline disabled:opacity-60">
+                    {activation.sending ? "Enviando…" : "Enviar link para nueva clave"}
+                  </button>
+                )}
+              </div>
+            )}
+          </section>
+        </aside>
+
+        <section className="bg-white rounded-xl border p-4 sm:p-5 min-w-0">
+          <nav className="flex gap-5 border-b border-slate-200 mb-4 overflow-x-auto" role="tablist">
+            {([
+              ["historial", "Historial de gestiones"],
+              ["correos", `Correos${emails ? ` (${emails.length})` : ""}`],
+              ["documentos", `Documentos (${client.documents.length})`],
+              ["tareas", `Tareas${tasks ? ` (${tasks.filter((t) => t.status !== "HECHA").length})` : ""}`],
+              ["estado", "Cambios E. de Situación"],
+            ] as const).map(([k, l]) => (
+              <button
+                key={k}
+                role="tab"
+                aria-selected={tab === k}
+                onClick={() => setTab(k)}
+                className={`pb-2.5 -mb-px border-b-2 text-sm whitespace-nowrap transition ${tab === k ? "border-brand text-brand font-semibold" : "border-transparent text-slate-500 hover:text-slate-700"}`}
+              >
+                {l}
+              </button>
+            ))}
+          </nav>
+      {tab === "historial" && (() => {
+        type Ev = { id: string; at: string; kind: "correo" | "documento" | "tarea" | "estado"; icon: string; color: string; title: string; detail: string };
+        const ev: Ev[] = [];
+        for (const m of emails ?? []) ev.push({ id: `m${m.id}`, at: m.sentAt, kind: "correo", icon: "✉", color: "#0b55a0", title: `Correo enviado: "${m.subject}"`, detail: `Para ${m.to}${m.sentByName ? ` · ${m.sentByName}` : ""}${m.status !== "SENT" ? " · no salió (sin proveedor)" : ""}` });
+        for (const d of client.documents) {
+          ev.push({ id: `d${d.id}`, at: d.createdAt, kind: "documento", icon: d.kind === "SHARED" ? "⇪" : "☐", color: "#64748b", title: d.kind === "SHARED" ? `Documento compartido: ${d.title}` : `Documento solicitado: ${d.title}`, detail: `Por ${d.requestedBy.name}${d.requestNote ? ` · "${d.requestNote}"` : ""}` });
+          if (d.uploadedAt) ev.push({ id: `du${d.id}`, at: d.uploadedAt, kind: "documento", icon: "↩", color: "#0b55a0", title: `El cliente subió: ${d.title}`, detail: d.fileName ?? "" });
+          if (d.reviewedAt) ev.push({ id: `dr${d.id}`, at: d.reviewedAt, kind: "documento", icon: d.status === "APPROVED" ? "✓" : "!", color: d.status === "APPROVED" ? "#16a34a" : "#f59e0b", title: `${d.status === "APPROVED" ? "Aprobado" : "Observado"}: ${d.title}`, detail: `${d.reviewedBy?.name ?? ""}${d.reviewNote ? ` · "${d.reviewNote}"` : ""}` });
+        }
+        for (const t of tasks ?? []) {
+          ev.push({ id: `t${t.id}`, at: t.createdAt, kind: "tarea", icon: "☑", color: "#192d50", title: `Tarea: ${t.title}`, detail: `${t.createdBy?.name ?? ""}${t.assignedTo ? ` → ${t.assignedTo.name}` : ""}${t.dueAt ? ` · vence ${dt(t.dueAt)}` : ""}` });
+          if (t.completedAt) ev.push({ id: `tc${t.id}`, at: t.completedAt, kind: "tarea", icon: "✓", color: "#16a34a", title: `Tarea hecha: ${t.title}`, detail: t.assignedTo?.name ?? "" });
+        }
+        for (const c of estado?.changes ?? []) ev.push({ id: `e${c.id}`, at: c.changedAt, kind: "estado", icon: "⇄", color: "#f59e0b", title: `E. de Situación · ${c.label}: ${c.oldValue ?? "—"} → ${c.newValue ?? "—"}`, detail: c.changedByName });
+        const list = ev.filter((e) => !histFilter || e.kind === histFilter).sort((a, b) => b.at.localeCompare(a.at));
+        return (
+          <div>
+            <div className="flex flex-wrap gap-1.5 mb-4">
+              {([["", "Todo"], ["correo", "Correos"], ["documento", "Documentos"], ["tarea", "Tareas"], ["estado", "Estado de Situación"]] as const).map(([k, l]) => (
+                <button key={k} onClick={() => setHistFilter(k)} className={`px-3 h-7 rounded-full text-xs transition ${histFilter === k ? "bg-brand/10 text-brand font-semibold" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}>{l}</button>
               ))}
             </div>
-          )}
-        </div>
-      )}
-
+            {emails === null || tasks === null ? (
+              <p className="text-sm text-slate-400 py-6 text-center">Cargando…</p>
+            ) : list.length === 0 ? (
+              <p className="text-sm text-slate-400 py-6 text-center">Sin gestiones registradas.</p>
+            ) : (
+              <ol className="relative ml-2 border-l-2 border-slate-100 space-y-4">
+                {list.slice(0, 60).map((e) => (
+                  <li key={e.id} className="pl-5 relative">
+                    <span className="absolute -left-[8px] top-0.5 w-3.5 h-3.5 rounded-full bg-white border-[3px]" style={{ borderColor: e.color }} />
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <p className="text-sm font-semibold text-navy"><span className="mr-1 text-slate-400">{e.icon}</span>{e.title}</p>
+                      <span className="text-xs text-slate-400 whitespace-nowrap">{dt(e.at)}</span>
+                    </div>
+                    {e.detail && <p className="text-xs text-slate-500 mt-0.5">{e.detail}</p>}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        );
+      })()}
       {tab === "documentos" && (
         <div className="space-y-3">
           <div className="flex justify-end">
@@ -434,7 +535,7 @@ export default function ClientDetailPage() {
       )}
 
       {tab === "correos" && (
-        <div className="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100">
+        <div className="divide-y divide-slate-100 -mx-1">
           {emails === null ? (
             <p className="text-sm text-slate-400 text-center py-8">Cargando…</p>
           ) : emails.length === 0 ? (
@@ -468,6 +569,55 @@ export default function ClientDetailPage() {
           )}
         </div>
       )}
+      {tab === "tareas" && (
+        <div>
+          <div className="flex justify-end mb-3">
+            <Link href={`/admin/tareas?cliente=${id}`} className="btn-brand inline-flex items-center h-9 text-[13px]">+ Nueva tarea</Link>
+          </div>
+          {!tasks || tasks.length === 0 ? (
+            <p className="text-sm text-slate-400 py-6 text-center">Sin tareas para este cliente.</p>
+          ) : (
+            <table className="w-full text-sm">
+              <thead><tr className="text-left text-xs text-slate-500 border-b border-slate-100"><th className="py-2">Tarea</th><th>Responsable</th><th>Vence</th><th>Estado</th></tr></thead>
+              <tbody className="divide-y divide-slate-100">
+                {tasks.map((t) => (
+                  <tr key={t.id}>
+                    <td className="py-2"><Link href={`/admin/tareas?cliente=${id}`} className="text-navy hover:text-brand">{t.title}</Link></td>
+                    <td className="text-slate-600">{t.assignedTo?.name ?? "—"}</td>
+                    <td className="text-slate-500 whitespace-nowrap">{t.dueAt ? dt(t.dueAt) : "—"}</td>
+                    <td><Pill color={t.status === "HECHA" ? "#22c55e" : t.status === "EN_CURSO" ? "#0b55a0" : "#64748b"}>{t.status === "HECHA" ? "Hecha" : t.status === "EN_CURSO" ? "En curso" : "Pendiente"}</Pill></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+
+      {tab === "estado" && (
+        <div>
+          {!estado || estado.changes.length === 0 ? (
+            <p className="text-sm text-slate-400 py-6 text-center">Sin cambios en el Estado de Situación.</p>
+          ) : (
+            <table className="w-full text-xs">
+              <thead><tr className="text-left text-slate-500 border-b border-slate-100"><th className="py-2 pr-3">Fecha</th><th className="pr-3">Quién</th><th className="pr-3">Campo</th><th className="pr-3">Antes</th><th>Ahora</th></tr></thead>
+              <tbody className="divide-y divide-slate-50">
+                {estado.changes.map((c) => (
+                  <tr key={c.id}>
+                    <td className="py-1.5 pr-3 whitespace-nowrap text-slate-500">{dt(c.changedAt)}</td>
+                    <td className="pr-3">{c.changedByName}</td>
+                    <td className="pr-3 text-slate-700">{c.label}</td>
+                    <td className="pr-3 text-slate-400 line-through">{c.oldValue ?? "—"}</td>
+                    <td className="text-slate-800">{c.newValue ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      )}
+        </section>
+      </div>
 
       {showShareModal && (
         <ShareDocModal
