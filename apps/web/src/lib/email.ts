@@ -11,6 +11,10 @@ export interface EmailMeta {
   sentByName?: string | null;
   /** Cuerpo a guardar en el historial si difiere del enviado (p. ej. sin la contraseña). */
   logBody?: string;
+  /** Copia visible. */
+  cc?: string | null;
+  /** Archivos adjuntos (ya leídos). */
+  attachments?: { filename: string; content: Buffer }[];
 }
 
 async function getEmailConfig() {
@@ -43,6 +47,8 @@ export async function sendEmail(to: string, subject: string, html: string, meta:
         to,
         subject,
         html,
+        ...(meta.cc ? { cc: meta.cc } : {}),
+        ...(meta.attachments?.length ? { attachments: meta.attachments.map((a) => ({ filename: a.filename, content: a.content })) } : {}),
       });
       if (res.error) throw new Error(res.error.message);
     } else if (config?.smtpHost && config.smtpUser && config.smtpPassword) {
@@ -52,7 +58,14 @@ export async function sendEmail(to: string, subject: string, html: string, meta:
         secure: config.smtpSecure,
         auth: { user: config.smtpUser, pass: config.smtpPassword },
       });
-      await transporter.sendMail({ from: config.smtpFrom ?? config.smtpUser, to, subject, html });
+      await transporter.sendMail({
+        from: config.smtpFrom ?? config.smtpUser,
+        to,
+        subject,
+        html,
+        ...(meta.cc ? { cc: meta.cc } : {}),
+        ...(meta.attachments?.length ? { attachments: meta.attachments } : {}),
+      });
     } else {
       status = "NOT_CONFIGURED";
     }
@@ -484,4 +497,51 @@ ${lista}
 <p style="text-align:center;margin:24px 0 8px"><a href="${escapeHtml(appUrl())}/portal" style="display:inline-block;background:#0b55a0;color:#ffffff;text-decoration:none;font-weight:600;letter-spacing:.02em;text-transform:uppercase;padding:13px 30px;border-radius:999px">Ir a mi portal</a></p>
 <p style="margin-top:22px">Saludos,<br/><strong>${escapeHtml(data.asesor)}</strong><br/>${escapeHtml(platform)}</p>`;
   await sendEmail(to, `Resumen de nuestra reunión — ${platform}`, baseTemplate(platform, body), { kind: "MEETING_SUMMARY", ...meta });
+}
+
+/** Tarjeta "Tu crédito fue aprobado" (HTML, igual a la vista previa del backoffice). */
+export function tarjetaAprobacion(d: { nombre: string; entidad: string; montoUF: number; plazo: number; propiedad: string; plataforma: string }) {
+  const uf = `UF ${d.montoUF.toLocaleString("es-CL", { maximumFractionDigits: 0 })}`;
+  return `<div style="background:linear-gradient(135deg,#192d50,#0b55a0);border-radius:18px;padding:30px 30px 26px;color:#ffffff;max-width:420px;margin:0 auto">
+<p style="margin:0 0 6px;font-size:15px;opacity:.85">¡Felicitaciones, ${escapeHtml(d.nombre.split(/\s+/)[0])}!</p>
+<p style="margin:0 0 20px;font-size:26px;line-height:1.15;font-weight:700">Tu crédito hipotecario fue aprobado</p>
+<table style="width:100%;border-collapse:collapse;color:#ffffff;font-size:13px">
+<tr><td style="padding:4px 0;opacity:.7">Entidad</td><td style="padding:4px 0;opacity:.7">Monto</td></tr>
+<tr><td style="padding:0 0 10px;font-size:16px;font-weight:700">${escapeHtml(d.entidad)}</td><td style="padding:0 0 10px;font-size:16px;font-weight:700">${uf}</td></tr>
+<tr><td style="padding:4px 0;opacity:.7">Plazo</td><td style="padding:4px 0;opacity:.7">Propiedad</td></tr>
+<tr><td style="font-size:16px;font-weight:700">${d.plazo} años</td><td style="font-size:16px;font-weight:700">${escapeHtml(d.propiedad)}</td></tr>
+</table>
+<p style="margin:22px 0 0;font-size:12px;opacity:.75">${escapeHtml(d.plataforma)}</p>
+</div>`;
+}
+
+export async function sendCreditApprovedEmail(
+  to: string,
+  d: { nombre: string; entidad: string; montoUF: number; plazo: number; propiedad: string; condiciones?: string | null; asesor: string },
+  meta: EmailMeta = {}
+) {
+  const platform = await platformName();
+  const body = `${tarjetaAprobacion({ ...d, plataforma: platform })}
+<p style="margin-top:22px">Te llamaremos para coordinar los próximos pasos y la firma.${d.condiciones ? ` Condiciones de la aprobación: ${escapeHtml(d.condiciones)}.` : ""}</p>
+<p style="margin-top:22px">Saludos,<br/><strong>${escapeHtml(d.asesor)}</strong><br/>${escapeHtml(platform)}</p>`;
+  await sendEmail(to, `¡Tu crédito hipotecario fue aprobado! — ${platform}`, baseTemplate(platform, body), { kind: "CREDIT_APPROVED", ...meta });
+}
+
+/** Aviso al cliente con la fecha, hora y lugar de la entrega de su propiedad. */
+export async function sendDeliveryEmail(
+  to: string,
+  d: { nombre: string; propiedad: string; cuando: string; lugar: string; quien?: string | null; asesor: string },
+  meta: EmailMeta = {}
+) {
+  const platform = await platformName();
+  const body = `<p style="font-size:17px;color:#192d50;margin:0 0 12px">Hola <strong>${escapeHtml(d.nombre.split(/\s+/)[0])}</strong>,</p>
+<p>¡Llegó el momento! Coordinamos la entrega de tu <strong>${escapeHtml(d.propiedad)}</strong>:</p>
+<table style="border-collapse:collapse;margin:14px 0;font-size:14px">
+<tr><td style="padding:4px 14px 4px 0;color:#5b6478">Fecha y hora</td><td style="padding:4px 0"><strong>${escapeHtml(d.cuando)}</strong></td></tr>
+<tr><td style="padding:4px 14px 4px 0;color:#5b6478">Lugar</td><td style="padding:4px 0"><strong>${escapeHtml(d.lugar)}</strong></td></tr>
+${d.quien ? `<tr><td style="padding:4px 14px 4px 0;color:#5b6478">Te recibe</td><td style="padding:4px 0">${escapeHtml(d.quien)}</td></tr>` : ""}
+</table>
+<p>Lleva tu cédula de identidad. Si necesitas cambiar el horario, respóndenos este correo.</p>
+<p style="margin-top:22px">Saludos,<br/><strong>${escapeHtml(d.asesor)}</strong><br/>${escapeHtml(platform)}</p>`;
+  await sendEmail(to, `Entrega de tu propiedad — ${platform}`, baseTemplate(platform, body), { kind: "DELIVERY", ...meta });
 }

@@ -125,6 +125,8 @@ export type UnidadCountAggregateOutputType = {
   precioBodegaUF: number
   etapa: number
   etapaDesde: number
+  simulacion: number
+  entrega: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -230,6 +232,8 @@ export type UnidadCountAggregateInputType = {
   precioBodegaUF?: true
   etapa?: true
   etapaDesde?: true
+  simulacion?: true
+  entrega?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -346,6 +350,8 @@ export type UnidadGroupByOutputType = {
   precioBodegaUF: number | null
   etapa: $Enums.PipelineStage
   etapaDesde: Date
+  simulacion: runtime.JsonValue | null
+  entrega: runtime.JsonValue | null
   createdAt: Date
   updatedAt: Date
   _count: UnidadCountAggregateOutputType | null
@@ -398,6 +404,8 @@ export type UnidadWhereInput = {
   precioBodegaUF?: Prisma.FloatNullableFilter<"Unidad"> | number | null
   etapa?: Prisma.EnumPipelineStageFilter<"Unidad"> | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFilter<"Unidad"> | Date | string
+  simulacion?: Prisma.JsonNullableFilter<"Unidad">
+  entrega?: Prisma.JsonNullableFilter<"Unidad">
   createdAt?: Prisma.DateTimeFilter<"Unidad"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Unidad"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
@@ -409,6 +417,7 @@ export type UnidadWhereInput = {
   notificationLogs?: Prisma.NotificationLogListRelationFilter
   reserva?: Prisma.XOR<Prisma.ReservaNullableScalarRelationFilter, Prisma.ReservaWhereInput> | null
   venta?: Prisma.XOR<Prisma.VentaNullableScalarRelationFilter, Prisma.VentaWhereInput> | null
+  solicitudesCredito?: Prisma.SolicitudCreditoListRelationFilter
 }
 
 export type UnidadOrderByWithRelationInput = {
@@ -436,6 +445,8 @@ export type UnidadOrderByWithRelationInput = {
   precioBodegaUF?: Prisma.SortOrderInput | Prisma.SortOrder
   etapa?: Prisma.SortOrder
   etapaDesde?: Prisma.SortOrder
+  simulacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  entrega?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   client?: Prisma.ClientOrderByWithRelationInput
@@ -447,6 +458,7 @@ export type UnidadOrderByWithRelationInput = {
   notificationLogs?: Prisma.NotificationLogOrderByRelationAggregateInput
   reserva?: Prisma.ReservaOrderByWithRelationInput
   venta?: Prisma.VentaOrderByWithRelationInput
+  solicitudesCredito?: Prisma.SolicitudCreditoOrderByRelationAggregateInput
 }
 
 export type UnidadWhereUniqueInput = Prisma.AtLeast<{
@@ -477,6 +489,8 @@ export type UnidadWhereUniqueInput = Prisma.AtLeast<{
   precioBodegaUF?: Prisma.FloatNullableFilter<"Unidad"> | number | null
   etapa?: Prisma.EnumPipelineStageFilter<"Unidad"> | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFilter<"Unidad"> | Date | string
+  simulacion?: Prisma.JsonNullableFilter<"Unidad">
+  entrega?: Prisma.JsonNullableFilter<"Unidad">
   createdAt?: Prisma.DateTimeFilter<"Unidad"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Unidad"> | Date | string
   client?: Prisma.XOR<Prisma.ClientScalarRelationFilter, Prisma.ClientWhereInput>
@@ -488,6 +502,7 @@ export type UnidadWhereUniqueInput = Prisma.AtLeast<{
   notificationLogs?: Prisma.NotificationLogListRelationFilter
   reserva?: Prisma.XOR<Prisma.ReservaNullableScalarRelationFilter, Prisma.ReservaWhereInput> | null
   venta?: Prisma.XOR<Prisma.VentaNullableScalarRelationFilter, Prisma.VentaWhereInput> | null
+  solicitudesCredito?: Prisma.SolicitudCreditoListRelationFilter
 }, "id">
 
 export type UnidadOrderByWithAggregationInput = {
@@ -515,6 +530,8 @@ export type UnidadOrderByWithAggregationInput = {
   precioBodegaUF?: Prisma.SortOrderInput | Prisma.SortOrder
   etapa?: Prisma.SortOrder
   etapaDesde?: Prisma.SortOrder
+  simulacion?: Prisma.SortOrderInput | Prisma.SortOrder
+  entrega?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UnidadCountOrderByAggregateInput
@@ -552,6 +569,8 @@ export type UnidadScalarWhereWithAggregatesInput = {
   precioBodegaUF?: Prisma.FloatNullableWithAggregatesFilter<"Unidad"> | number | null
   etapa?: Prisma.EnumPipelineStageWithAggregatesFilter<"Unidad"> | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeWithAggregatesFilter<"Unidad"> | Date | string
+  simulacion?: Prisma.JsonNullableWithAggregatesFilter<"Unidad">
+  entrega?: Prisma.JsonNullableWithAggregatesFilter<"Unidad">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Unidad"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Unidad"> | Date | string
 }
@@ -578,6 +597,8 @@ export type UnidadCreateInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -589,6 +610,7 @@ export type UnidadCreateInput = {
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateInput = {
@@ -616,6 +638,8 @@ export type UnidadUncheckedCreateInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -624,6 +648,7 @@ export type UnidadUncheckedCreateInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUpdateInput = {
@@ -648,6 +673,8 @@ export type UnidadUpdateInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -659,6 +686,7 @@ export type UnidadUpdateInput = {
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateInput = {
@@ -686,6 +714,8 @@ export type UnidadUncheckedUpdateInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -694,6 +724,7 @@ export type UnidadUncheckedUpdateInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadCreateManyInput = {
@@ -721,6 +752,8 @@ export type UnidadCreateManyInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -747,6 +780,8 @@ export type UnidadUpdateManyMutationInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -776,6 +811,8 @@ export type UnidadUncheckedUpdateManyInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -815,6 +852,8 @@ export type UnidadCountOrderByAggregateInput = {
   precioBodegaUF?: Prisma.SortOrder
   etapa?: Prisma.SortOrder
   etapaDesde?: Prisma.SortOrder
+  simulacion?: Prisma.SortOrder
+  entrega?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -1129,6 +1168,20 @@ export type UnidadUpdateOneWithoutTasksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UnidadUpdateToOneWithWhereWithoutTasksInput, Prisma.UnidadUpdateWithoutTasksInput>, Prisma.UnidadUncheckedUpdateWithoutTasksInput>
 }
 
+export type UnidadCreateNestedOneWithoutSolicitudesCreditoInput = {
+  create?: Prisma.XOR<Prisma.UnidadCreateWithoutSolicitudesCreditoInput, Prisma.UnidadUncheckedCreateWithoutSolicitudesCreditoInput>
+  connectOrCreate?: Prisma.UnidadCreateOrConnectWithoutSolicitudesCreditoInput
+  connect?: Prisma.UnidadWhereUniqueInput
+}
+
+export type UnidadUpdateOneRequiredWithoutSolicitudesCreditoNestedInput = {
+  create?: Prisma.XOR<Prisma.UnidadCreateWithoutSolicitudesCreditoInput, Prisma.UnidadUncheckedCreateWithoutSolicitudesCreditoInput>
+  connectOrCreate?: Prisma.UnidadCreateOrConnectWithoutSolicitudesCreditoInput
+  upsert?: Prisma.UnidadUpsertWithoutSolicitudesCreditoInput
+  connect?: Prisma.UnidadWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UnidadUpdateToOneWithWhereWithoutSolicitudesCreditoInput, Prisma.UnidadUpdateWithoutSolicitudesCreditoInput>, Prisma.UnidadUncheckedUpdateWithoutSolicitudesCreditoInput>
+}
+
 export type UnidadCreateWithoutClientInput = {
   id?: string
   unitNumber?: string | null
@@ -1151,6 +1204,8 @@ export type UnidadCreateWithoutClientInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   proyecto?: Prisma.ProyectoCreateNestedOneWithoutUnidadesInput
@@ -1161,6 +1216,7 @@ export type UnidadCreateWithoutClientInput = {
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutClientInput = {
@@ -1187,6 +1243,8 @@ export type UnidadUncheckedCreateWithoutClientInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -1195,6 +1253,7 @@ export type UnidadUncheckedCreateWithoutClientInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutClientInput = {
@@ -1251,6 +1310,8 @@ export type UnidadScalarWhereInput = {
   precioBodegaUF?: Prisma.FloatNullableFilter<"Unidad"> | number | null
   etapa?: Prisma.EnumPipelineStageFilter<"Unidad"> | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFilter<"Unidad"> | Date | string
+  simulacion?: Prisma.JsonNullableFilter<"Unidad">
+  entrega?: Prisma.JsonNullableFilter<"Unidad">
   createdAt?: Prisma.DateTimeFilter<"Unidad"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Unidad"> | Date | string
 }
@@ -1277,6 +1338,8 @@ export type UnidadCreateWithoutProyectoInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1287,6 +1350,7 @@ export type UnidadCreateWithoutProyectoInput = {
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutProyectoInput = {
@@ -1313,6 +1377,8 @@ export type UnidadUncheckedCreateWithoutProyectoInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -1321,6 +1387,7 @@ export type UnidadUncheckedCreateWithoutProyectoInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutProyectoInput = {
@@ -1371,6 +1438,8 @@ export type UnidadCreateWithoutStatusInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1381,6 +1450,7 @@ export type UnidadCreateWithoutStatusInput = {
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutStatusInput = {
@@ -1407,6 +1477,8 @@ export type UnidadUncheckedCreateWithoutStatusInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -1415,6 +1487,7 @@ export type UnidadUncheckedCreateWithoutStatusInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutStatusInput = {
@@ -1465,6 +1538,8 @@ export type UnidadCreateWithoutStepsInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1475,6 +1550,7 @@ export type UnidadCreateWithoutStepsInput = {
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutStepsInput = {
@@ -1502,6 +1578,8 @@ export type UnidadUncheckedCreateWithoutStepsInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -1509,6 +1587,7 @@ export type UnidadUncheckedCreateWithoutStepsInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutStepsInput = {
@@ -1549,6 +1628,8 @@ export type UnidadUpdateWithoutStepsInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1559,6 +1640,7 @@ export type UnidadUpdateWithoutStepsInput = {
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutStepsInput = {
@@ -1586,6 +1668,8 @@ export type UnidadUncheckedUpdateWithoutStepsInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -1593,6 +1677,7 @@ export type UnidadUncheckedUpdateWithoutStepsInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadCreateWithoutDocumentsInput = {
@@ -1617,6 +1702,8 @@ export type UnidadCreateWithoutDocumentsInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1627,6 +1714,7 @@ export type UnidadCreateWithoutDocumentsInput = {
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutDocumentsInput = {
@@ -1654,6 +1742,8 @@ export type UnidadUncheckedCreateWithoutDocumentsInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -1661,6 +1751,7 @@ export type UnidadUncheckedCreateWithoutDocumentsInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutDocumentsInput = {
@@ -1701,6 +1792,8 @@ export type UnidadUpdateWithoutDocumentsInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1711,6 +1804,7 @@ export type UnidadUpdateWithoutDocumentsInput = {
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutDocumentsInput = {
@@ -1738,6 +1832,8 @@ export type UnidadUncheckedUpdateWithoutDocumentsInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -1745,6 +1841,7 @@ export type UnidadUncheckedUpdateWithoutDocumentsInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadCreateWithoutNotificationLogsInput = {
@@ -1769,6 +1866,8 @@ export type UnidadCreateWithoutNotificationLogsInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1779,6 +1878,7 @@ export type UnidadCreateWithoutNotificationLogsInput = {
   steps?: Prisma.UnitStepCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutNotificationLogsInput = {
@@ -1806,6 +1906,8 @@ export type UnidadUncheckedCreateWithoutNotificationLogsInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -1813,6 +1915,7 @@ export type UnidadUncheckedCreateWithoutNotificationLogsInput = {
   steps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutNotificationLogsInput = {
@@ -1853,6 +1956,8 @@ export type UnidadUpdateWithoutNotificationLogsInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -1863,6 +1968,7 @@ export type UnidadUpdateWithoutNotificationLogsInput = {
   steps?: Prisma.UnitStepUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutNotificationLogsInput = {
@@ -1890,6 +1996,8 @@ export type UnidadUncheckedUpdateWithoutNotificationLogsInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -1897,6 +2005,7 @@ export type UnidadUncheckedUpdateWithoutNotificationLogsInput = {
   steps?: Prisma.UnitStepUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadCreateWithoutReservaInput = {
@@ -1921,6 +2030,8 @@ export type UnidadCreateWithoutReservaInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -1931,6 +2042,7 @@ export type UnidadCreateWithoutReservaInput = {
   steps?: Prisma.UnitStepCreateNestedManyWithoutUnidadInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutReservaInput = {
@@ -1958,6 +2070,8 @@ export type UnidadUncheckedCreateWithoutReservaInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -1965,6 +2079,7 @@ export type UnidadUncheckedCreateWithoutReservaInput = {
   steps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutUnidadInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutReservaInput = {
@@ -2005,6 +2120,8 @@ export type UnidadUpdateWithoutReservaInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -2015,6 +2132,7 @@ export type UnidadUpdateWithoutReservaInput = {
   steps?: Prisma.UnitStepUpdateManyWithoutUnidadNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutReservaInput = {
@@ -2042,6 +2160,8 @@ export type UnidadUncheckedUpdateWithoutReservaInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -2049,6 +2169,7 @@ export type UnidadUncheckedUpdateWithoutReservaInput = {
   steps?: Prisma.UnitStepUncheckedUpdateManyWithoutUnidadNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadCreateWithoutVentaInput = {
@@ -2073,6 +2194,8 @@ export type UnidadCreateWithoutVentaInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -2083,6 +2206,7 @@ export type UnidadCreateWithoutVentaInput = {
   steps?: Prisma.UnitStepCreateNestedManyWithoutUnidadInput
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutVentaInput = {
@@ -2110,6 +2234,8 @@ export type UnidadUncheckedCreateWithoutVentaInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
@@ -2117,6 +2243,7 @@ export type UnidadUncheckedCreateWithoutVentaInput = {
   steps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutUnidadInput
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutVentaInput = {
@@ -2157,6 +2284,8 @@ export type UnidadUpdateWithoutVentaInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -2167,6 +2296,7 @@ export type UnidadUpdateWithoutVentaInput = {
   steps?: Prisma.UnitStepUpdateManyWithoutUnidadNestedInput
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutVentaInput = {
@@ -2194,6 +2324,8 @@ export type UnidadUncheckedUpdateWithoutVentaInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -2201,6 +2333,7 @@ export type UnidadUncheckedUpdateWithoutVentaInput = {
   steps?: Prisma.UnitStepUncheckedUpdateManyWithoutUnidadNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadCreateWithoutTasksInput = {
@@ -2225,6 +2358,8 @@ export type UnidadCreateWithoutTasksInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   client: Prisma.ClientCreateNestedOneWithoutProjectsInput
@@ -2235,6 +2370,7 @@ export type UnidadCreateWithoutTasksInput = {
   notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadUncheckedCreateWithoutTasksInput = {
@@ -2262,6 +2398,8 @@ export type UnidadUncheckedCreateWithoutTasksInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutProjectInput
@@ -2269,6 +2407,7 @@ export type UnidadUncheckedCreateWithoutTasksInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
   reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
   venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedCreateNestedManyWithoutUnidadInput
 }
 
 export type UnidadCreateOrConnectWithoutTasksInput = {
@@ -2309,6 +2448,8 @@ export type UnidadUpdateWithoutTasksInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -2319,6 +2460,7 @@ export type UnidadUpdateWithoutTasksInput = {
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutTasksInput = {
@@ -2346,8 +2488,175 @@ export type UnidadUncheckedUpdateWithoutTasksInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  documents?: Prisma.DocumentUncheckedUpdateManyWithoutProjectNestedInput
+  steps?: Prisma.UnitStepUncheckedUpdateManyWithoutUnidadNestedInput
+  notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
+  reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
+  venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
+}
+
+export type UnidadCreateWithoutSolicitudesCreditoInput = {
+  id?: string
+  unitNumber?: string | null
+  hasStorage?: boolean
+  storageNumber?: string | null
+  hasParking?: boolean
+  parkingNumber?: string | null
+  name: string
+  type?: string
+  deliveryDate?: Date | string | null
+  notes?: string | null
+  deliveryType?: $Enums.DeliveryType | null
+  modelo?: string | null
+  tipologia?: string | null
+  orientacion?: string | null
+  superficieM2?: number | null
+  superficieTerrazaM2?: number | null
+  precioListaUF?: number | null
+  precioEstacionamientoUF?: number | null
+  precioBodegaUF?: number | null
+  etapa?: $Enums.PipelineStage
+  etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  client: Prisma.ClientCreateNestedOneWithoutProjectsInput
+  proyecto?: Prisma.ProyectoCreateNestedOneWithoutUnidadesInput
+  status: Prisma.ProjectStatusCreateNestedOneWithoutProjectsInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUnidadInput
+  documents?: Prisma.DocumentCreateNestedManyWithoutProjectInput
+  steps?: Prisma.UnitStepCreateNestedManyWithoutUnidadInput
+  notificationLogs?: Prisma.NotificationLogCreateNestedManyWithoutUnidadInput
+  reserva?: Prisma.ReservaCreateNestedOneWithoutUnidadInput
+  venta?: Prisma.VentaCreateNestedOneWithoutUnidadInput
+}
+
+export type UnidadUncheckedCreateWithoutSolicitudesCreditoInput = {
+  id?: string
+  clientId: string
+  proyectoId?: string | null
+  unitNumber?: string | null
+  hasStorage?: boolean
+  storageNumber?: string | null
+  hasParking?: boolean
+  parkingNumber?: string | null
+  name: string
+  type?: string
+  statusId: string
+  deliveryDate?: Date | string | null
+  notes?: string | null
+  deliveryType?: $Enums.DeliveryType | null
+  modelo?: string | null
+  tipologia?: string | null
+  orientacion?: string | null
+  superficieM2?: number | null
+  superficieTerrazaM2?: number | null
+  precioListaUF?: number | null
+  precioEstacionamientoUF?: number | null
+  precioBodegaUF?: number | null
+  etapa?: $Enums.PipelineStage
+  etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUnidadInput
+  documents?: Prisma.DocumentUncheckedCreateNestedManyWithoutProjectInput
+  steps?: Prisma.UnitStepUncheckedCreateNestedManyWithoutUnidadInput
+  notificationLogs?: Prisma.NotificationLogUncheckedCreateNestedManyWithoutUnidadInput
+  reserva?: Prisma.ReservaUncheckedCreateNestedOneWithoutUnidadInput
+  venta?: Prisma.VentaUncheckedCreateNestedOneWithoutUnidadInput
+}
+
+export type UnidadCreateOrConnectWithoutSolicitudesCreditoInput = {
+  where: Prisma.UnidadWhereUniqueInput
+  create: Prisma.XOR<Prisma.UnidadCreateWithoutSolicitudesCreditoInput, Prisma.UnidadUncheckedCreateWithoutSolicitudesCreditoInput>
+}
+
+export type UnidadUpsertWithoutSolicitudesCreditoInput = {
+  update: Prisma.XOR<Prisma.UnidadUpdateWithoutSolicitudesCreditoInput, Prisma.UnidadUncheckedUpdateWithoutSolicitudesCreditoInput>
+  create: Prisma.XOR<Prisma.UnidadCreateWithoutSolicitudesCreditoInput, Prisma.UnidadUncheckedCreateWithoutSolicitudesCreditoInput>
+  where?: Prisma.UnidadWhereInput
+}
+
+export type UnidadUpdateToOneWithWhereWithoutSolicitudesCreditoInput = {
+  where?: Prisma.UnidadWhereInput
+  data: Prisma.XOR<Prisma.UnidadUpdateWithoutSolicitudesCreditoInput, Prisma.UnidadUncheckedUpdateWithoutSolicitudesCreditoInput>
+}
+
+export type UnidadUpdateWithoutSolicitudesCreditoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  unitNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasStorage?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  storageNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasParking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parkingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
+  modelo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipologia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  superficieM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  superficieTerrazaM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  precioListaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  precioEstacionamientoUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+  etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
+  proyecto?: Prisma.ProyectoUpdateOneWithoutUnidadesNestedInput
+  status?: Prisma.ProjectStatusUpdateOneRequiredWithoutProjectsNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUnidadNestedInput
+  documents?: Prisma.DocumentUpdateManyWithoutProjectNestedInput
+  steps?: Prisma.UnitStepUpdateManyWithoutUnidadNestedInput
+  notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
+  reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
+  venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+}
+
+export type UnidadUncheckedUpdateWithoutSolicitudesCreditoInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clientId?: Prisma.StringFieldUpdateOperationsInput | string
+  proyectoId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unitNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasStorage?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  storageNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  hasParking?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  parkingNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.StringFieldUpdateOperationsInput | string
+  statusId?: Prisma.StringFieldUpdateOperationsInput | string
+  deliveryDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deliveryType?: Prisma.NullableEnumDeliveryTypeFieldUpdateOperationsInput | $Enums.DeliveryType | null
+  modelo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tipologia?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orientacion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  superficieM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  superficieTerrazaM2?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  precioListaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  precioEstacionamientoUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
+  etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
   documents?: Prisma.DocumentUncheckedUpdateManyWithoutProjectNestedInput
   steps?: Prisma.UnitStepUncheckedUpdateManyWithoutUnidadNestedInput
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
@@ -2379,6 +2688,8 @@ export type UnidadCreateManyClientInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2405,6 +2716,8 @@ export type UnidadUpdateWithoutClientInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   proyecto?: Prisma.ProyectoUpdateOneWithoutUnidadesNestedInput
@@ -2415,6 +2728,7 @@ export type UnidadUpdateWithoutClientInput = {
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutClientInput = {
@@ -2441,6 +2755,8 @@ export type UnidadUncheckedUpdateWithoutClientInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -2449,6 +2765,7 @@ export type UnidadUncheckedUpdateWithoutClientInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateManyWithoutClientInput = {
@@ -2475,6 +2792,8 @@ export type UnidadUncheckedUpdateManyWithoutClientInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2503,6 +2822,8 @@ export type UnidadCreateManyProyectoInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2529,6 +2850,8 @@ export type UnidadUpdateWithoutProyectoInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -2539,6 +2862,7 @@ export type UnidadUpdateWithoutProyectoInput = {
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutProyectoInput = {
@@ -2565,6 +2889,8 @@ export type UnidadUncheckedUpdateWithoutProyectoInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -2573,6 +2899,7 @@ export type UnidadUncheckedUpdateWithoutProyectoInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateManyWithoutProyectoInput = {
@@ -2599,6 +2926,8 @@ export type UnidadUncheckedUpdateManyWithoutProyectoInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2627,6 +2956,8 @@ export type UnidadCreateManyStatusInput = {
   precioBodegaUF?: number | null
   etapa?: $Enums.PipelineStage
   etapaDesde?: Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -2653,6 +2984,8 @@ export type UnidadUpdateWithoutStatusInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   client?: Prisma.ClientUpdateOneRequiredWithoutProjectsNestedInput
@@ -2663,6 +2996,7 @@ export type UnidadUpdateWithoutStatusInput = {
   notificationLogs?: Prisma.NotificationLogUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateWithoutStatusInput = {
@@ -2689,6 +3023,8 @@ export type UnidadUncheckedUpdateWithoutStatusInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUnidadNestedInput
@@ -2697,6 +3033,7 @@ export type UnidadUncheckedUpdateWithoutStatusInput = {
   notificationLogs?: Prisma.NotificationLogUncheckedUpdateManyWithoutUnidadNestedInput
   reserva?: Prisma.ReservaUncheckedUpdateOneWithoutUnidadNestedInput
   venta?: Prisma.VentaUncheckedUpdateOneWithoutUnidadNestedInput
+  solicitudesCredito?: Prisma.SolicitudCreditoUncheckedUpdateManyWithoutUnidadNestedInput
 }
 
 export type UnidadUncheckedUpdateManyWithoutStatusInput = {
@@ -2723,6 +3060,8 @@ export type UnidadUncheckedUpdateManyWithoutStatusInput = {
   precioBodegaUF?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   etapa?: Prisma.EnumPipelineStageFieldUpdateOperationsInput | $Enums.PipelineStage
   etapaDesde?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  simulacion?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  entrega?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -2737,6 +3076,7 @@ export type UnidadCountOutputType = {
   documents: number
   steps: number
   notificationLogs: number
+  solicitudesCredito: number
 }
 
 export type UnidadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2744,6 +3084,7 @@ export type UnidadCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   documents?: boolean | UnidadCountOutputTypeCountDocumentsArgs
   steps?: boolean | UnidadCountOutputTypeCountStepsArgs
   notificationLogs?: boolean | UnidadCountOutputTypeCountNotificationLogsArgs
+  solicitudesCredito?: boolean | UnidadCountOutputTypeCountSolicitudesCreditoArgs
 }
 
 /**
@@ -2784,6 +3125,13 @@ export type UnidadCountOutputTypeCountNotificationLogsArgs<ExtArgs extends runti
   where?: Prisma.NotificationLogWhereInput
 }
 
+/**
+ * UnidadCountOutputType without action
+ */
+export type UnidadCountOutputTypeCountSolicitudesCreditoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SolicitudCreditoWhereInput
+}
+
 
 export type UnidadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2810,6 +3158,8 @@ export type UnidadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   precioBodegaUF?: boolean
   etapa?: boolean
   etapaDesde?: boolean
+  simulacion?: boolean
+  entrega?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -2821,6 +3171,7 @@ export type UnidadSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   notificationLogs?: boolean | Prisma.Unidad$notificationLogsArgs<ExtArgs>
   reserva?: boolean | Prisma.Unidad$reservaArgs<ExtArgs>
   venta?: boolean | Prisma.Unidad$ventaArgs<ExtArgs>
+  solicitudesCredito?: boolean | Prisma.Unidad$solicitudesCreditoArgs<ExtArgs>
   _count?: boolean | Prisma.UnidadCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["unidad"]>
 
@@ -2849,6 +3200,8 @@ export type UnidadSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   precioBodegaUF?: boolean
   etapa?: boolean
   etapaDesde?: boolean
+  simulacion?: boolean
+  entrega?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -2881,6 +3234,8 @@ export type UnidadSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   precioBodegaUF?: boolean
   etapa?: boolean
   etapaDesde?: boolean
+  simulacion?: boolean
+  entrega?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
@@ -2913,11 +3268,13 @@ export type UnidadSelectScalar = {
   precioBodegaUF?: boolean
   etapa?: boolean
   etapaDesde?: boolean
+  simulacion?: boolean
+  entrega?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UnidadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "proyectoId" | "unitNumber" | "hasStorage" | "storageNumber" | "hasParking" | "parkingNumber" | "name" | "type" | "statusId" | "deliveryDate" | "notes" | "deliveryType" | "modelo" | "tipologia" | "orientacion" | "superficieM2" | "superficieTerrazaM2" | "precioListaUF" | "precioEstacionamientoUF" | "precioBodegaUF" | "etapa" | "etapaDesde" | "createdAt" | "updatedAt", ExtArgs["result"]["unidad"]>
+export type UnidadOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clientId" | "proyectoId" | "unitNumber" | "hasStorage" | "storageNumber" | "hasParking" | "parkingNumber" | "name" | "type" | "statusId" | "deliveryDate" | "notes" | "deliveryType" | "modelo" | "tipologia" | "orientacion" | "superficieM2" | "superficieTerrazaM2" | "precioListaUF" | "precioEstacionamientoUF" | "precioBodegaUF" | "etapa" | "etapaDesde" | "simulacion" | "entrega" | "createdAt" | "updatedAt", ExtArgs["result"]["unidad"]>
 export type UnidadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   client?: boolean | Prisma.ClientDefaultArgs<ExtArgs>
   proyecto?: boolean | Prisma.Unidad$proyectoArgs<ExtArgs>
@@ -2928,6 +3285,7 @@ export type UnidadInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   notificationLogs?: boolean | Prisma.Unidad$notificationLogsArgs<ExtArgs>
   reserva?: boolean | Prisma.Unidad$reservaArgs<ExtArgs>
   venta?: boolean | Prisma.Unidad$ventaArgs<ExtArgs>
+  solicitudesCredito?: boolean | Prisma.Unidad$solicitudesCreditoArgs<ExtArgs>
   _count?: boolean | Prisma.UnidadCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UnidadIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2953,6 +3311,7 @@ export type $UnidadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     notificationLogs: Prisma.$NotificationLogPayload<ExtArgs>[]
     reserva: Prisma.$ReservaPayload<ExtArgs> | null
     venta: Prisma.$VentaPayload<ExtArgs> | null
+    solicitudesCredito: Prisma.$SolicitudCreditoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2979,6 +3338,14 @@ export type $UnidadPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     precioBodegaUF: number | null
     etapa: $Enums.PipelineStage
     etapaDesde: Date
+    /**
+     * Última simulación de la calculadora hipotecaria (valor, pie, crédito, plazo, renta, deudas, entidades elegidas).
+     */
+    simulacion: runtime.JsonValue | null
+    /**
+     * Entrega de la propiedad: { tipo, fecha, hora, lugar, quien, regalos[], comentario, avisadoAt, actaDocumentId }.
+     */
+    entrega: runtime.JsonValue | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["unidad"]>
@@ -3384,6 +3751,7 @@ export interface Prisma__UnidadClient<T, Null = never, ExtArgs extends runtime.T
   notificationLogs<T extends Prisma.Unidad$notificationLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unidad$notificationLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reserva<T extends Prisma.Unidad$reservaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unidad$reservaArgs<ExtArgs>>): Prisma.Prisma__ReservaClient<runtime.Types.Result.GetResult<Prisma.$ReservaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   venta<T extends Prisma.Unidad$ventaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unidad$ventaArgs<ExtArgs>>): Prisma.Prisma__VentaClient<runtime.Types.Result.GetResult<Prisma.$VentaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  solicitudesCredito<T extends Prisma.Unidad$solicitudesCreditoArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Unidad$solicitudesCreditoArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SolicitudCreditoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3437,6 +3805,8 @@ export interface UnidadFieldRefs {
   readonly precioBodegaUF: Prisma.FieldRef<"Unidad", 'Float'>
   readonly etapa: Prisma.FieldRef<"Unidad", 'PipelineStage'>
   readonly etapaDesde: Prisma.FieldRef<"Unidad", 'DateTime'>
+  readonly simulacion: Prisma.FieldRef<"Unidad", 'Json'>
+  readonly entrega: Prisma.FieldRef<"Unidad", 'Json'>
   readonly createdAt: Prisma.FieldRef<"Unidad", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Unidad", 'DateTime'>
 }
@@ -3990,6 +4360,30 @@ export type Unidad$ventaArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   include?: Prisma.VentaInclude<ExtArgs> | null
   where?: Prisma.VentaWhereInput
+}
+
+/**
+ * Unidad.solicitudesCredito
+ */
+export type Unidad$solicitudesCreditoArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SolicitudCredito
+   */
+  select?: Prisma.SolicitudCreditoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SolicitudCredito
+   */
+  omit?: Prisma.SolicitudCreditoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SolicitudCreditoInclude<ExtArgs> | null
+  where?: Prisma.SolicitudCreditoWhereInput
+  orderBy?: Prisma.SolicitudCreditoOrderByWithRelationInput | Prisma.SolicitudCreditoOrderByWithRelationInput[]
+  cursor?: Prisma.SolicitudCreditoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SolicitudCreditoScalarFieldEnum | Prisma.SolicitudCreditoScalarFieldEnum[]
 }
 
 /**

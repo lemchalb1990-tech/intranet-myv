@@ -223,6 +223,11 @@ model Unidad {
   notificationLogs   NotificationLog[]
   reserva            Reserva?
   venta              Venta?
+  solicitudesCredito SolicitudCredito[]
+  /// Última simulación de la calculadora hipotecaria (valor, pie, crédito, plazo, renta, deudas, entidades elegidas).
+  simulacion         Json?
+  /// Entrega de la propiedad: { tipo, fecha, hora, lugar, quien, regalos[], comentario, avisadoAt, actaDocumentId }.
+  entrega            Json?
   createdAt          DateTime      @default(now())
   updatedAt          DateTime      @updatedAt
 
@@ -534,4 +539,81 @@ model Task {
 
   @@index([assignedToId, status, dueAt])
   @@index([status, dueAt])
+}
+
+enum TipoEntidad {
+  BANCO
+  MUTUARIA
+}
+
+/// Bancos y mutuarias con sus reglas de crédito (las edita el administrador en Configuración).
+model EntidadFinanciera {
+  id                 String              @id @default(cuid())
+  nombre             String              @unique
+  tipo               TipoEntidad         @default(BANCO)
+  /// Tasa anual referencial, 0.043 = 4,3 %.
+  tasaAnual          Float               @default(0.045)
+  plazoMin           Int                 @default(15)
+  plazoMax           Int                 @default(30)
+  /// Máximo que financia sobre el valor de la propiedad, 0.8 = 80 %.
+  financiamiento     Float               @default(0.8)
+  /// Tope del dividendo sobre la renta, 0.25 = 25 %.
+  cargaDividendo     Float               @default(0.25)
+  /// Tope de todas las deudas (dividendo incluido) sobre la renta.
+  cargaTotal         Float               @default(0.5)
+  /// Edad máxima del titular al término del crédito.
+  edadMaxima         Int                 @default(75)
+  /// Renta mínima en pesos (opcional).
+  rentaMinima        Int?
+  aceptaCodeudorIndependiente Boolean    @default(true)
+  notas              String?
+  activa             Boolean             @default(true)
+  orden              Int                 @default(0)
+  ejecutivos         EjecutivoBancario[]
+  solicitudes        SolicitudCredito[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+}
+
+model EjecutivoBancario {
+  id          String             @id @default(cuid())
+  entidadId   String
+  entidad     EntidadFinanciera  @relation(fields: [entidadId], references: [id], onDelete: Cascade)
+  nombre      String
+  email       String
+  telefono    String?
+  activo      Boolean            @default(true)
+  solicitudes SolicitudCredito[]
+  createdAt   DateTime           @default(now())
+}
+
+/// Envío de una operación a una entidad para su evaluación, con su respuesta y aprobación.
+model SolicitudCredito {
+  id              String             @id @default(cuid())
+  unidadId        String
+  unidad          Unidad             @relation(fields: [unidadId], references: [id], onDelete: Cascade)
+  entidadId       String
+  entidad         EntidadFinanciera  @relation(fields: [entidadId], references: [id])
+  ejecutivoId     String?
+  ejecutivo       EjecutivoBancario? @relation(fields: [ejecutivoId], references: [id], onDelete: SetNull)
+  para            String
+  montoUF         Float
+  plazoAnios      Int
+  adjuntos        Int                @default(0)
+  /// ENVIADA, RESPONDIDA, APROBADA o RECHAZADA.
+  estado          String             @default("ENVIADA")
+  respuesta       String?
+  enviadoPorId    String?
+  enviadoPorNombre String?
+  aprobadoUF      Float?
+  tasaAprobada    Float?
+  plazoAprobado   Int?
+  dividendoUF     Float?
+  condiciones     String?
+  aprobadaAt      DateTime?
+  avisoClienteAt  DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  @@index([unidadId, createdAt])
 }

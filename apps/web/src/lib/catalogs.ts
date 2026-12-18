@@ -39,6 +39,7 @@ export const DOCUMENT_STATUS = {
 export const SHARED_DOC_CATEGORIES = {
   PROMESA: "Promesa de compraventa",
   OFERTA: "Oferta",
+  ACTA_ENTREGA: "Acta de entrega",
   OTRO: "Otro documento",
 } as const;
 

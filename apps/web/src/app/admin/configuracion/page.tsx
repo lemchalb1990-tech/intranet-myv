@@ -139,6 +139,7 @@ export default function ConfiguracionPage() {
           ["Usuarios y roles", "/admin/ejecutivos"],
           ["Perfiles y permisos", "/admin/perfiles"],
           ["Plantillas de correo", "/admin/notificaciones"],
+          ["Entidades financieras", "/admin/entidades"],
           ["Listas de documentos y guías", "/admin/requisitos"],
           ["Biblioteca de guías", "/admin/biblioteca"],
         ].map(([l, h]) => (

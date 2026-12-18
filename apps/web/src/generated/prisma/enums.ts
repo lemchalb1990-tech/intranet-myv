@@ -119,3 +119,11 @@ export const DeliveryStatus = {
 } as const
 
 export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus]
+
+
+export const TipoEntidad = {
+  BANCO: 'BANCO',
+  MUTUARIA: 'MUTUARIA'
+} as const
+
+export type TipoEntidad = (typeof TipoEntidad)[keyof typeof TipoEntidad]

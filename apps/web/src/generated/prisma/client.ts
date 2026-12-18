@@ -151,3 +151,18 @@ export type AccessLog = Prisma.AccessLogModel
  * Tarea del equipo con recordatorio (maqueta, pantalla 16).
  */
 export type Task = Prisma.TaskModel
+/**
+ * Model EntidadFinanciera
+ * Bancos y mutuarias con sus reglas de crédito (las edita el administrador en Configuración).
+ */
+export type EntidadFinanciera = Prisma.EntidadFinancieraModel
+/**
+ * Model EjecutivoBancario
+ * 
+ */
+export type EjecutivoBancario = Prisma.EjecutivoBancarioModel
+/**
+ * Model SolicitudCredito
+ * Envío de una operación a una entidad para su evaluación, con su respuesta y aprobación.
+ */
+export type SolicitudCredito = Prisma.SolicitudCreditoModel

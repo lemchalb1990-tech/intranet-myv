@@ -405,7 +405,10 @@ export const ModelName = {
   ContentVersion: 'ContentVersion',
   EmailLog: 'EmailLog',
   AccessLog: 'AccessLog',
-  Task: 'Task'
+  Task: 'Task',
+  EntidadFinanciera: 'EntidadFinanciera',
+  EjecutivoBancario: 'EjecutivoBancario',
+  SolicitudCredito: 'SolicitudCredito'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "client" | "inmobiliaria" | "proyecto" | "projectStatus" | "unidad" | "unitStep" | "document" | "notificationLog" | "emailTemplate" | "settings" | "roleConfig" | "estadoSituacion" | "estadoSituacionChange" | "reserva" | "venta" | "requirementTemplate" | "contentItem" | "contentVersion" | "emailLog" | "accessLog" | "task"
+    modelProps: "user" | "client" | "inmobiliaria" | "proyecto" | "projectStatus" | "unidad" | "unitStep" | "document" | "notificationLog" | "emailTemplate" | "settings" | "roleConfig" | "estadoSituacion" | "estadoSituacionChange" | "reserva" | "venta" | "requirementTemplate" | "contentItem" | "contentVersion" | "emailLog" | "accessLog" | "task" | "entidadFinanciera" | "ejecutivoBancario" | "solicitudCredito"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2053,6 +2056,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    EntidadFinanciera: {
+      payload: Prisma.$EntidadFinancieraPayload<ExtArgs>
+      fields: Prisma.EntidadFinancieraFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EntidadFinancieraFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EntidadFinancieraFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>
+        }
+        findFirst: {
+          args: Prisma.EntidadFinancieraFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EntidadFinancieraFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>
+        }
+        findMany: {
+          args: Prisma.EntidadFinancieraFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>[]
+        }
+        create: {
+          args: Prisma.EntidadFinancieraCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>
+        }
+        createMany: {
+          args: Prisma.EntidadFinancieraCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EntidadFinancieraCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>[]
+        }
+        delete: {
+          args: Prisma.EntidadFinancieraDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>
+        }
+        update: {
+          args: Prisma.EntidadFinancieraUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>
+        }
+        deleteMany: {
+          args: Prisma.EntidadFinancieraDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EntidadFinancieraUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EntidadFinancieraUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>[]
+        }
+        upsert: {
+          args: Prisma.EntidadFinancieraUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EntidadFinancieraPayload>
+        }
+        aggregate: {
+          args: Prisma.EntidadFinancieraAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEntidadFinanciera>
+        }
+        groupBy: {
+          args: Prisma.EntidadFinancieraGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EntidadFinancieraGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EntidadFinancieraCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EntidadFinancieraCountAggregateOutputType> | number
+        }
+      }
+    }
+    EjecutivoBancario: {
+      payload: Prisma.$EjecutivoBancarioPayload<ExtArgs>
+      fields: Prisma.EjecutivoBancarioFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.EjecutivoBancarioFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.EjecutivoBancarioFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>
+        }
+        findFirst: {
+          args: Prisma.EjecutivoBancarioFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.EjecutivoBancarioFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>
+        }
+        findMany: {
+          args: Prisma.EjecutivoBancarioFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>[]
+        }
+        create: {
+          args: Prisma.EjecutivoBancarioCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>
+        }
+        createMany: {
+          args: Prisma.EjecutivoBancarioCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.EjecutivoBancarioCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>[]
+        }
+        delete: {
+          args: Prisma.EjecutivoBancarioDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>
+        }
+        update: {
+          args: Prisma.EjecutivoBancarioUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>
+        }
+        deleteMany: {
+          args: Prisma.EjecutivoBancarioDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.EjecutivoBancarioUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.EjecutivoBancarioUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>[]
+        }
+        upsert: {
+          args: Prisma.EjecutivoBancarioUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$EjecutivoBancarioPayload>
+        }
+        aggregate: {
+          args: Prisma.EjecutivoBancarioAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateEjecutivoBancario>
+        }
+        groupBy: {
+          args: Prisma.EjecutivoBancarioGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EjecutivoBancarioGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.EjecutivoBancarioCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.EjecutivoBancarioCountAggregateOutputType> | number
+        }
+      }
+    }
+    SolicitudCredito: {
+      payload: Prisma.$SolicitudCreditoPayload<ExtArgs>
+      fields: Prisma.SolicitudCreditoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SolicitudCreditoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SolicitudCreditoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>
+        }
+        findFirst: {
+          args: Prisma.SolicitudCreditoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SolicitudCreditoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>
+        }
+        findMany: {
+          args: Prisma.SolicitudCreditoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>[]
+        }
+        create: {
+          args: Prisma.SolicitudCreditoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>
+        }
+        createMany: {
+          args: Prisma.SolicitudCreditoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SolicitudCreditoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>[]
+        }
+        delete: {
+          args: Prisma.SolicitudCreditoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>
+        }
+        update: {
+          args: Prisma.SolicitudCreditoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>
+        }
+        deleteMany: {
+          args: Prisma.SolicitudCreditoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SolicitudCreditoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SolicitudCreditoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>[]
+        }
+        upsert: {
+          args: Prisma.SolicitudCreditoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SolicitudCreditoPayload>
+        }
+        aggregate: {
+          args: Prisma.SolicitudCreditoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSolicitudCredito>
+        }
+        groupBy: {
+          args: Prisma.SolicitudCreditoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SolicitudCreditoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SolicitudCreditoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SolicitudCreditoCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2201,6 +2426,8 @@ export const UnidadScalarFieldEnum = {
   precioBodegaUF: 'precioBodegaUF',
   etapa: 'etapa',
   etapaDesde: 'etapaDesde',
+  simulacion: 'simulacion',
+  entrega: 'entrega',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2506,6 +2733,69 @@ export const TaskScalarFieldEnum = {
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
 
 
+export const EntidadFinancieraScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  tipo: 'tipo',
+  tasaAnual: 'tasaAnual',
+  plazoMin: 'plazoMin',
+  plazoMax: 'plazoMax',
+  financiamiento: 'financiamiento',
+  cargaDividendo: 'cargaDividendo',
+  cargaTotal: 'cargaTotal',
+  edadMaxima: 'edadMaxima',
+  rentaMinima: 'rentaMinima',
+  aceptaCodeudorIndependiente: 'aceptaCodeudorIndependiente',
+  notas: 'notas',
+  activa: 'activa',
+  orden: 'orden',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EntidadFinancieraScalarFieldEnum = (typeof EntidadFinancieraScalarFieldEnum)[keyof typeof EntidadFinancieraScalarFieldEnum]
+
+
+export const EjecutivoBancarioScalarFieldEnum = {
+  id: 'id',
+  entidadId: 'entidadId',
+  nombre: 'nombre',
+  email: 'email',
+  telefono: 'telefono',
+  activo: 'activo',
+  createdAt: 'createdAt'
+} as const
+
+export type EjecutivoBancarioScalarFieldEnum = (typeof EjecutivoBancarioScalarFieldEnum)[keyof typeof EjecutivoBancarioScalarFieldEnum]
+
+
+export const SolicitudCreditoScalarFieldEnum = {
+  id: 'id',
+  unidadId: 'unidadId',
+  entidadId: 'entidadId',
+  ejecutivoId: 'ejecutivoId',
+  para: 'para',
+  montoUF: 'montoUF',
+  plazoAnios: 'plazoAnios',
+  adjuntos: 'adjuntos',
+  estado: 'estado',
+  respuesta: 'respuesta',
+  enviadoPorId: 'enviadoPorId',
+  enviadoPorNombre: 'enviadoPorNombre',
+  aprobadoUF: 'aprobadoUF',
+  tasaAprobada: 'tasaAprobada',
+  plazoAprobado: 'plazoAprobado',
+  dividendoUF: 'dividendoUF',
+  condiciones: 'condiciones',
+  aprobadaAt: 'aprobadaAt',
+  avisoClienteAt: 'avisoClienteAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SolicitudCreditoScalarFieldEnum = (typeof SolicitudCreditoScalarFieldEnum)[keyof typeof SolicitudCreditoScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2790,6 +3080,20 @@ export type EnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
 export type ListEnumTaskStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TaskStatus[]'>
     
 
+
+/**
+ * Reference to a field of type 'TipoEntidad'
+ */
+export type EnumTipoEntidadFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoEntidad'>
+    
+
+
+/**
+ * Reference to a field of type 'TipoEntidad[]'
+ */
+export type ListEnumTipoEntidadFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TipoEntidad[]'>
+    
+
 /**
  * Batch Payload for updateMany & deleteMany & createMany
  */
@@ -2922,6 +3226,9 @@ export type GlobalOmitConfig = {
   emailLog?: Prisma.EmailLogOmit
   accessLog?: Prisma.AccessLogOmit
   task?: Prisma.TaskOmit
+  entidadFinanciera?: Prisma.EntidadFinancieraOmit
+  ejecutivoBancario?: Prisma.EjecutivoBancarioOmit
+  solicitudCredito?: Prisma.SolicitudCreditoOmit
 }
 
 /* Types for Logging */

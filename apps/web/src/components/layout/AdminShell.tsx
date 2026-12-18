@@ -171,6 +171,12 @@ const adminOnlyItems: NavItem[] = [
     ),
   },
   {
+    label: "Entidades financieras",
+    href: "/admin/entidades",
+    perm: "settings.manage",
+    icon: icon("M3 21h18M3 10h18M3 7l9-4 9 4M4 10h1v11H4zm15 0h1v11h-1zM9 10h1v11H9zm5 0h1v11h-1z"),
+  },
+  {
     label: "Configuración",
     href: "/admin/configuracion",
     perm: "settings.manage",
@@ -189,7 +195,7 @@ const NAV_GROUPS: { label: string; hrefs: string[] }[] = [
   { label: "Seguimiento", hrefs: ["/admin/correos", "/admin/reportes"] },
   { label: "Comercial", hrefs: ["/admin/reservas", "/admin/ventas", "/admin/marketing", "/admin/inmobiliarias"] },
   { label: "Contenidos", hrefs: ["/admin/biblioteca", "/admin/capacitacion", "/admin/requisitos"] },
-  { label: "Administración", hrefs: ["/admin/ejecutivos", "/admin/perfiles", "/admin/notificaciones", "/admin/accesos", "/admin/configuracion"] },
+  { label: "Administración", hrefs: ["/admin/ejecutivos", "/admin/perfiles", "/admin/notificaciones", "/admin/accesos", "/admin/entidades", "/admin/configuracion"] },
 ];
 
 interface Props {

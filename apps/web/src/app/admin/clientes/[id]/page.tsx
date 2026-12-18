@@ -313,12 +313,17 @@ export default function ClientDetailPage() {
                       >
                         {statuses.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
                       </select>
-                      <Link href={`/admin/verificacion/${p.id}`} className="px-2.5 py-0.5 rounded-full border border-brand/30 text-brand text-[11px] font-semibold hover:bg-brand/5">Verificar documentos</Link>
                       {p.reserva && (
                         <Link href={`/admin/reservas/${p.reserva.id}`} title="Ver reserva">
                           <Pill color={RESERVATION_STATUS[p.reserva.status].color}>{RESERVATION_STATUS[p.reserva.status].label}</Pill>
                         </Link>
                       )}
+                    </div>
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-[11px] font-semibold">
+                      <Link href={`/admin/verificacion/${p.id}`} className="text-brand hover:underline">Verificación</Link>
+                      <Link href={`/admin/operaciones/${p.id}/calculadora`} className="text-brand hover:underline">Calculadora</Link>
+                      <Link href={`/admin/operaciones/${p.id}/solicitud`} className="text-brand hover:underline">Solicitudes</Link>
+                      <Link href={`/admin/operaciones/${p.id}/entrega`} className="text-brand hover:underline">Entrega</Link>
                     </div>
                   </div>
                 ))}

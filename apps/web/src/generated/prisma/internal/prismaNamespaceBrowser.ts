@@ -72,7 +72,10 @@ export const ModelName = {
   ContentVersion: 'ContentVersion',
   EmailLog: 'EmailLog',
   AccessLog: 'AccessLog',
-  Task: 'Task'
+  Task: 'Task',
+  EntidadFinanciera: 'EntidadFinanciera',
+  EjecutivoBancario: 'EjecutivoBancario',
+  SolicitudCredito: 'SolicitudCredito'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -200,6 +203,8 @@ export const UnidadScalarFieldEnum = {
   precioBodegaUF: 'precioBodegaUF',
   etapa: 'etapa',
   etapaDesde: 'etapaDesde',
+  simulacion: 'simulacion',
+  entrega: 'entrega',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -503,6 +508,69 @@ export const TaskScalarFieldEnum = {
 } as const
 
 export type TaskScalarFieldEnum = (typeof TaskScalarFieldEnum)[keyof typeof TaskScalarFieldEnum]
+
+
+export const EntidadFinancieraScalarFieldEnum = {
+  id: 'id',
+  nombre: 'nombre',
+  tipo: 'tipo',
+  tasaAnual: 'tasaAnual',
+  plazoMin: 'plazoMin',
+  plazoMax: 'plazoMax',
+  financiamiento: 'financiamiento',
+  cargaDividendo: 'cargaDividendo',
+  cargaTotal: 'cargaTotal',
+  edadMaxima: 'edadMaxima',
+  rentaMinima: 'rentaMinima',
+  aceptaCodeudorIndependiente: 'aceptaCodeudorIndependiente',
+  notas: 'notas',
+  activa: 'activa',
+  orden: 'orden',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EntidadFinancieraScalarFieldEnum = (typeof EntidadFinancieraScalarFieldEnum)[keyof typeof EntidadFinancieraScalarFieldEnum]
+
+
+export const EjecutivoBancarioScalarFieldEnum = {
+  id: 'id',
+  entidadId: 'entidadId',
+  nombre: 'nombre',
+  email: 'email',
+  telefono: 'telefono',
+  activo: 'activo',
+  createdAt: 'createdAt'
+} as const
+
+export type EjecutivoBancarioScalarFieldEnum = (typeof EjecutivoBancarioScalarFieldEnum)[keyof typeof EjecutivoBancarioScalarFieldEnum]
+
+
+export const SolicitudCreditoScalarFieldEnum = {
+  id: 'id',
+  unidadId: 'unidadId',
+  entidadId: 'entidadId',
+  ejecutivoId: 'ejecutivoId',
+  para: 'para',
+  montoUF: 'montoUF',
+  plazoAnios: 'plazoAnios',
+  adjuntos: 'adjuntos',
+  estado: 'estado',
+  respuesta: 'respuesta',
+  enviadoPorId: 'enviadoPorId',
+  enviadoPorNombre: 'enviadoPorNombre',
+  aprobadoUF: 'aprobadoUF',
+  tasaAprobada: 'tasaAprobada',
+  plazoAprobado: 'plazoAprobado',
+  dividendoUF: 'dividendoUF',
+  condiciones: 'condiciones',
+  aprobadaAt: 'aprobadaAt',
+  avisoClienteAt: 'avisoClienteAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SolicitudCreditoScalarFieldEnum = (typeof SolicitudCreditoScalarFieldEnum)[keyof typeof SolicitudCreditoScalarFieldEnum]
 
 
 export const SortOrder = {
