@@ -298,10 +298,10 @@ export default function ClientDetailPage() {
       <div className="grid gap-4 lg:grid-cols-[minmax(0,330px)_minmax(0,1fr)] items-start">
         <aside className="space-y-4">
           <section className="bg-white rounded-xl border p-4">
-            <header className="flex items-center justify-between mb-3">
-              <h2 className="font-heading font-semibold text-navy">Departamentos ({client.projects.length})</h2>
+            <header className="flex items-center justify-between gap-2 mb-3">
+              <h2 className="font-heading font-semibold text-navy">Unidades ({client.projects.length})</h2>
               {can("units.manage") && (
-                <button onClick={() => setShowProjectModal(true)} className="text-xs font-semibold text-brand hover:underline">+ Agregar</button>
+                <button onClick={() => setShowProjectModal(true)} className="btn-outline inline-flex items-center border bg-white h-8 px-3.5 rounded-full text-xs font-semibold text-brand hover:bg-slate-50 whitespace-nowrap">+ Agregar unidad</button>
               )}
             </header>
             {client.projects.length === 0 ? (
