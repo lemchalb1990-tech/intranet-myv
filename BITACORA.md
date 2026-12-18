@@ -68,17 +68,23 @@ Formato de cada entrada (la más reciente arriba):
 
 ## 3. Registro de movimientos
 
+### 2026-12-18 — Historial de git reescrito para quitar la firma de Claude
+- **Tipo:** mantenimiento del repositorio
+- **Qué se hizo:** a pedido del usuario se quitaron las líneas "Co-Authored-By: Claude…" de los 16 commits que las tenían (`git filter-branch --msg-filter`) y se hizo push forzado a `master`. El código no cambió (árbol idéntico al anterior); cambian los hashes de todos los commits, y los de esta bitácora ya se actualizaron a los nuevos.
+- **Respaldo:** rama local `respaldo-antes-de-quitar-firma` con el historial anterior (no se sube a GitHub). Si alguien más tiene el repo clonado, debe hacer `git fetch` y `git reset --hard origin/master`.
+- **Regla:** los commits del proyecto van sin firma de Claude.
+
 ### 2026-12-18 — Login con fotos de MYV, botones con movimiento
 - **Tipo:** diseño
 - **Qué se hizo:**
   - Login: se quitaron el separador "Equipo MYV", la nota sobre Microsoft 365 y el texto "¿Es tu primera vez?…"; el título "Ingresar" y "Clientes: usa tu RUT o correo y tu clave." quedan centrados. El botón de Microsoft 365 aparece solo cuando está configurado.
   - Panel izquierdo del login con 3 fotos de proyectos publicadas en myvgestion.cl (`public/brand/login-1..3.webp`, optimizadas a ~50–80 KB) que cambian suavemente cada 8 s bajo el degradado de la marca; entrada escalonada del texto y del formulario.
   - Botones de toda la plataforma: se elevan con sombra al pasar el mouse y se hunden al hacer clic; el botón "Ingresar" tiene una flecha que avanza. Se respeta "reducir movimiento" del sistema.
-- **Despliegue:** con la implementación automática activa, el push de `051d029` se desplegó solo en el VPS (`/activar/...` responde 200 y un token inventado 410).
+- **Despliegue:** con la implementación automática activa, el push de `4dc20d3` se desplegó solo en el VPS (`/activar/...` responde 200 y un token inventado 410).
 
 ### 2026-12-18 — Link de activación para el cliente (correo de bienvenida) y despliegue en el VPS
 - **Tipo:** feature / seguridad / despliegue
-- **Despliegue:** se hizo Deploy en EasyPanel (`b33284e`, build OK 01:48 UTC) y se activó la **implementación automática** del servicio `app` (fuente GitHub `master`, ruta `/apps/web`). Producción ya muestra "M&V Gestión Inteligente"; las 15 migraciones estaban aplicadas.
+- **Despliegue:** se hizo Deploy en EasyPanel (`9ebe6ad`, build OK 01:48 UTC) y se activó la **implementación automática** del servicio `app` (fuente GitHub `master`, ruta `/apps/web`). Producción ya muestra "M&V Gestión Inteligente"; las 15 migraciones estaban aplicadas.
 - **Link para el cliente (maqueta 02 y 04):**
   - Al crear un cliente se le envía el correo de bienvenida con su **link personal** (`/activar/<token>`, vence en 72 horas): video "Así funciona tu crédito" y botón "Agendar mi reunión" si están configurados en Configuración → "Correo de bienvenida al cliente"; si no, el botón es "Activar mi cuenta".
   - La activación tiene 3 pasos: confirma tus datos, crea tu clave (mínimo 10 caracteres, una mayúscula y un número, con barra de seguridad, y preferencia de avisos: todos o solo lo importante) y acepta el uso de tus datos (Ley 19.628). Al terminar queda con la sesión iniciada y pasa a completar su Estado de Situación.
@@ -93,7 +99,7 @@ Formato de cada entrada (la más reciente arriba):
 
 ### 2026-12-17 — Diseño de la plataforma igual a la maqueta de la propuesta (identidad M&V)
 - **Tipo:** feature (diseño) / fix / incidente
-- **Incidente:** el VPS (`appmyv-app.0xr8dd.easypanel.host`) seguía con la versión de junio (`c7c03f8`): EasyPanel no volvió a desplegar después de los push de la fase 1, aunque GitHub Actions publicó las imágenes. Se nota porque `/api/public/settings` responde "No autorizado". Hay que hacer **Deploy** en EasyPanel y activar "Auto Deploy on Push".
+- **Incidente:** el VPS (`appmyv-app.0xr8dd.easypanel.host`) seguía con la versión de junio (`6285602`): EasyPanel no volvió a desplegar después de los push de la fase 1, aunque GitHub Actions publicó las imágenes. Se nota porque `/api/public/settings` responde "No autorizado". Hay que hacer **Deploy** en EasyPanel y activar "Auto Deploy on Push".
 - **Qué se hizo:** la app toma el diseño de `documentos/maqueta` (resumen y PDF 2 de la propuesta):
   - Identidad: logo M&V (de myvgestion.cl, en `public/brand/`), azul marino `#192D50`, azul `#0B55A0`, fondo `#F4F6FA`, DM Sans en títulos y Open Sans en el texto, botones redondeados en mayúsculas, línea azul bajo el título, pestañas con subrayado, chips de estado sin punto, tablas sin mayúsculas. Casi todo con estilos globales (`globals.css`, clases `app-main` / `portal-main`, `btn-brand`, `btn-outline`), así que aplica a todas las pantallas.
   - **Login** (pantalla 01): dos columnas, marca a la izquierda, "Ingresar" con RUT o correo, clave, botón Microsoft 365 cuando está configurado.
@@ -117,7 +123,7 @@ Formato de cada entrada (la más reciente arriba):
 - **Qué se hizo:** `/admin/evaluador` incorpora las reglas de `documentos/evaluador-hipotecario.html` manteniendo la fórmula de la planilla de MYV: tres topes de carga hipotecaria (25 % bancos conservadores, 30 % estándar, 33 % tope del mercado) con APTO / NO APTO y renta que falta; dividendos vigentes de otras propiedades; endeudamiento global 50 % con deudas de consumo (si exige más renta, manda el global); DICOM (vigente = no es sujeto de crédito; en el complemento, su renta y deudas no se consideran; aclaradas = alerta); edad + plazo ≤ 80 con plazo máximo (alerta amarilla a menos de 5 años); antigüedad laboral (dependiente 1 año, independiente/socio 2 años de boletas o balances) y bancarización < 12 meses; complemento de rentas con su propio perfil; destino Vivir/Invertir con arriendo, desembolso mensual y rentabilidad bruta; pie con bono pie, contado/upfront, cuotas y cuotón (al inicio/al final), ahorro vs contado y costo mensual mientras paga el pie; notas de la reunión; reporte imprimible con tablas (datos, complemento, operación, escenarios, alertas, notas). El modo "cuánto puede comprar con su renta" calcula el precio máximo por tope considerando consumo y dividendos vigentes. Los montos aceptan puntos de miles. Precarga desde el Estado de Situación: renta, edad, tipo de trabajador, profesional, antigüedades, consumo e hipotecarios por titular y codeudor (el codeudor se carga como complemento; los arriendos pagados no cuentan como deuda); DICOM se indica a mano. Nuevos parámetros por defecto editables por el admin: topes, endeudamiento global y edad límite (se quitó "capacidad", reemplazada por los topes). Guía de capacitación del evaluador actualizada.
 - **Verificación:** con seguros 0,8 UF reproduce exacto `prueba.pdf` (dividendo $526.682; rentas $2.106.728 / $1.755.606 / $1.596.006; carga 21,1 %); con 0,7 UF sigue cuadrando con los ejemplos de la planilla ($939.692 y $892.022) y el pie de "Hoja1" (contado 78,6 UF, cuota 5,7312 UF); cálculo inverso consistente (precio máximo = 3.000 UF con la renta mínima del tope 25 %). Prueba en navegador con un cliente con codeudor: precarga, escenarios y alertas de antigüedad y edad correctos. tsc, lint y build sin errores.
 - **Archivos:** `apps/web/src/lib/calculator.ts`, `apps/web/src/app/admin/evaluador/page.tsx`, `apps/web/src/app/api/evaluador/route.ts`, `apps/web/src/lib/estado-situacion.ts` (`perfilEvaluador`), `apps/web/src/lib/training-guides.ts`
-- **Commits:** `e5e7737`
+- **Commits:** `297a486`
 - **Pendiente:** MYV debe definir los seguros (0,7 UF de la planilla, valor actual por defecto, o 0,8 UF del HTML); se cambia en Parámetros y "Guardar como valores por defecto".
 
 ### 2026-12-14 — Verificación de `documentos/prueba.pdf` y `documentos/evaluador-hipotecario.html`
@@ -136,7 +142,7 @@ Formato de cada entrada (la más reciente arriba):
   - Migración `20261214000001_plantillas_solicitud_y_reserva` (idempotente).
 - **Archivos clave:** `src/lib/email.ts`, `src/lib/reservas.ts`, `src/lib/template-vars.ts`, `src/app/api/reservas/[id]/route.ts`, `src/app/admin/reservas/[id]/page.tsx`, `src/app/admin/inmobiliarias/page.tsx`, `src/app/admin/notificaciones/page.tsx`, `src/app/api/email-templates/[id]/route.ts`.
 - **Verificación:** `tsc`, `next build`, lint 0 errores; 14 migraciones sobre base vacía y la nueva reaplicada; prueba de humo de ambos correos (contenido en el historial), validación del correo de la inmobiliaria y bloqueo del borrado de plantillas del sistema.
-- **Commit(s):** `b2e56a0`.
+- **Commit(s):** `2de89d3`.
 
 ### 2026-12-13 — Fase 1 (3/n): evaluador de crédito, capacitación por perfil y lint en cero
 - **Tipo:** feature / fix
@@ -147,7 +153,7 @@ Formato de cada entrada (la más reciente arriba):
   - Migración `20261214000000_evaluador_y_capacitacion` (idempotente).
 - **Archivos clave:** `src/lib/calculator.ts`, `src/app/api/evaluador/`, `src/app/admin/evaluador/`, `src/lib/training-guides.ts`, `src/app/api/capacitacion/`, `src/app/admin/capacitacion/`, `src/app/admin/biblioteca/page.tsx`, `src/lib/content-input.ts`, `prisma/schema.prisma`.
 - **Verificación:** `tsc`, `next build` y lint (0 errores). Las 13 migraciones se aplicaron sobre una base vacía y la nueva se reaplicó sin error. Prueba de humo: parámetros (lectura, guardado parcial y límites), UF desde mindicador, renta y deudas desde el Estado de Situación, asesor sin acceso a clientes ajenos ni a cambiar parámetros, Marketing sin evaluador, contenido de capacitación por perfil y su archivo bloqueado para clientes (404), páginas 200.
-- **Commit(s):** `fee06e0`.
+- **Commit(s):** `200a668`.
 
 ### 2026-12-13 — Fase 1 (2/n): Estado de Situación, reservas, ventas, biblioteca, requisitos, correos, accesos y Microsoft
 - **Tipo:** feature
@@ -165,7 +171,7 @@ Formato de cada entrada (la más reciente arriba):
   - Configuración: correos del aviso de pre-reserva y datos bancarios para la reserva. Proyecto: comuna. Ficha del cliente: perfil del comprador, Estado de Situación, nueva pre-reserva, compartir promesa/oferta, estado de la reserva por unidad.
 - **Archivos clave:** `prisma/schema.prisma`, `prisma/migrations/20261213000001_*`, `20261213000002_*`, `src/lib/{estado-situacion,estado-situacion-server,reservas,reservas-fields,requirements,catalogs,email,access-log,microsoft,safe-user}.ts`, `src/app/admin/{reservas,ventas,marketing,biblioteca,requisitos,accesos}/`, `src/app/admin/clientes/[id]/estado-situacion/`, `src/app/estado-situacion/[token]/`, `src/app/portal/estado-situacion/`, `src/components/{estado,reservas}/`, `src/components/ui/kit.tsx`, `src/app/api/{reservas,ventas,marketing,requisitos,contenidos,access-logs,portal,public/estado-situacion,auth/microsoft}/`.
 - **Verificación:** `tsc`, `next build` y `prisma validate` OK. Las 12 migraciones se aplicaron sobre una base vacía (PGlite) y las 3 nuevas se reaplicaron sin error. Prueba de humo con la app compilada: login, cliente, pre-reserva (3 requisitos de 1.ª fase), procedimiento (16 de 2.ª fase), reservar, devolución, ventas/CSV, marketing, Estado de Situación y link público (exige consentimiento), historial de correos, accesos, todas las pantallas nuevas (200), asesor limitado a sus clientes y sin ventas ni permisos, y cliente sin acceso a la API interna. Lint: quedan 6 errores que ya estaban en HEAD (clientes, documentos, inmobiliarias, notificaciones).
-- **Commit(s):** `1298a7d` (incluye también la entrada 1/n). Push directo a GitHub: el `origin` de esta carpeta es el clon local `F:/Proyectos/intranet-myv`, que rechaza el push porque tiene `master` en uso.
+- **Commit(s):** `b7c1656` (incluye también la entrada 1/n). Push directo a GitHub: el `origin` de esta carpeta es el clon local `F:/Proyectos/intranet-myv`, que rechaza el push porque tiene `master` en uso.
 - **Notas / pendientes:** ver la sección 5.
 
 ### 2026-12-13 — Fase 1 (1/n): perfiles nuevos y permisos configurables
@@ -180,7 +186,7 @@ Formato de cada entrada (la más reciente arriba):
   - Se corrigió el error de lint "componente creado durante el render" del `AdminShell`. `.gitignore` ahora ignora `node_modules/` y `.next/` también dentro de `apps/web`.
 - **Archivos clave:** `prisma/schema.prisma`, `prisma/migrations/20261213000000_perfiles_y_permisos/`, `src/lib/permissions.ts`, `src/lib/authz.ts`, `src/hooks/usePermissions.ts`, `src/app/api/permissions/`, `src/app/api/auth/permissions/`, `src/app/admin/perfiles/`, `src/app/admin/ejecutivos/page.tsx`, `src/components/layout/AdminShell.tsx`, `src/proxy.ts`.
 - **Verificación:** `tsc --noEmit` y `next build` OK. No hay Postgres local, así que la migración y los flujos **no se probaron contra una base de datos**.
-- **Commit(s):** `1298a7d`.
+- **Commit(s):** `b7c1656`.
 
 ### 2026-12-13 — Facturación exenta, cuenta bancaria y garantía respondidas
 - **Tipo:** decisión
@@ -426,41 +432,41 @@ Formato de cada entrada (la más reciente arriba):
 ### 2026-06-26 — Ejecutivos, portal del cliente, Unidades y Notificaciones predeterminadas
 - **Tipo:** feature + fix
 - **Qué se hizo:**
-  - Ingreso de ejecutivos (nombre, email, clave); login acepta RUT o email. (`5fab6c2`)
-  - Portal del cliente muestra pasos con fechas de completado; seguimientos colapsables. (`15c2bcb`, `b7f29c7`)
+  - Ingreso de ejecutivos (nombre, email, clave); login acepta RUT o email. (`14ef81f`)
+  - Portal del cliente muestra pasos con fechas de completado; seguimientos colapsables. (`ebc0eba`, `1420527`)
   - Al asignar proyecto a una unidad, estado y fecha se heredan del proyecto; "entrega inmediata" oculta la fecha
-    y usa la fecha de creación. (`003430d`, `fca5e8b`, `944b895`)
-  - Confirmación con RUT del cliente para eliminar. (`de02a38`)
-  - Renombre "Proyectos" → **Unidades**; estados: Inicial / En proceso / Post Entrega / Entregado. (`d264b96`)
-  - Permisos de ejecutivo: ve todos los clientes y su detalle, sin editar/eliminar inmobiliarias ni proyectos. (`51c2f5a`, `fbde5bc`)
-  - Módulo **Notificaciones predeterminadas** con editor de correo rico (Tiptap). (`721bac3`, `c7c03f8`)
-  - Infra: migración inicial + verificación de tablas en `start.sh`; reparación de columnas faltantes. (`347ac20`, `05f925b`)
+    y usa la fecha de creación. (`fb3a9ac`, `4bea925`, `8cf01d5`)
+  - Confirmación con RUT del cliente para eliminar. (`b14cb52`)
+  - Renombre "Proyectos" → **Unidades**; estados: Inicial / En proceso / Post Entrega / Entregado. (`fbe978b`)
+  - Permisos de ejecutivo: ve todos los clientes y su detalle, sin editar/eliminar inmobiliarias ni proyectos. (`dc27530`, `64b2163`)
+  - Módulo **Notificaciones predeterminadas** con editor de correo rico (Tiptap). (`4682bbf`, `6285602`)
+  - Infra: migración inicial + verificación de tablas en `start.sh`; reparación de columnas faltantes. (`241c036`, `6f3850b`)
 
 ### 2026-06-22 — Recuperación de migraciones fallidas (P3009)
 - **Tipo:** infra / incidente
 - **Qué se hizo:** `start.sh` aplica el schema manualmente vía SQL y marca la migración como `--applied`
-  en vez de reintentar el deploy. (`6e56e84`, `bd56bcb`, `9d7a38d`)
+  en vez de reintentar el deploy. (`85d46d7`, `54adfd1`, `a3de50f`)
 
 ### 2026-06-21 — Jerarquía Inmobiliaria → Proyecto → Unidad
 - **Tipo:** feature + infra
 - **Qué se hizo:**
-  - Modal de edición de cliente con clave visible. (`c828c79`)
-  - Jerarquía Inmobiliaria → Proyecto → Unidad con pasos y notificaciones; historial de notificaciones por unidad. (`e185b12`, `e825380`)
-  - Estado de entrega en proyectos; inmobiliaria solo con nombre. (`603c5dc`)
+  - Modal de edición de cliente con clave visible. (`40e2980`)
+  - Jerarquía Inmobiliaria → Proyecto → Unidad con pasos y notificaciones; historial de notificaciones por unidad. (`a29d453`, `3977c27`)
+  - Estado de entrega en proyectos; inmobiliaria solo con nombre. (`40084d9`)
   - Infra: `prisma migrate deploy` automático al iniciar el contenedor; varios ajustes del runner Docker
     (engines, wasm, prisma global + symlink, quitar `prisma.config.ts` del runner); baseline automático P3005.
-    (`aa956c9` … `5c925f2`)
+    (`cdc69a5` … `235461c`)
 
 ### 2026-06-20 — Inicio del proyecto y primer despliegue
 - **Tipo:** feature + deploy
 - **Qué se hizo:**
-  - Proyecto base Next.js y aplicación inicial de la intranet. (`fd30198`, `c1a0186`)
-  - Guía de despliegue EasyPanel y workflow GitHub Actions → ghcr.io. (`37162d7`, `fdeffcf`)
-  - App movida a `apps/web/`. (`b6c8a4f`)
+  - Proyecto base Next.js y aplicación inicial de la intranet. (`fd30198`, `ff636a3`)
+  - Guía de despliegue EasyPanel y workflow GitHub Actions → ghcr.io. (`b335a87`, `280671a`)
+  - App movida a `apps/web/`. (`9ec5ea3`)
   - Fixes de despliegue: schema prisma antes de `npm ci`, `seed.js` y `create-tables.js` para el contenedor,
-    hash bcrypt precomputado en seed, RUT válido del super admin (11.111.111-1). (`1c9f21a` … `4e4e69a`)
+    hash bcrypt precomputado en seed, RUT válido del super admin (11.111.111-1). (`fcc91e9` … `547c408`)
   - Auth: JWT con `jose` para Edge Runtime; cookie seteada directo en `NextResponse`;
-    `middleware.ts` → `proxy.ts` con export `proxy` (convención Next 16). (`f24ab65`, `daa1d94`, `3371cc0`, `f198932`, `4d76719`)
+    `middleware.ts` → `proxy.ts` con export `proxy` (convención Next 16). (`41c6b7b`, `274accf`, `bf2f79e`, `8836463`, `be7bb1e`)
 
 ---
 
@@ -514,9 +520,9 @@ Formato de cada entrada (la más reciente arriba):
 
 | Fecha | Versión / commit | Entorno | Resultado | Notas |
 |---|---|---|---|---|
-| 2026-12-17 | `dee7f40` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m19s) | Diseño de la maqueta; 1 migración nueva. **El VPS seguía con `c7c03f8` (junio): hacer Deploy en EasyPanel** |
-| 2026-12-14 | `e5e7737` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m33s) | Evaluador con reglas del HTML (topes, DICOM, edad, complemento, inversión, pie en cuotas); sin migraciones |
-| 2026-12-14 | `b2e56a0` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m40s) | Plantillas de solicitud de documentos y reserva a la inmobiliaria; 1 migración nueva |
-| 2026-12-13 | `fee06e0` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m5s) | Evaluador de crédito y capacitación; 1 migración nueva. Confirmar en EasyPanel |
-| 2026-12-13 | `1298a7d` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m17s) | Fase 1 completa salvo evaluador y capacitación; 3 migraciones nuevas. Confirmar en EasyPanel que el contenedor se actualizó y que `start.sh` aplicó las migraciones |
-| 2026-06-26 | `c7c03f8` | EasyPanel (prod) | — | Último commit en `master`; confirmar estado |
+| 2026-12-17 | `930903b` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m19s) | Diseño de la maqueta; 1 migración nueva. **El VPS seguía con `6285602` (junio): hacer Deploy en EasyPanel** |
+| 2026-12-14 | `297a486` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m33s) | Evaluador con reglas del HTML (topes, DICOM, edad, complemento, inversión, pie en cuotas); sin migraciones |
+| 2026-12-14 | `2de89d3` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m40s) | Plantillas de solicitud de documentos y reserva a la inmobiliaria; 1 migración nueva |
+| 2026-12-13 | `200a668` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m5s) | Evaluador de crédito y capacitación; 1 migración nueva. Confirmar en EasyPanel |
+| 2026-12-13 | `b7c1656` | EasyPanel (prod) | Imagen publicada (GitHub Actions OK, 2m17s) | Fase 1 completa salvo evaluador y capacitación; 3 migraciones nuevas. Confirmar en EasyPanel que el contenedor se actualizó y que `start.sh` aplicó las migraciones |
+| 2026-06-26 | `6285602` | EasyPanel (prod) | — | Último commit en `master`; confirmar estado |
